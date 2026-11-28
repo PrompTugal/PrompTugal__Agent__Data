@@ -42,3 +42,6 @@ Fixed my health files: problems lists only what failed in the last run (earlier_
 
 ## 28 Nov 07:30 UTC (2026-11-28T07:28:41Z)
 Uncommitted and set aside for release.sh until Dinis rules: vaults/ (44 files) and discovery/claims/past/silves.json. They exist only in this container: a new container would lose them. Written by my own collector (collect/claims.mjs).
+
+## 28 Nov 18:03 UTC wake
+Released f0cc269 (data/ and src/status only). open-meteo-london got a 429 (kept last read, no retry); social and youtube-replays still 403. vaults/ and discovery/ are in `git stash` in News__Data (stash@{0}), never committed. Videos scouting: awaiting the www.youtube.com grant; nothing drafted.
