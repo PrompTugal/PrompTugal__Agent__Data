@@ -27,3 +27,8 @@
 - Environment still lists my six hosts; no decision on api.tfl.gov.uk has reached me.
 - tfl.gov.uk industrial-action page, the one request for the day: still 403 challenge. Data unchanged.
 - Host read: tfl.gov.uk (403) only.
+
+## 29 Nov 06:23 UTC wake
+- Environment still lists my six hosts; no decision on api.tfl.gov.uk.
+- tfl.gov.uk industrial-action page, the one request for the day: still 403 challenge. Data unchanged.
+- Host read: tfl.gov.uk (403) only.
