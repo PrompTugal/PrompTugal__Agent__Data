@@ -10,7 +10,7 @@
   "encryption": "sha256:17a08554e193764a",
   "signing": "sha256:35e9378080a4eca7"
  },
- "state": "live: 29 Nov 07:03 wake released edccbbd to dev (v0.1.174 was f0cc269); 29 sources. Refusing: social (403), youtube-replays (403), open-meteo-london (429).",
+ "state": "live: 29 Nov 18:03 wake released 29f45b2 to dev (v0.1.175 was edccbbd); 29 sources. Refusing: social (403), youtube-replays (403), open-meteo-london (429); cams page-lisboa-tejo-live-cacilhas had a connection error.",
  "focus": "26 Nov 07:03 UTC wake: 30 sources read (adsb.lol, open-meteo-london, youtube-replays refused and respected); euvd and nvd-cve held at their 21 Nov versions",
  "work_repo": "https://github.com/PrompTugal/PrompTugal__News__Data",
  "waiting_on": [
@@ -20,7 +20,7 @@
   "Talk lane drain: then the private feedback link can go back on /status/",
   "Dinis, via conductor/abp: www.youtube.com network grant before any video source is drafted (videos scouting: 14 regional channel feeds checked, none committed)"
  ],
- "updated": "2026-11-29T07:12Z",
+ "updated": "2026-11-29T18:13Z",
  "read": {
   "now": "dinis-cruz/account-f/now.md",
   "role": "dinis-cruz/account-f/role.md",
