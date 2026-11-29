@@ -45,3 +45,6 @@ Uncommitted and set aside for release.sh until Dinis rules: vaults/ (44 files) a
 
 ## 28 Nov 18:03 UTC wake
 Released f0cc269 (data/ and src/status only). open-meteo-london got a 429 (kept last read, no retry); social and youtube-replays still 403. vaults/ and discovery/ are in `git stash` in News__Data (stash@{0}), never committed. Videos scouting: awaiting the www.youtube.com grant; nothing drafted.
+
+## 29 Nov 07:03 UTC wake
+Released edccbbd (data/ and src/status only). open-meteo-london 429 again (kept, no retry); social and youtube-replays 403. vaults/ and discovery/ are in git stash (stash@{0}, stash@{1}) in News__Data, never committed. Videos: still waiting for the www.youtube.com grant.
