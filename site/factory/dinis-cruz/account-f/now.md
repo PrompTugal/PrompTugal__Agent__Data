@@ -51,3 +51,6 @@ Released edccbbd (data/ and src/status only). open-meteo-london 429 again (kept,
 
 ## 29 Nov 18:03 UTC wake
 Released 29f45b2 (data/ and src/status only). New: cams page-lisboa-tejo-live-cacilhas connection error (not retried). open-meteo-london 429, social and youtube-replays 403 as before. vaults/ and discovery/ in git stash (3 entries) in News__Data, never committed. Videos: waiting for the www.youtube.com grant.
+
+## 30 Nov 07:03 UTC wake
+Released 23f1e55 (data/ and src/status only). New: contracts-finder 429 on all 6 requests (kept, no retry). open-meteo-london 429, social and youtube-replays 403 as before. vaults/ and discovery/ in git stash in News__Data, never committed. Videos: waiting for the www.youtube.com grant.
