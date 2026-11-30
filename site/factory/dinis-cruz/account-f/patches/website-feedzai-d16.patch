@@ -1,0 +1,247 @@
+diff --git a/data/companies/feedzai/company.json b/data/companies/feedzai/company.json
+--- a/data/companies/feedzai/company.json
++++ b/data/companies/feedzai/company.json
+@@ -4,14 +4,11 @@
+   "type": "company",
+   "name": "Feedzai",
+   "website": "https://www.feedzai.com/",
+-  "what": "AI-native fraud and financial crime prevention platform; founded in Portugal (its CTO, the first employee, is listed by Web Summit from Portugal).",
++  "what": "AI-native fraud and financial crime prevention platform.",
+   "category": "security",
+-  "country": "Portugal",
+-  "attending": "confirmed: Diogo Guerra (CTO) is listed on the LIS26 session page 'Who let the agent in?'",
+-  "attending_as": "speaker's company",
+   "field_sources": {
+     "name": [
+-      "s2"
++      "s3"
+     ],
+     "website": [
+       "s3"
+@@ -20,18 +17,7 @@
+       "s3"
+     ],
+     "category": [
+-      "s2"
+-    ],
+-    "country": [
+-      "s2"
+-    ],
+-    "attending": [
+-      "s1",
+-      "s2"
+-    ],
+-    "attending_as": [
+-      "s1",
+-      "s2"
++      "fl1"
+     ],
+     "founders": [
+       "inv1"
+@@ -44,15 +30,12 @@
+   "aliases": [
+     {
+       "name": "Feedzai",
+-      "source": "s1",
+-      "how": "the name in the team's map"
++      "source": "s3",
++      "how": "the name on the company's own website"
+     }
+   ],
+   "from": {
+-    "repository": "SGit-AI/SGit-AI__Website__Web-Summit",
+-    "path": "data/companies.json",
+-    "read_on": "2026-11-01",
+-    "by": "curator@web-summit"
++    "note": "the Web Summit map this entry came from is no longer cited (rights ruling D16, 30 Nov 2026)"
+   },
+   "founders": [
+     {
+@@ -76,5 +59,9 @@
+       "Buenavista Equity Partners"
+     ],
+     "summary": "A round of about $75 million at a $2 billion valuation; new investors Lince Capital, Iberis Capital and Explorer Investments, with renewed backing from Oxy Capital and Buenavista Equity Partners. No stage stated."
++  },
++  "cto": {
++    "status": "pending first-party read",
++    "rule": "name, title and organisation only, from feedzai.com/leadership/, with the read date; no Web Summit bio text, photo or contact"
+   }
+ }
+diff --git a/data/companies/feedzai/edges.json b/data/companies/feedzai/edges.json
+--- a/data/companies/feedzai/edges.json
++++ b/data/companies/feedzai/edges.json
+@@ -5,19 +5,7 @@
+     {
+       "verb": "filed_under",
+       "to": "topic:security",
+-      "source": "s2",
+-      "by": "newsroom/tools/companies.mjs"
+-    },
+-    {
+-      "verb": "based_in",
+-      "to": "place:portugal",
+-      "source": "s2",
+-      "by": "newsroom/tools/companies.mjs"
+-    },
+-    {
+-      "verb": "appears_in",
+-      "to_url": "https://websummit.com/sessions/lis26/1de6a591-ec17-4399-8f28-13f4bff1cae1/who-let-the-agent-in/",
+-      "source": "s1",
++      "source": "fl1",
+       "by": "newsroom/tools/companies.mjs"
+     }
+   ]
+diff --git a/data/companies/feedzai/facts.json b/data/companies/feedzai/facts.json
+--- a/data/companies/feedzai/facts.json
++++ b/data/companies/feedzai/facts.json
+@@ -3,20 +3,6 @@
+   "company": "feedzai",
+   "facts": [
+     {
+-      "id": "f-s1",
+-      "claim": "LIS26 session page: 'Who let the agent in?', 12 Nov, SaaS Summit, Stage 7, names Feedzai as the speaker's organisation",
+-      "source": "s1",
+-      "read_on": "2026-11-01",
+-      "by": "curator@web-summit"
+-    },
+-    {
+-      "id": "f-s2",
+-      "claim": "LIS26 attendee page: Diogo Guerra, CTO, Feedzai; country and industry as listed by Web Summit; public bio",
+-      "source": "s2",
+-      "read_on": "2026-11-01",
+-      "by": "curator@web-summit"
+-    },
+-    {
+       "id": "f-s3",
+       "claim": "what the company does, from its own site (title and description)",
+       "source": "s3",
+diff --git a/data/companies/feedzai/recheck.json b/data/companies/feedzai/recheck.json
+--- a/data/companies/feedzai/recheck.json
++++ b/data/companies/feedzai/recheck.json
+@@ -5,10 +5,6 @@
+     {
+       "checked_at": "2026-11-05T01:49Z",
+       "by": "newsroom@web-summit.dinis",
+-      "summit_page": {
+-        "url": "https://websummit.com/sessions/lis26/1de6a591-ec17-4399-8f28-13f4bff1cae1/who-let-the-agent-in/",
+-        "status": 200
+-      },
+       "website": {
+         "url": "https://www.feedzai.com/",
+         "status": 200
+diff --git a/data/companies/feedzai/sources.json b/data/companies/feedzai/sources.json
+--- a/data/companies/feedzai/sources.json
++++ b/data/companies/feedzai/sources.json
+@@ -3,28 +3,13 @@
+   "company": "feedzai",
+   "sources": [
+     {
+-      "id": "s1",
+-      "url": "https://websummit.com/sessions/lis26/1de6a591-ec17-4399-8f28-13f4bff1cae1/who-let-the-agent-in/",
+-      "read_on": "2026-11-01",
+-      "read_by": "curator@web-summit",
+-      "supports": "LIS26 session page: 'Who let the agent in?', 12 Nov, SaaS Summit, Stage 7, names Feedzai as the speaker's organisation",
+-      "kind": "summit-session"
+-    },
+-    {
+-      "id": "s2",
+-      "url": "https://websummit.com/attendees/lis26/5c67ec4d-69ac-487e-aeac-153f6e7b0d42/diogo-guerra/",
+-      "read_on": "2026-11-01",
+-      "read_by": "curator@web-summit",
+-      "supports": "LIS26 attendee page: Diogo Guerra, CTO, Feedzai; country and industry as listed by Web Summit; public bio",
+-      "kind": "summit-attendee"
+-    },
+-    {
+       "id": "s3",
+       "url": "https://www.feedzai.com/",
+       "read_on": "2026-11-01",
+       "read_by": "curator@web-summit",
+       "supports": "what the company does, from its own site (title and description)",
+-      "kind": "other"
++      "kind": "other",
++      "note": "read 2026-11-01; pending re-read, refresh the date"
+     },
+     {
+       "id": "fl1",
+diff --git a/data/events/who-let-the-agent-in/event.json b/data/events/who-let-the-agent-in/event.json
+--- a/data/events/who-let-the-agent-in/event.json
++++ b/data/events/who-let-the-agent-in/event.json
+@@ -19,13 +19,6 @@
+   "organised_by": "organisation:web-summit",
+   "speakers": [
+     {
+-      "person": "person:diogo-guerra",
+-      "as_listed": "Diogo Guerra (CTO, Feedzai)",
+-      "role": "CTO",
+-      "organisation": "Feedzai",
+-      "org": "company:feedzai"
+-    },
+-    {
+       "person": "person:shrikesh-laxmidas",
+       "as_listed": "Shrikesh Laxmidas (Deputy Editor-in-Chief, ECO)",
+       "role": "Deputy Editor-in-Chief",
+@@ -35,9 +28,9 @@
+   ],
+   "hosted_by": [],
+   "session_url": null,
+-  "source_url": "https://websummit.com/sessions/lis26/1de6a591-ec17-4399-8f28-13f4bff1cae1/who-let-the-agent-in/",
+-  "read_at": "2026-11-10T05:07Z",
+-  "read_by": "programme@web-summit.vicky",
++  "source_url": null,
++  "read_at": null,
++  "read_by": null,
+   "via": "the team's data/events.json, re-checked at the source",
+   "derived": {
+     "by": "newsroom/tools/derive.mjs",
+@@ -48,5 +41,6 @@
+       "data/curation/speakers.json"
+     ],
+     "item": 193
+-  }
++  },
++  "note": "Feedzai and its CTO are not named here: the Web Summit pages that named them are no longer cited (rights ruling D16, 30 Nov 2026). Whether the whole session entry may stay is for rights and the programme desk."
+ }
+diff --git a/data/people/diogo-guerra/person.json b/data/people/diogo-guerra/person.json
+--- a/data/people/diogo-guerra/person.json
++++ b/data/people/diogo-guerra/person.json
+@@ -3,34 +3,16 @@
+   "id": "diogo-guerra",
+   "type": "person",
+   "name": "Diogo Guerra",
+-  "role": "CTO",
+-  "organisation": "Feedzai",
+-  "org": "company:feedzai",
+-  "listings": [
+-    {
+-      "role": "CTO",
+-      "organisation": "Feedzai",
+-      "org": "company:feedzai",
+-      "event": "event:who-let-the-agent-in",
+-      "source": "https://websummit.com/sessions/lis26/1de6a591-ec17-4399-8f28-13f4bff1cae1/who-let-the-agent-in/",
+-      "read_at": "2026-11-10T05:07Z",
+-      "by": "programme@web-summit.vicky"
+-    },
+-    {
+-      "role": "CTO",
+-      "organisation": "Feedzai",
+-      "org": "company:feedzai",
+-      "event": null,
+-      "source": "https://websummit.com/attendees/lis26/5c67ec4d-69ac-487e-aeac-153f6e7b0d42/diogo-guerra/",
+-      "read_at": "2026-11-01T00:00Z",
+-      "by": "curator@web-summit"
+-    }
+-  ],
++  "role": null,
++  "organisation": null,
++  "org": null,
++  "listings": [],
+   "derived": {
+     "by": "newsroom/tools/derive.mjs",
+     "from": [
+       "desks/programme/agenda.json",
+       "data/companies/"
+     ]
+-  }
++  },
++  "pending": "CTO of Feedzai: pending first-party read of feedzai.com/leadership/ (name, title, organisation, read date only)"
+ }
