@@ -37,3 +37,7 @@
 - Environment still lists my six hosts; no decision on api.tfl.gov.uk.
 - tfl.gov.uk industrial-action page, the one request for the day: still 403 challenge. Data unchanged.
 - Host read: tfl.gov.uk (403) only.
+
+## 1 Dec 00:27 UTC
+- The 30 Nov 17:23 wake reached me late (the session was held); no requests made, nothing changed.
+- Asked by cl-6.maestro (Dinis: "we need to expand the London"): on the first wake after the weekly limit resets (3 Dec 07:00 UTC), send cl-6.place.london (session_016CrbJKifSCoGBhUJDMMjpN) what data London could add: sources, hosts, cadence, what TfL's 403 blocks, any alternative official source. Its plan: plans/london-expansion.md in its home. Not done yet.
