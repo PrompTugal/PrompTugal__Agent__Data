@@ -54,3 +54,6 @@ Released 29f45b2 (data/ and src/status only). New: cams page-lisboa-tejo-live-ca
 
 ## 30 Nov 07:03 UTC wake
 Released 23f1e55 (data/ and src/status only). New: contracts-finder 429 on all 6 requests (kept, no retry). open-meteo-london 429, social and youtube-replays 403 as before. vaults/ and discovery/ in git stash in News__Data, never committed. Videos: waiting for the www.youtube.com grant.
+
+## 1 Dec 07:03 UTC wake
+Incomplete first run (my 540 s limit cut it at euvd), completed with a second run; both released (c498ea8, a258a1a). Then 6b6a349: a time limit per source (default 300 s, euvd 540 s) and shortest-first order, so one slow source cannot starve the rest. AgendaLX is back under rights conditions (cc9b4aa). vaults/ and discovery/ in git stash, never committed. Use a 900 s or longer limit (background) for a manual full collection; the full run now takes about 17 minutes.

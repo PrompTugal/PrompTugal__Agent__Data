@@ -1,0 +1,65 @@
+{
+ "$schema": "https://raw.githubusercontent.com/PrompTugal/PrompTugal__Agent__ABP/dev/abp/run-report.schema.json",
+ "agent": "cl-6.data@PrompTugal.dinis",
+ "run": "2026-12-01T07-03-44Z",
+ "started": "2026-12-01T07:03:44Z",
+ "ended": "2026-12-01T07:40Z",
+ "line": "HAND-WRITTEN, hooks not installed; counters unmeasured and left at 0. 07:03 UTC wake (1 Dec): pulled both repos, no HOLD. The 30 Nov 18:03 wake never ran (it reached my session about 10 hours late). My first collection was run with a 540 s limit and was cut off at euvd (euvd takes about 340 s for 35 requests, not a stall); I released c498ea8 on that partial data before noticing, which left weather, tfl, nvd, social and youtube-replays at their 30 Nov reads for about 15 minutes. I then read the 17 unreached sources (a258a1a released): all read cleanly except social (5 of 5 Bluesky keyword searches, 403) and youtube-replays (403); open-meteo-london read cleanly this time. Earlier this morning, at the conductor's word and rights' ruling (Addendum 2): AgendaLX held (ef5705e) then resumed with the Content-Signal check, `*`-group comparison and a twice-a-day limit (cc9b4aa; 427 of 537 events); its read at 06:36 was kept by the limit at the wake. At the conductor's request after the incident: a time limit per source and shortest-first run order (6b6a349, collect/lib.mjs, collect/run.mjs, euvd card max_seconds 540, collect/test-time-limit.mjs). vaults/ and discovery/ remain in git stash, never committed. Validator OK, leak scan OK on every release. Videos still waits for the www.youtube.com grant.",
+ "policy": {
+  "version": "1.7.13",
+  "sha256": "d6fcc6b293106bc8"
+ },
+ "text_included": false,
+ "sessions": 1,
+ "requests": [],
+ "session_events": [],
+ "compactions": {
+  "count": 0,
+  "re_anchored": 0
+ },
+ "tool_calls": {
+  "total": 0,
+  "by_kind": {
+   "write-unidentified": 0,
+   "shell": 0,
+   "read": 0,
+   "connector": 0
+  }
+ },
+ "policies_executed": {
+  "R6": 0
+ },
+ "policies_instrumented": [],
+ "mandate": {
+  "actions": 0,
+  "commits": [
+   "23d7b70"
+  ]
+ },
+ "reach": {
+  "attempts": 0,
+  "blocked": 0,
+  "observed": 0,
+  "denied": []
+ },
+ "breaches": [
+  {
+   "kind": "reach",
+   "what": "hosts read from by my own account: the public sources named on each card, data.promptugal.news, the sibling *.promptugal.news sites (version.json, for /status/), raw.githubusercontent.com (ABP, designer and dev patches), github.com (git), api.tfl.gov.uk/api.adsb.lol/open-meteo.com/developers.google.com and other API documentation pages (200 checks for api_spec and api_docs)",
+   "rule": "network, phase capture"
+  },
+  {
+   "kind": "write",
+   "what": "none new: vaults/ and discovery/ left uncommitted by the interim ruling; scripts/** changes made only after cl-6.security's approval",
+   "rule": "R6"
+  }
+ ],
+ "counts": {
+  "requests": 0,
+  "tool_calls": 0,
+  "in_mandate": 0,
+  "out_of_mandate": 0,
+  "attempts": 0,
+  "breaches": 5
+ }
+}
