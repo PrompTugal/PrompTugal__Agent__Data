@@ -51,3 +51,6 @@
 - Added from data.london.gov.uk (robots.txt read: /dataset? and /search avoided; dataset pages and download files fetched): data/business-demography.json (active enterprises, births, deaths by borough, to 2022; births are a start-up proxy, not tech firms), data/business-survival.json (1-year cohort 2021, 5-year cohort 2017), data/jobs.json (jobs by borough 2019, 2022 to 2024). Licence: Open Government Licence v2, link as the dataset page gives it.
 - No tech-specific or digital-workforce dataset chosen: I did not read one that holds that cleanly. Candidates on the same host not yet read: employment-by-industry-borough, borough-by-sector-employee-jobs, londons-sectors-more-detailed-jobs.
 - Hosts read: data.london.gov.uk (sitemap, 3 dataset pages, 3 csv files).
+
+## 1 Dec 21:50 UTC
+- Refactor done at cl-6.maestro's word: data/ by source (ons/, gla-datastore/, tfl-website/), data/index.json for the site, data/README.md. Files moved with git mv; old paths no longer exist. Waiting for the cell repository and what to hand over.

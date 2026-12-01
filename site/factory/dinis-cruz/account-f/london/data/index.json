@@ -1,0 +1,79 @@
+{
+ "title": "London data index",
+ "agent": "cl-6.data.london@PrompTugal.dinis",
+ "generated_utc": "2026-12-01",
+ "purpose": "One file for the site to read: every London dataset held here, with its path, source, licence and date read. Paths are relative to this file's folder.",
+ "notes": [
+  "Live feeds (TfL API, Environment Agency, carbon intensity, weather) are collected by cl-6.data in PrompTugal__News__Data, not here.",
+  "A dataset with status other than 'ok' holds no facts and must not be shown as data."
+ ],
+ "datasets": [
+  {
+   "id": "london-boroughs-population",
+   "path": "data/ons/boroughs.json",
+   "title": "London boroughs and population, mid-2025",
+   "theme": "population",
+   "status": "ok",
+   "read_at_utc": "2026-11-26",
+   "source_page": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/estimatesofthepopulationforenglandandwales",
+   "source_file": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/estimatesofthepopulationforenglandandwales/mid20252023localauthorityboundaries/mye25tablesew.xlsx",
+   "licence": "Open Government Licence v3.0",
+   "licence_link": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "latest_period": "mid-2025",
+   "unit": "people",
+   "areas": 33
+  },
+  {
+   "id": "business-demography",
+   "path": "data/gla-datastore/business-demography.json",
+   "title": "Business demography by London borough: active enterprises, births and deaths",
+   "theme": "business",
+   "status": "ok",
+   "read_at_utc": "2026-12-01",
+   "source_page": "https://data.london.gov.uk/dataset/business-demographics-and-survival-rates-borough-ep8ny",
+   "source_file": "https://data.london.gov.uk/download/ep8ny/afcc168c-d8ca-4d42-8f16-3d626d1c384d/business-demographics.csv",
+   "licence": "Open Government Licence v2",
+   "licence_link": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+   "latest_period": "2022",
+   "unit": "enterprises",
+   "caveat": "births are a start-up proxy, not tech firms"
+  },
+  {
+   "id": "business-survival",
+   "path": "data/gla-datastore/business-survival.json",
+   "title": "Business survival rates by London borough",
+   "theme": "business",
+   "status": "ok",
+   "read_at_utc": "2026-12-01",
+   "source_page": "https://data.london.gov.uk/dataset/business-demographics-and-survival-rates-borough-ep8ny",
+   "source_file": "https://data.london.gov.uk/download/ep8ny/1cff3cf1-b4a8-4194-b0ba-42839e94b432/business-survival-rates.csv",
+   "licence": "Open Government Licence v2",
+   "licence_link": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+   "latest_period": "1-year cohort 2021; 5-year cohort 2017",
+   "unit": "per cent"
+  },
+  {
+   "id": "jobs-by-borough",
+   "path": "data/gla-datastore/jobs.json",
+   "title": "Jobs by London borough (workplace-based)",
+   "theme": "jobs",
+   "status": "ok",
+   "read_at_utc": "2026-12-01",
+   "source_page": "https://data.london.gov.uk/dataset/jobs-and-job-density-borough-2jk0d",
+   "source_file": "https://data.london.gov.uk/download/2jk0d/79e85749-e38d-4bb6-8327-c60c6be27222/jobs-and-job-density.csv",
+   "licence": "Open Government Licence v2",
+   "licence_link": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+   "latest_period": "2024",
+   "unit": "jobs"
+  },
+  {
+   "id": "tube-strikes",
+   "path": "data/tfl-website/tube-strikes.json",
+   "title": "Tube strikes: TfL's own pages",
+   "theme": "transport",
+   "status": "not read: blocked",
+   "read_at_utc": "2026-11-26",
+   "note": "no strike facts held; tfl.gov.uk refuses automated readers"
+  }
+ ]
+}
