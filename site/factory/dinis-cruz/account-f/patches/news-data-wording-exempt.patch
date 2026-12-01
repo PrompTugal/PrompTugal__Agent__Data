@@ -1,0 +1,99 @@
+diff --git a/scripts/test-wording.mjs b/scripts/test-wording.mjs
+new file mode 100644
+index 0000000..ed19686
+--- /dev/null
++++ b/scripts/test-wording.mjs
+@@ -0,0 +1,19 @@
++// Tests of the wording exemption (scripts/wording.mjs): a product name passes, the same word in our own text still fails.
++import assert from 'node:assert';
++import { HYPE, allowedNames, hypeExempt } from './wording.mjs';
++const rec = { cves: [{ id: 'CVE-1', summary: 'a seamless thing', products: [{ vendor: 'GiveWP', product: 'Seamless Donations' }] }], new_by_vendor: [{ vendor: 'Seamless Corp' }] };
++const text = JSON.stringify(rec, null, 1);
++const f = '_site/api/v1/nvd-cve/latest.json';
++const allowed = allowedNames(f, text);
++const lines = text.split('\n').filter(l => HYPE.test(l));
++const exempt = lines.filter(l => hypeExempt(l, allowed)), failing = lines.filter(l => !hypeExempt(l, allowed));
++assert.equal(exempt.length, 2, 'product and new_by_vendor names pass');
++assert.equal(failing.length, 1, 'our own text in the same record still fails'); assert.match(failing[0], /summary/);
++assert.equal(hypeExempt('"title": "Seamless Donations"', allowed), false, 'same value under another key fails');
++assert.equal(hypeExempt('"product": "Seamless Other"', allowed), false, 'a value not at an allowed path fails');
++assert.equal(allowedNames('_site/api/v1/tfl-status/latest.json', text), null, 'other sources have no exemption');
++assert.equal(hypeExempt('"product": "Seamless Donations"', allowedNames('_site/api/v1/cisa-kev/latest.json', text)), false);
++const cons = JSON.stringify({ sources: { 'nvd-cve': { data: rec }, 'cisa-kev': { data: rec } } }, null, 1);
++const ca = allowedNames('_site/api/v1/consolidated/cyber.json', cons);
++assert.ok(ca.product.has('Seamless Donations') && !ca.vendor.has('x'));
++console.log('OK wording exemption (7 cases)');
+diff --git a/scripts/validate.mjs b/scripts/validate.mjs
+index 3c54a79..d03fcd3 100644
+--- a/scripts/validate.mjs
++++ b/scripts/validate.mjs
+@@ -8,16 +8,17 @@ import { join, dirname } from 'node:path';
+ const walk = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
+ const problems = [];
+ const fail = m => problems.push(m);
+-const hype = /\b(revolutionary|cutting[- ]edge|seamless(?:ly)?|world[- ]class|game[- ]changing)\b/i;
++import { HYPE as hype, allowedNames, hypeExempt } from './wording.mjs';   // one exemption by exact field path: third-party product and vendor names in nvd-cve and euvd records (security ruling, 1 Dec 2026)
+ const isTemplate = existsSync('.factory-template');
+ if (!existsSync('_site')) { console.error('FAILED: _site/ is not built: run node scripts/build.mjs'); process.exit(1); }
+ const files = walk('_site');
+ for (const f of [...files, 'hub.json', 'README.md']) {
+   if (!existsSync(f) || !/\.(html|js|css|json|md)$/.test(f)) continue;
+   const s = readFileSync(f, 'utf8');
++  const allowedNameFields = f.endsWith('.json') ? allowedNames(f, s) : null;
+   s.split('\n').forEach((line, i) => {
+     if (line.includes('—')) fail(`${f}:${i + 1}: em dash`);
+-    const m = line.match(hype); if (m) fail(`${f}:${i + 1}: hype word "${m[0]}"`);
++    const m = line.match(hype); if (m && !hypeExempt(line, allowedNameFields)) fail(`${f}:${i + 1}: hype word "${m[0]}"`);
+     if (!isTemplate && /__SITE_[A-Z]+__/.test(line)) fail(`${f}:${i + 1}: template placeholder left in a seeded site`);
+   });
+   if (f.endsWith('.html')) {
+diff --git a/scripts/wording.mjs b/scripts/wording.mjs
+new file mode 100644
+index 0000000..c581125
+--- /dev/null
++++ b/scripts/wording.mjs
+@@ -0,0 +1,44 @@
++// The wording check's one exemption (cl-6.security ruling, 1 Dec 2026, after the nvd-cve product "Seamless Donations"):
++// a third-party product or vendor NAME in a security record is not our wording. The exemption is by exact field path only:
++//   in nvd-cve and euvd records:  products[].vendor, products[].product, new_by_vendor[].vendor
++//   found in /api/v1/nvd-cve/latest.json, /api/v1/euvd/latest.json and, as sources.<id>.data, /api/v1/consolidated/cyber.json
++// and only for the wording check (the hype words). The em dash, secret, contact and address checks still run on those fields.
++// A line is exempt only when it is exactly such a field, its key is vendor or product, and its value is one that sits at an
++// allowed path in the parsed file. The same word in any other key, or in our own text in the same record, still fails.
++export const HYPE = /\b(revolutionary|cutting[- ]edge|seamless(?:ly)?|world[- ]class|game[- ]changing)\b/i;
++
++const RECORD_FILES = [/^_site\/api\/v1\/(nvd-cve|euvd)\/latest\.json$/];
++const CONSOLIDATED = /^_site\/api\/v1\/consolidated\/cyber\.json$/;
++
++function nameValues(record) {
++  const out = { vendor: new Set(), product: new Set() };
++  if (!record || typeof record !== 'object') return out;
++  const items = [...(Array.isArray(record.cves) ? record.cves : []), ...(Array.isArray(record.vulnerabilities) ? record.vulnerabilities : [])];
++  for (const it of items) for (const p of (Array.isArray(it?.products) ? it.products : [])) {
++    if (typeof p?.vendor === 'string') out.vendor.add(p.vendor);
++    if (typeof p?.product === 'string') out.product.add(p.product);
++  }
++  for (const v of (Array.isArray(record.new_by_vendor) ? record.new_by_vendor : [])) if (typeof v?.vendor === 'string') out.vendor.add(v.vendor);
++  return out;
++}
++
++/** The allowed name values for this file ({vendor:Set, product:Set}), or null when the file has no exemption. */
++export function allowedNames(file, text) {
++  let json; try { json = JSON.parse(text); } catch { return null; }
++  if (RECORD_FILES.some(r => r.test(file))) return nameValues(json);
++  if (CONSOLIDATED.test(file)) {
++    const out = { vendor: new Set(), product: new Set() };
++    for (const id of ['nvd-cve', 'euvd']) { const n = nameValues(json?.sources?.[id]?.data); n.vendor.forEach(x => out.vendor.add(x)); n.product.forEach(x => out.product.add(x)); }
++    return out;
++  }
++  return null;
++}
++
++/** True when this line of this file is a vendor/product name field that holds an allowed value. */
++export function hypeExempt(line, allowed) {
++  if (!allowed) return false;
++  const m = line.match(/^\s*"(vendor|product)":\s*("(?:[^"\\]|\\.)*")\s*,?\s*$/);
++  if (!m) return false;
++  let v; try { v = JSON.parse(m[2]); } catch { return false; }
++  return allowed[m[1]].has(v);
++}
