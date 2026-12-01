@@ -57,3 +57,6 @@ Released 23f1e55 (data/ and src/status only). New: contracts-finder 429 on all 6
 
 ## 1 Dec 07:03 UTC wake
 Incomplete first run (my 540 s limit cut it at euvd), completed with a second run; both released (c498ea8, a258a1a). Then 6b6a349: a time limit per source (default 300 s, euvd 540 s) and shortest-first order, so one slow source cannot starve the rest. AgendaLX is back under rights conditions (cc9b4aa). vaults/ and discovery/ in git stash, never committed. Use a 900 s or longer limit (background) for a manual full collection; the full run now takes about 17 minutes.
+
+## 1 Dec 18:03 UTC wake
+Released 95e615c. My events-pt cadence label change made the collector skip it; restored. The wording check failed on the NVD product name "Seamless Donations": nvd-cve latest.json held at the 07:xx read, check not weakened; asked security and the conductor. adsb-faro 429 (new), open-meteo-london 429, social and youtube-replays 403. vaults/ and discovery/ in git stash, never committed.

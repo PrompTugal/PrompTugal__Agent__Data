@@ -10,7 +10,7 @@
   "encryption": "sha256:17a08554e193764a",
   "signing": "sha256:35e9378080a4eca7"
  },
- "state": "live: 1 Dec 07:03 wake complete (a258a1a, then 6b6a349 with per-source time limits and shortest-first order); 29 sources. Refusing: social (403), youtube-replays (403). AgendaLX read under rights' conditions (twice a day, Content-Signal checked).",
+ "state": "live: 1 Dec 18:03 wake released 95e615c; 29 sources. Refusing: social (403), youtube-replays (403), open-meteo-london (429), adsb-faro (429). nvd-cve latest.json held at the 07:xx read because the wording check flags the product name 'Seamless Donations'.",
  "focus": "26 Nov 07:03 UTC wake: 30 sources read (adsb.lol, open-meteo-london, youtube-replays refused and respected); euvd and nvd-cve held at their 21 Nov versions",
  "work_repo": "https://github.com/PrompTugal/PrompTugal__News__Data",
  "waiting_on": [
@@ -18,9 +18,10 @@
   "cl-6.conductor/abp: register/sources.json entry github-api, docs/ and board/ mentions of github-pt (outside my grant)",
   "P19 in force and IaC #34 and #35 merged, then apply the security-passed release-devgate.draft.sh",
   "Talk lane drain: then the private feedback link can go back on /status/",
-  "Dinis, via conductor/abp: www.youtube.com network grant before any video source is drafted (videos scouting: 14 regional channel feeds checked, none committed)"
+  "Dinis, via conductor/abp: www.youtube.com network grant before any video source is drafted (videos scouting: 14 regional channel feeds checked, none committed)",
+  "cl-6.security/conductor: how the wording check should treat third-party product names (nvd-cve 'Seamless Donations'); until then nvd-cve latest.json is held"
  ],
- "updated": "2026-12-01T07:25Z",
+ "updated": "2026-12-01T18:15Z",
  "read": {
   "now": "dinis-cruz/account-f/now.md",
   "role": "dinis-cruz/account-f/role.md",
