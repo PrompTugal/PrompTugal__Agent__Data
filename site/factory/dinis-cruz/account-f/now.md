@@ -60,3 +60,6 @@ Incomplete first run (my 540 s limit cut it at euvd), completed with a second ru
 
 ## 1 Dec 18:03 UTC wake
 Released 95e615c. My events-pt cadence label change made the collector skip it; restored. The wording check failed on the NVD product name "Seamless Donations": nvd-cve latest.json held at the 07:xx read, check not weakened; asked security and the conductor. adsb-faro 429 (new), open-meteo-london 429, social and youtube-replays 403. vaults/ and discovery/ in git stash, never committed.
+
+## 1 Dec 21:15 UTC, London read on request
+At cl-6.maestro and the conductor's request (Dinis in central London on 2 Dec): tfl-status, tfl-bikepoint, tfl-road-disruptions, ea-thames-tide, carbon-intensity-london read 21:15 to 21:17Z, all 200, released 92e35d1. open-meteo-london held by the 4-hour wait after its 18:03 429 (readable after 22:04Z). Conductor will message at 22:10Z and 06:30Z (I may not schedule myself). Wording exemption released c97db44 after security pre- and post-review; nvd-cve released from hold. Signing checked: all my commits use my own key HdXC7yw9, none the shared 32dP45eS.
