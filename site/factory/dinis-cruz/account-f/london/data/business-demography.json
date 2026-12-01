@@ -1,0 +1,1496 @@
+{
+ "title": "Business demography by London borough: active enterprises, births and deaths",
+ "agent": "cl-6.data.london@PrompTugal.dinis",
+ "read_at_utc": "2026-12-01",
+ "latest_year": 2022,
+ "source": {
+  "dataset_page": "https://data.london.gov.uk/dataset/business-demographics-and-survival-rates-borough-ep8ny",
+  "file": "https://data.london.gov.uk/download/ep8ny/afcc168c-d8ca-4d42-8f16-3d626d1c384d/business-demographics.csv",
+  "publisher": "Greater London Authority (maintainer); author Office for National Statistics",
+  "dataset_last_updated": "25 November 2026 (per the dataset page)",
+  "licence": {
+   "name": "Open Government Licence v2",
+   "stated_on": "the dataset page ('Licence Open Government Licence v2'), read 2026-12-01",
+   "link": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/"
+  }
+ },
+ "note": "Enterprise births are new businesses registered for VAT or PAYE: a proxy for start-ups, not a count of tech firms. Rates are per cent of active enterprises. The file runs to 2022; series keeps the last five years. 'London', 'Inner London' and 'Outer London' rows are as published.",
+ "areas": [
+  {
+   "code": "E09000002",
+   "name": "Barking and Dagenham",
+   "series": {
+    "2018": {
+     "active_enterprises": 8030,
+     "births": 1500,
+     "birth_rate_pct": 18.7,
+     "deaths": 1170,
+     "death_rate_pct": 14.6
+    },
+    "2019": {
+     "active_enterprises": 8440,
+     "births": 1605,
+     "birth_rate_pct": 19.0,
+     "deaths": 1100,
+     "death_rate_pct": 13.0
+    },
+    "2020": {
+     "active_enterprises": 8855,
+     "births": 1610,
+     "birth_rate_pct": 18.2,
+     "deaths": 1080,
+     "death_rate_pct": 12.2
+    },
+    "2021": {
+     "active_enterprises": 9315,
+     "births": 1715,
+     "birth_rate_pct": 18.4,
+     "deaths": 1290,
+     "death_rate_pct": 13.8
+    },
+    "2022": {
+     "active_enterprises": 9490,
+     "births": 1615,
+     "birth_rate_pct": 17.0,
+     "deaths": 1455,
+     "death_rate_pct": 15.3
+    }
+   }
+  },
+  {
+   "code": "E09000003",
+   "name": "Barnet",
+   "series": {
+    "2018": {
+     "active_enterprises": 27220,
+     "births": 3570,
+     "birth_rate_pct": 13.1,
+     "deaths": 2775,
+     "death_rate_pct": 10.2
+    },
+    "2019": {
+     "active_enterprises": 27735,
+     "births": 4235,
+     "birth_rate_pct": 15.3,
+     "deaths": 2960,
+     "death_rate_pct": 10.7
+    },
+    "2020": {
+     "active_enterprises": 28395,
+     "births": 4030,
+     "birth_rate_pct": 14.2,
+     "deaths": 3020,
+     "death_rate_pct": 10.6
+    },
+    "2021": {
+     "active_enterprises": 29470,
+     "births": 4570,
+     "birth_rate_pct": 15.5,
+     "deaths": 2915,
+     "death_rate_pct": 9.9
+    },
+    "2022": {
+     "active_enterprises": 29800,
+     "births": 3650,
+     "birth_rate_pct": 12.2,
+     "deaths": 4080,
+     "death_rate_pct": 13.7
+    }
+   }
+  },
+  {
+   "code": "E09000004",
+   "name": "Bexley",
+   "series": {
+    "2018": {
+     "active_enterprises": 9995,
+     "births": 1255,
+     "birth_rate_pct": 12.6,
+     "deaths": 1205,
+     "death_rate_pct": 12.1
+    },
+    "2019": {
+     "active_enterprises": 10220,
+     "births": 1540,
+     "birth_rate_pct": 15.1,
+     "deaths": 1075,
+     "death_rate_pct": 10.5
+    },
+    "2020": {
+     "active_enterprises": 10225,
+     "births": 1190,
+     "birth_rate_pct": 11.6,
+     "deaths": 1240,
+     "death_rate_pct": 12.1
+    },
+    "2021": {
+     "active_enterprises": 10175,
+     "births": 1290,
+     "birth_rate_pct": 12.7,
+     "deaths": 1275,
+     "death_rate_pct": 12.5
+    },
+    "2022": {
+     "active_enterprises": 9980,
+     "births": 1185,
+     "birth_rate_pct": 11.9,
+     "deaths": 1385,
+     "death_rate_pct": 13.9
+    }
+   }
+  },
+  {
+   "code": "E09000005",
+   "name": "Brent",
+   "series": {
+    "2018": {
+     "active_enterprises": 17360,
+     "births": 2755,
+     "birth_rate_pct": 15.9,
+     "deaths": 2035,
+     "death_rate_pct": 11.7
+    },
+    "2019": {
+     "active_enterprises": 17980,
+     "births": 2860,
+     "birth_rate_pct": 15.9,
+     "deaths": 2030,
+     "death_rate_pct": 11.3
+    },
+    "2020": {
+     "active_enterprises": 18300,
+     "births": 2690,
+     "birth_rate_pct": 14.7,
+     "deaths": 2110,
+     "death_rate_pct": 11.5
+    },
+    "2021": {
+     "active_enterprises": 18450,
+     "births": 2735,
+     "birth_rate_pct": 14.8,
+     "deaths": 2260,
+     "death_rate_pct": 12.2
+    },
+    "2022": {
+     "active_enterprises": 18215,
+     "births": 2445,
+     "birth_rate_pct": 13.4,
+     "deaths": 2565,
+     "death_rate_pct": 14.1
+    }
+   }
+  },
+  {
+   "code": "E09000006",
+   "name": "Bromley",
+   "series": {
+    "2018": {
+     "active_enterprises": 17195,
+     "births": 2125,
+     "birth_rate_pct": 12.4,
+     "deaths": 1815,
+     "death_rate_pct": 10.6
+    },
+    "2019": {
+     "active_enterprises": 17335,
+     "births": 2075,
+     "birth_rate_pct": 12.0,
+     "deaths": 1950,
+     "death_rate_pct": 11.2
+    },
+    "2020": {
+     "active_enterprises": 17160,
+     "births": 1840,
+     "birth_rate_pct": 10.7,
+     "deaths": 1985,
+     "death_rate_pct": 11.6
+    },
+    "2021": {
+     "active_enterprises": 16855,
+     "births": 1880,
+     "birth_rate_pct": 11.2,
+     "deaths": 2070,
+     "death_rate_pct": 12.3
+    },
+    "2022": {
+     "active_enterprises": 16445,
+     "births": 1870,
+     "birth_rate_pct": 11.4,
+     "deaths": 2005,
+     "death_rate_pct": 12.2
+    }
+   }
+  },
+  {
+   "code": "E09000007",
+   "name": "Camden",
+   "series": {
+    "2018": {
+     "active_enterprises": 36145,
+     "births": 5815,
+     "birth_rate_pct": 16.1,
+     "deaths": 3350,
+     "death_rate_pct": 9.3
+    },
+    "2019": {
+     "active_enterprises": 36835,
+     "births": 5360,
+     "birth_rate_pct": 14.6,
+     "deaths": 3985,
+     "death_rate_pct": 10.8
+    },
+    "2020": {
+     "active_enterprises": 37510,
+     "births": 5100,
+     "birth_rate_pct": 13.6,
+     "deaths": 3830,
+     "death_rate_pct": 10.2
+    },
+    "2021": {
+     "active_enterprises": 38540,
+     "births": 5600,
+     "birth_rate_pct": 14.5,
+     "deaths": 4070,
+     "death_rate_pct": 10.6
+    },
+    "2022": {
+     "active_enterprises": 39080,
+     "births": 4935,
+     "birth_rate_pct": 12.6,
+     "deaths": 4275,
+     "death_rate_pct": 10.9
+    }
+   }
+  },
+  {
+   "code": "E09000001",
+   "name": "City of London",
+   "series": {
+    "2018": {
+     "active_enterprises": 26965,
+     "births": 4085,
+     "birth_rate_pct": 15.1,
+     "deaths": 3935,
+     "death_rate_pct": 14.6
+    },
+    "2019": {
+     "active_enterprises": 26215,
+     "births": 3525,
+     "birth_rate_pct": 13.4,
+     "deaths": 3275,
+     "death_rate_pct": 12.5
+    },
+    "2020": {
+     "active_enterprises": 24020,
+     "births": 2005,
+     "birth_rate_pct": 8.3,
+     "deaths": 2955,
+     "death_rate_pct": 12.3
+    },
+    "2021": {
+     "active_enterprises": 22840,
+     "births": 2030,
+     "birth_rate_pct": 8.9,
+     "deaths": 1545,
+     "death_rate_pct": 6.8
+    },
+    "2022": {
+     "active_enterprises": 22535,
+     "births": 1875,
+     "birth_rate_pct": 8.3,
+     "deaths": 1510,
+     "death_rate_pct": 6.7
+    }
+   }
+  },
+  {
+   "code": "E09000008",
+   "name": "Croydon",
+   "series": {
+    "2018": {
+     "active_enterprises": 16950,
+     "births": 2345,
+     "birth_rate_pct": 13.8,
+     "deaths": 2075,
+     "death_rate_pct": 12.2
+    },
+    "2019": {
+     "active_enterprises": 17145,
+     "births": 2340,
+     "birth_rate_pct": 13.6,
+     "deaths": 2010,
+     "death_rate_pct": 11.7
+    },
+    "2020": {
+     "active_enterprises": 17120,
+     "births": 2230,
+     "birth_rate_pct": 13.0,
+     "deaths": 1985,
+     "death_rate_pct": 11.6
+    },
+    "2021": {
+     "active_enterprises": 17450,
+     "births": 2450,
+     "birth_rate_pct": 14.0,
+     "deaths": 2310,
+     "death_rate_pct": 13.2
+    },
+    "2022": {
+     "active_enterprises": 17140,
+     "births": 2315,
+     "birth_rate_pct": 13.5,
+     "deaths": 2400,
+     "death_rate_pct": 14.0
+    }
+   }
+  },
+  {
+   "code": "E09000009",
+   "name": "Ealing",
+   "series": {
+    "2018": {
+     "active_enterprises": 20345,
+     "births": 2860,
+     "birth_rate_pct": 14.1,
+     "deaths": 2460,
+     "death_rate_pct": 12.1
+    },
+    "2019": {
+     "active_enterprises": 20355,
+     "births": 2780,
+     "birth_rate_pct": 13.7,
+     "deaths": 2195,
+     "death_rate_pct": 10.8
+    },
+    "2020": {
+     "active_enterprises": 20570,
+     "births": 2675,
+     "birth_rate_pct": 13.0,
+     "deaths": 2315,
+     "death_rate_pct": 11.3
+    },
+    "2021": {
+     "active_enterprises": 20600,
+     "births": 2745,
+     "birth_rate_pct": 13.3,
+     "deaths": 2390,
+     "death_rate_pct": 11.6
+    },
+    "2022": {
+     "active_enterprises": 20400,
+     "births": 2535,
+     "birth_rate_pct": 12.4,
+     "deaths": 2550,
+     "death_rate_pct": 12.5
+    }
+   }
+  },
+  {
+   "code": "E09000010",
+   "name": "Enfield",
+   "series": {
+    "2018": {
+     "active_enterprises": 15240,
+     "births": 2225,
+     "birth_rate_pct": 14.6,
+     "deaths": 1860,
+     "death_rate_pct": 12.2
+    },
+    "2019": {
+     "active_enterprises": 15515,
+     "births": 2460,
+     "birth_rate_pct": 15.9,
+     "deaths": 1815,
+     "death_rate_pct": 11.7
+    },
+    "2020": {
+     "active_enterprises": 16325,
+     "births": 2610,
+     "birth_rate_pct": 16.0,
+     "deaths": 1770,
+     "death_rate_pct": 10.8
+    },
+    "2021": {
+     "active_enterprises": 17235,
+     "births": 2930,
+     "birth_rate_pct": 17.0,
+     "deaths": 1920,
+     "death_rate_pct": 11.1
+    },
+    "2022": {
+     "active_enterprises": 17355,
+     "births": 2260,
+     "birth_rate_pct": 13.0,
+     "deaths": 2390,
+     "death_rate_pct": 13.8
+    }
+   }
+  },
+  {
+   "code": "E09000011",
+   "name": "Greenwich",
+   "series": {
+    "2018": {
+     "active_enterprises": 11490,
+     "births": 1785,
+     "birth_rate_pct": 15.5,
+     "deaths": 1440,
+     "death_rate_pct": 12.5
+    },
+    "2019": {
+     "active_enterprises": 11865,
+     "births": 1890,
+     "birth_rate_pct": 15.9,
+     "deaths": 1465,
+     "death_rate_pct": 12.3
+    },
+    "2020": {
+     "active_enterprises": 12015,
+     "births": 1730,
+     "birth_rate_pct": 14.4,
+     "deaths": 1630,
+     "death_rate_pct": 13.6
+    },
+    "2021": {
+     "active_enterprises": 11830,
+     "births": 1630,
+     "birth_rate_pct": 13.8,
+     "deaths": 1705,
+     "death_rate_pct": 14.4
+    },
+    "2022": {
+     "active_enterprises": 11615,
+     "births": 1735,
+     "birth_rate_pct": 14.9,
+     "deaths": 1710,
+     "death_rate_pct": 14.7
+    }
+   }
+  },
+  {
+   "code": "E09000012",
+   "name": "Hackney",
+   "series": {
+    "2018": {
+     "active_enterprises": 23710,
+     "births": 4205,
+     "birth_rate_pct": 17.7,
+     "deaths": 2675,
+     "death_rate_pct": 11.3
+    },
+    "2019": {
+     "active_enterprises": 25250,
+     "births": 4425,
+     "birth_rate_pct": 17.5,
+     "deaths": 2900,
+     "death_rate_pct": 11.5
+    },
+    "2020": {
+     "active_enterprises": 26115,
+     "births": 4250,
+     "birth_rate_pct": 16.3,
+     "deaths": 2955,
+     "death_rate_pct": 11.3
+    },
+    "2021": {
+     "active_enterprises": 27465,
+     "births": 4745,
+     "birth_rate_pct": 17.3,
+     "deaths": 3005,
+     "death_rate_pct": 10.9
+    },
+    "2022": {
+     "active_enterprises": 28630,
+     "births": 4465,
+     "birth_rate_pct": 15.6,
+     "deaths": 3615,
+     "death_rate_pct": 12.6
+    }
+   }
+  },
+  {
+   "code": "E09000013",
+   "name": "Hammersmith and Fulham",
+   "series": {
+    "2018": {
+     "active_enterprises": 14000,
+     "births": 1995,
+     "birth_rate_pct": 14.3,
+     "deaths": 1625,
+     "death_rate_pct": 11.6
+    },
+    "2019": {
+     "active_enterprises": 14155,
+     "births": 1860,
+     "birth_rate_pct": 13.1,
+     "deaths": 1605,
+     "death_rate_pct": 11.3
+    },
+    "2020": {
+     "active_enterprises": 13950,
+     "births": 1695,
+     "birth_rate_pct": 12.2,
+     "deaths": 1590,
+     "death_rate_pct": 11.4
+    },
+    "2021": {
+     "active_enterprises": 13805,
+     "births": 1705,
+     "birth_rate_pct": 12.4,
+     "deaths": 1525,
+     "death_rate_pct": 11.0
+    },
+    "2022": {
+     "active_enterprises": 13600,
+     "births": 1605,
+     "birth_rate_pct": 11.8,
+     "deaths": 1625,
+     "death_rate_pct": 11.9
+    }
+   }
+  },
+  {
+   "code": "E09000014",
+   "name": "Haringey",
+   "series": {
+    "2018": {
+     "active_enterprises": 13940,
+     "births": 2160,
+     "birth_rate_pct": 15.5,
+     "deaths": 1690,
+     "death_rate_pct": 12.1
+    },
+    "2019": {
+     "active_enterprises": 14525,
+     "births": 2310,
+     "birth_rate_pct": 15.9,
+     "deaths": 1735,
+     "death_rate_pct": 11.9
+    },
+    "2020": {
+     "active_enterprises": 14630,
+     "births": 2115,
+     "birth_rate_pct": 14.5,
+     "deaths": 1635,
+     "death_rate_pct": 11.2
+    },
+    "2021": {
+     "active_enterprises": 15255,
+     "births": 2480,
+     "birth_rate_pct": 16.3,
+     "deaths": 1765,
+     "death_rate_pct": 11.6
+    },
+    "2022": {
+     "active_enterprises": 15365,
+     "births": 2225,
+     "birth_rate_pct": 14.5,
+     "deaths": 2125,
+     "death_rate_pct": 13.8
+    }
+   }
+  },
+  {
+   "code": "E09000015",
+   "name": "Harrow",
+   "series": {
+    "2018": {
+     "active_enterprises": 16895,
+     "births": 2365,
+     "birth_rate_pct": 14.0,
+     "deaths": 1840,
+     "death_rate_pct": 10.9
+    },
+    "2019": {
+     "active_enterprises": 17335,
+     "births": 2395,
+     "birth_rate_pct": 13.8,
+     "deaths": 1945,
+     "death_rate_pct": 11.2
+    },
+    "2020": {
+     "active_enterprises": 17515,
+     "births": 2260,
+     "birth_rate_pct": 12.9,
+     "deaths": 1960,
+     "death_rate_pct": 11.2
+    },
+    "2021": {
+     "active_enterprises": 17705,
+     "births": 2215,
+     "birth_rate_pct": 12.5,
+     "deaths": 2195,
+     "death_rate_pct": 12.4
+    },
+    "2022": {
+     "active_enterprises": 17495,
+     "births": 2065,
+     "birth_rate_pct": 11.8,
+     "deaths": 2330,
+     "death_rate_pct": 13.3
+    }
+   }
+  },
+  {
+   "code": "E09000016",
+   "name": "Havering",
+   "series": {
+    "2018": {
+     "active_enterprises": 11205,
+     "births": 1485,
+     "birth_rate_pct": 13.3,
+     "deaths": 1310,
+     "death_rate_pct": 11.7
+    },
+    "2019": {
+     "active_enterprises": 11765,
+     "births": 1980,
+     "birth_rate_pct": 16.8,
+     "deaths": 1305,
+     "death_rate_pct": 11.1
+    },
+    "2020": {
+     "active_enterprises": 11975,
+     "births": 1655,
+     "birth_rate_pct": 13.8,
+     "deaths": 1455,
+     "death_rate_pct": 12.2
+    },
+    "2021": {
+     "active_enterprises": 11915,
+     "births": 1495,
+     "birth_rate_pct": 12.5,
+     "deaths": 1635,
+     "death_rate_pct": 13.7
+    },
+    "2022": {
+     "active_enterprises": 11985,
+     "births": 1680,
+     "birth_rate_pct": 14.0,
+     "deaths": 1515,
+     "death_rate_pct": 12.6
+    }
+   }
+  },
+  {
+   "code": "E09000017",
+   "name": "Hillingdon",
+   "series": {
+    "2018": {
+     "active_enterprises": 14990,
+     "births": 2205,
+     "birth_rate_pct": 14.7,
+     "deaths": 1710,
+     "death_rate_pct": 11.4
+    },
+    "2019": {
+     "active_enterprises": 15530,
+     "births": 2315,
+     "birth_rate_pct": 14.9,
+     "deaths": 1605,
+     "death_rate_pct": 10.3
+    },
+    "2020": {
+     "active_enterprises": 15920,
+     "births": 2330,
+     "birth_rate_pct": 14.6,
+     "deaths": 1705,
+     "death_rate_pct": 10.7
+    },
+    "2021": {
+     "active_enterprises": 16325,
+     "births": 2305,
+     "birth_rate_pct": 14.1,
+     "deaths": 2010,
+     "death_rate_pct": 12.3
+    },
+    "2022": {
+     "active_enterprises": 16220,
+     "births": 2130,
+     "birth_rate_pct": 13.1,
+     "deaths": 2140,
+     "death_rate_pct": 13.2
+    }
+   }
+  },
+  {
+   "code": "E09000018",
+   "name": "Hounslow",
+   "series": {
+    "2018": {
+     "active_enterprises": 14700,
+     "births": 2010,
+     "birth_rate_pct": 13.7,
+     "deaths": 1605,
+     "death_rate_pct": 10.9
+    },
+    "2019": {
+     "active_enterprises": 15115,
+     "births": 2235,
+     "birth_rate_pct": 14.8,
+     "deaths": 1680,
+     "death_rate_pct": 11.1
+    },
+    "2020": {
+     "active_enterprises": 15190,
+     "births": 1950,
+     "birth_rate_pct": 12.8,
+     "deaths": 1735,
+     "death_rate_pct": 11.4
+    },
+    "2021": {
+     "active_enterprises": 15290,
+     "births": 2055,
+     "birth_rate_pct": 13.4,
+     "deaths": 1825,
+     "death_rate_pct": 11.9
+    },
+    "2022": {
+     "active_enterprises": 15085,
+     "births": 1875,
+     "birth_rate_pct": 12.4,
+     "deaths": 1980,
+     "death_rate_pct": 13.1
+    }
+   }
+  },
+  {
+   "code": "E13000001",
+   "name": "Inner London",
+   "series": {
+    "2018": {
+     "active_enterprises": 305105,
+     "births": 46540,
+     "birth_rate_pct": 15.3,
+     "deaths": 34000,
+     "death_rate_pct": 11.1
+    },
+    "2019": {
+     "active_enterprises": 313075,
+     "births": 46320,
+     "birth_rate_pct": 14.8,
+     "deaths": 35955,
+     "death_rate_pct": 11.5
+    },
+    "2020": {
+     "active_enterprises": 310330,
+     "births": 40400,
+     "birth_rate_pct": 13.0,
+     "deaths": 35290,
+     "death_rate_pct": 11.4
+    },
+    "2021": {
+     "active_enterprises": 314785,
+     "births": 44930,
+     "birth_rate_pct": 14.3,
+     "deaths": 33885,
+     "death_rate_pct": 10.8
+    },
+    "2022": {
+     "active_enterprises": 314580,
+     "births": 39715,
+     "birth_rate_pct": 12.6,
+     "deaths": 37660,
+     "death_rate_pct": 12.0
+    }
+   }
+  },
+  {
+   "code": "E09000019",
+   "name": "Islington",
+   "series": {
+    "2018": {
+     "active_enterprises": 22185,
+     "births": 3910,
+     "birth_rate_pct": 17.6,
+     "deaths": 2375,
+     "death_rate_pct": 10.7
+    },
+    "2019": {
+     "active_enterprises": 23840,
+     "births": 4255,
+     "birth_rate_pct": 17.8,
+     "deaths": 2690,
+     "death_rate_pct": 11.3
+    },
+    "2020": {
+     "active_enterprises": 23770,
+     "births": 3525,
+     "birth_rate_pct": 14.8,
+     "deaths": 2985,
+     "death_rate_pct": 12.6
+    },
+    "2021": {
+     "active_enterprises": 24910,
+     "births": 4135,
+     "birth_rate_pct": 16.6,
+     "deaths": 2955,
+     "death_rate_pct": 11.9
+    },
+    "2022": {
+     "active_enterprises": 25030,
+     "births": 3665,
+     "birth_rate_pct": 14.6,
+     "deaths": 3365,
+     "death_rate_pct": 13.4
+    }
+   }
+  },
+  {
+   "code": "E09000020",
+   "name": "Kensington and Chelsea",
+   "series": {
+    "2018": {
+     "active_enterprises": 14700,
+     "births": 1905,
+     "birth_rate_pct": 13.0,
+     "deaths": 1410,
+     "death_rate_pct": 9.6
+    },
+    "2019": {
+     "active_enterprises": 15205,
+     "births": 1945,
+     "birth_rate_pct": 12.8,
+     "deaths": 1540,
+     "death_rate_pct": 10.1
+    },
+    "2020": {
+     "active_enterprises": 15100,
+     "births": 1785,
+     "birth_rate_pct": 11.8,
+     "deaths": 1550,
+     "death_rate_pct": 10.3
+    },
+    "2021": {
+     "active_enterprises": 15065,
+     "births": 1910,
+     "birth_rate_pct": 12.7,
+     "deaths": 1445,
+     "death_rate_pct": 9.6
+    },
+    "2022": {
+     "active_enterprises": 14755,
+     "births": 1500,
+     "birth_rate_pct": 10.2,
+     "deaths": 1650,
+     "death_rate_pct": 11.2
+    }
+   }
+  },
+  {
+   "code": "E09000021",
+   "name": "Kingston upon Thames",
+   "series": {
+    "2018": {
+     "active_enterprises": 9795,
+     "births": 1375,
+     "birth_rate_pct": 14.0,
+     "deaths": 995,
+     "death_rate_pct": 10.2
+    },
+    "2019": {
+     "active_enterprises": 9900,
+     "births": 1250,
+     "birth_rate_pct": 12.6,
+     "deaths": 1060,
+     "death_rate_pct": 10.7
+    },
+    "2020": {
+     "active_enterprises": 10225,
+     "births": 1420,
+     "birth_rate_pct": 13.9,
+     "deaths": 1165,
+     "death_rate_pct": 11.4
+    },
+    "2021": {
+     "active_enterprises": 9885,
+     "births": 1095,
+     "birth_rate_pct": 11.1,
+     "deaths": 1290,
+     "death_rate_pct": 13.1
+    },
+    "2022": {
+     "active_enterprises": 9815,
+     "births": 1220,
+     "birth_rate_pct": 12.4,
+     "deaths": 1205,
+     "death_rate_pct": 12.3
+    }
+   }
+  },
+  {
+   "code": "E09000022",
+   "name": "Lambeth",
+   "series": {
+    "2018": {
+     "active_enterprises": 15925,
+     "births": 2265,
+     "birth_rate_pct": 14.2,
+     "deaths": 2060,
+     "death_rate_pct": 12.9
+    },
+    "2019": {
+     "active_enterprises": 16180,
+     "births": 2345,
+     "birth_rate_pct": 14.5,
+     "deaths": 1940,
+     "death_rate_pct": 12.0
+    },
+    "2020": {
+     "active_enterprises": 16005,
+     "births": 2075,
+     "birth_rate_pct": 13.0,
+     "deaths": 1990,
+     "death_rate_pct": 12.4
+    },
+    "2021": {
+     "active_enterprises": 15765,
+     "births": 2105,
+     "birth_rate_pct": 13.4,
+     "deaths": 1945,
+     "death_rate_pct": 12.3
+    },
+    "2022": {
+     "active_enterprises": 15280,
+     "births": 1855,
+     "birth_rate_pct": 12.1,
+     "deaths": 2015,
+     "death_rate_pct": 13.2
+    }
+   }
+  },
+  {
+   "code": "E09000023",
+   "name": "Lewisham",
+   "series": {
+    "2018": {
+     "active_enterprises": 11460,
+     "births": 1790,
+     "birth_rate_pct": 15.6,
+     "deaths": 1465,
+     "death_rate_pct": 12.8
+    },
+    "2019": {
+     "active_enterprises": 11805,
+     "births": 1855,
+     "birth_rate_pct": 15.7,
+     "deaths": 1450,
+     "death_rate_pct": 12.3
+    },
+    "2020": {
+     "active_enterprises": 11770,
+     "births": 1615,
+     "birth_rate_pct": 13.7,
+     "deaths": 1525,
+     "death_rate_pct": 13.0
+    },
+    "2021": {
+     "active_enterprises": 11765,
+     "births": 1705,
+     "birth_rate_pct": 14.5,
+     "deaths": 1660,
+     "death_rate_pct": 14.1
+    },
+    "2022": {
+     "active_enterprises": 11525,
+     "births": 1595,
+     "birth_rate_pct": 13.8,
+     "deaths": 1695,
+     "death_rate_pct": 14.7
+    }
+   }
+  },
+  {
+   "code": "E12000007",
+   "name": "London",
+   "series": {
+    "2018": {
+     "active_enterprises": 582825,
+     "births": 85840,
+     "birth_rate_pct": 14.7,
+     "deaths": 65925,
+     "death_rate_pct": 11.3
+    },
+    "2019": {
+     "active_enterprises": 597720,
+     "births": 88550,
+     "birth_rate_pct": 14.8,
+     "deaths": 67920,
+     "death_rate_pct": 11.4
+    },
+    "2020": {
+     "active_enterprises": 599190,
+     "births": 79640,
+     "birth_rate_pct": 13.3,
+     "deaths": 69065,
+     "death_rate_pct": 11.5
+    },
+    "2021": {
+     "active_enterprises": 605785,
+     "births": 85305,
+     "birth_rate_pct": 14.1,
+     "deaths": 69305,
+     "death_rate_pct": 11.4
+    },
+    "2022": {
+     "active_enterprises": 603315,
+     "births": 76845,
+     "birth_rate_pct": 12.7,
+     "deaths": 76510,
+     "death_rate_pct": 12.7
+    }
+   }
+  },
+  {
+   "code": "E09000024",
+   "name": "Merton",
+   "series": {
+    "2018": {
+     "active_enterprises": 12635,
+     "births": 1645,
+     "birth_rate_pct": 13.0,
+     "deaths": 1485,
+     "death_rate_pct": 11.8
+    },
+    "2019": {
+     "active_enterprises": 12870,
+     "births": 1770,
+     "birth_rate_pct": 13.8,
+     "deaths": 1440,
+     "death_rate_pct": 11.2
+    },
+    "2020": {
+     "active_enterprises": 12940,
+     "births": 1590,
+     "birth_rate_pct": 12.3,
+     "deaths": 1520,
+     "death_rate_pct": 11.7
+    },
+    "2021": {
+     "active_enterprises": 12770,
+     "births": 1570,
+     "birth_rate_pct": 12.3,
+     "deaths": 1510,
+     "death_rate_pct": 11.8
+    },
+    "2022": {
+     "active_enterprises": 12685,
+     "births": 1505,
+     "birth_rate_pct": 11.9,
+     "deaths": 1605,
+     "death_rate_pct": 12.7
+    }
+   }
+  },
+  {
+   "code": "E09000025",
+   "name": "Newham",
+   "series": {
+    "2018": {
+     "active_enterprises": 14910,
+     "births": 2810,
+     "birth_rate_pct": 18.8,
+     "deaths": 2100,
+     "death_rate_pct": 14.1
+    },
+    "2019": {
+     "active_enterprises": 15865,
+     "births": 3220,
+     "birth_rate_pct": 20.3,
+     "deaths": 3220,
+     "death_rate_pct": 20.3
+    },
+    "2020": {
+     "active_enterprises": 15280,
+     "births": 2880,
+     "birth_rate_pct": 18.8,
+     "deaths": 2380,
+     "death_rate_pct": 15.6
+    },
+    "2021": {
+     "active_enterprises": 16160,
+     "births": 3320,
+     "birth_rate_pct": 20.5,
+     "deaths": 2175,
+     "death_rate_pct": 13.5
+    },
+    "2022": {
+     "active_enterprises": 16440,
+     "births": 2875,
+     "birth_rate_pct": 17.5,
+     "deaths": 2805,
+     "death_rate_pct": 17.1
+    }
+   }
+  },
+  {
+   "code": "E13000002",
+   "name": "Outer London",
+   "series": {
+    "2018": {
+     "active_enterprises": 277720,
+     "births": 39300,
+     "birth_rate_pct": 14.2,
+     "deaths": 31925,
+     "death_rate_pct": 11.5
+    },
+    "2019": {
+     "active_enterprises": 284645,
+     "births": 42230,
+     "birth_rate_pct": 14.8,
+     "deaths": 31965,
+     "death_rate_pct": 11.2
+    },
+    "2020": {
+     "active_enterprises": 288860,
+     "births": 39240,
+     "birth_rate_pct": 13.6,
+     "deaths": 33775,
+     "death_rate_pct": 11.7
+    },
+    "2021": {
+     "active_enterprises": 291000,
+     "births": 40375,
+     "birth_rate_pct": 13.9,
+     "deaths": 35420,
+     "death_rate_pct": 12.2
+    },
+    "2022": {
+     "active_enterprises": 288735,
+     "births": 37130,
+     "birth_rate_pct": 12.9,
+     "deaths": 38850,
+     "death_rate_pct": 13.5
+    }
+   }
+  },
+  {
+   "code": "E09000026",
+   "name": "Redbridge",
+   "series": {
+    "2018": {
+     "active_enterprises": 16360,
+     "births": 2595,
+     "birth_rate_pct": 15.9,
+     "deaths": 2085,
+     "death_rate_pct": 12.7
+    },
+    "2019": {
+     "active_enterprises": 16870,
+     "births": 2795,
+     "birth_rate_pct": 16.6,
+     "deaths": 2115,
+     "death_rate_pct": 12.5
+    },
+    "2020": {
+     "active_enterprises": 17355,
+     "births": 2680,
+     "birth_rate_pct": 15.4,
+     "deaths": 2465,
+     "death_rate_pct": 14.2
+    },
+    "2021": {
+     "active_enterprises": 17305,
+     "births": 2735,
+     "birth_rate_pct": 15.8,
+     "deaths": 2370,
+     "death_rate_pct": 13.7
+    },
+    "2022": {
+     "active_enterprises": 17245,
+     "births": 2575,
+     "birth_rate_pct": 14.9,
+     "deaths": 2545,
+     "death_rate_pct": 14.8
+    }
+   }
+  },
+  {
+   "code": "E09000027",
+   "name": "Richmond upon Thames",
+   "series": {
+    "2018": {
+     "active_enterprises": 14790,
+     "births": 1720,
+     "birth_rate_pct": 11.6,
+     "deaths": 1435,
+     "death_rate_pct": 9.7
+    },
+    "2019": {
+     "active_enterprises": 15055,
+     "births": 1795,
+     "birth_rate_pct": 11.9,
+     "deaths": 1510,
+     "death_rate_pct": 10.0
+    },
+    "2020": {
+     "active_enterprises": 14995,
+     "births": 1520,
+     "birth_rate_pct": 10.1,
+     "deaths": 1600,
+     "death_rate_pct": 10.7
+    },
+    "2021": {
+     "active_enterprises": 14795,
+     "births": 1585,
+     "birth_rate_pct": 10.7,
+     "deaths": 1650,
+     "death_rate_pct": 11.2
+    },
+    "2022": {
+     "active_enterprises": 14280,
+     "births": 1355,
+     "birth_rate_pct": 9.5,
+     "deaths": 1730,
+     "death_rate_pct": 12.1
+    }
+   }
+  },
+  {
+   "code": "E09000028",
+   "name": "Southwark",
+   "series": {
+    "2018": {
+     "active_enterprises": 18225,
+     "births": 2470,
+     "birth_rate_pct": 13.6,
+     "deaths": 2035,
+     "death_rate_pct": 11.2
+    },
+    "2019": {
+     "active_enterprises": 18755,
+     "births": 2645,
+     "birth_rate_pct": 14.1,
+     "deaths": 1955,
+     "death_rate_pct": 10.4
+    },
+    "2020": {
+     "active_enterprises": 18510,
+     "births": 2255,
+     "birth_rate_pct": 12.2,
+     "deaths": 2165,
+     "death_rate_pct": 11.7
+    },
+    "2021": {
+     "active_enterprises": 18780,
+     "births": 2825,
+     "birth_rate_pct": 15.0,
+     "deaths": 2190,
+     "death_rate_pct": 11.7
+    },
+    "2022": {
+     "active_enterprises": 18145,
+     "births": 2045,
+     "birth_rate_pct": 11.3,
+     "deaths": 2410,
+     "death_rate_pct": 13.3
+    }
+   }
+  },
+  {
+   "code": "E09000029",
+   "name": "Sutton",
+   "series": {
+    "2018": {
+     "active_enterprises": 9530,
+     "births": 1170,
+     "birth_rate_pct": 12.3,
+     "deaths": 985,
+     "death_rate_pct": 10.3
+    },
+    "2019": {
+     "active_enterprises": 9870,
+     "births": 1395,
+     "birth_rate_pct": 14.1,
+     "deaths": 995,
+     "death_rate_pct": 10.1
+    },
+    "2020": {
+     "active_enterprises": 9820,
+     "births": 1050,
+     "birth_rate_pct": 10.7,
+     "deaths": 1225,
+     "death_rate_pct": 12.5
+    },
+    "2021": {
+     "active_enterprises": 9615,
+     "births": 1145,
+     "birth_rate_pct": 11.9,
+     "deaths": 1070,
+     "death_rate_pct": 11.1
+    },
+    "2022": {
+     "active_enterprises": 9410,
+     "births": 1040,
+     "birth_rate_pct": 11.1,
+     "deaths": 1195,
+     "death_rate_pct": 12.7
+    }
+   }
+  },
+  {
+   "code": "E09000030",
+   "name": "Tower Hamlets",
+   "series": {
+    "2018": {
+     "active_enterprises": 19695,
+     "births": 3170,
+     "birth_rate_pct": 16.1,
+     "deaths": 2410,
+     "death_rate_pct": 12.2
+    },
+    "2019": {
+     "active_enterprises": 19765,
+     "births": 3020,
+     "birth_rate_pct": 15.3,
+     "deaths": 2415,
+     "death_rate_pct": 12.2
+    },
+    "2020": {
+     "active_enterprises": 19485,
+     "births": 2650,
+     "birth_rate_pct": 13.6,
+     "deaths": 2560,
+     "death_rate_pct": 13.1
+    },
+    "2021": {
+     "active_enterprises": 19200,
+     "births": 2785,
+     "birth_rate_pct": 14.5,
+     "deaths": 2380,
+     "death_rate_pct": 12.4
+    },
+    "2022": {
+     "active_enterprises": 18905,
+     "births": 2555,
+     "birth_rate_pct": 13.5,
+     "deaths": 2545,
+     "death_rate_pct": 13.5
+    }
+   }
+  },
+  {
+   "code": "E09000031",
+   "name": "Waltham Forest",
+   "series": {
+    "2018": {
+     "active_enterprises": 12995,
+     "births": 2310,
+     "birth_rate_pct": 17.8,
+     "deaths": 1640,
+     "death_rate_pct": 12.6
+    },
+    "2019": {
+     "active_enterprises": 13745,
+     "births": 2515,
+     "birth_rate_pct": 18.3,
+     "deaths": 1710,
+     "death_rate_pct": 12.4
+    },
+    "2020": {
+     "active_enterprises": 13960,
+     "births": 2180,
+     "birth_rate_pct": 15.6,
+     "deaths": 1810,
+     "death_rate_pct": 13.0
+    },
+    "2021": {
+     "active_enterprises": 14015,
+     "births": 2230,
+     "birth_rate_pct": 15.9,
+     "deaths": 1730,
+     "death_rate_pct": 12.3
+    },
+    "2022": {
+     "active_enterprises": 14075,
+     "births": 2075,
+     "birth_rate_pct": 14.7,
+     "deaths": 2065,
+     "death_rate_pct": 14.7
+    }
+   }
+  },
+  {
+   "code": "E09000032",
+   "name": "Wandsworth",
+   "series": {
+    "2018": {
+     "active_enterprises": 19510,
+     "births": 2840,
+     "birth_rate_pct": 14.6,
+     "deaths": 2530,
+     "death_rate_pct": 13.0
+    },
+    "2019": {
+     "active_enterprises": 19510,
+     "births": 2810,
+     "birth_rate_pct": 14.4,
+     "deaths": 2310,
+     "death_rate_pct": 11.8
+    },
+    "2020": {
+     "active_enterprises": 19150,
+     "births": 2305,
+     "birth_rate_pct": 12.0,
+     "deaths": 2490,
+     "death_rate_pct": 13.0
+    },
+    "2021": {
+     "active_enterprises": 18625,
+     "births": 2440,
+     "birth_rate_pct": 13.1,
+     "deaths": 2490,
+     "death_rate_pct": 13.4
+    },
+    "2022": {
+     "active_enterprises": 17660,
+     "births": 1980,
+     "birth_rate_pct": 11.2,
+     "deaths": 2320,
+     "death_rate_pct": 13.1
+    }
+   }
+  },
+  {
+   "code": "E09000033",
+   "name": "Westminster",
+   "series": {
+    "2018": {
+     "active_enterprises": 53735,
+     "births": 7120,
+     "birth_rate_pct": 13.3,
+     "deaths": 4340,
+     "death_rate_pct": 8.1
+    },
+    "2019": {
+     "active_enterprises": 55170,
+     "births": 6745,
+     "birth_rate_pct": 12.2,
+     "deaths": 4935,
+     "death_rate_pct": 8.9
+    },
+    "2020": {
+     "active_enterprises": 55035,
+     "births": 6145,
+     "birth_rate_pct": 11.2,
+     "deaths": 4680,
+     "death_rate_pct": 8.5
+    },
+    "2021": {
+     "active_enterprises": 56610,
+     "births": 7145,
+     "birth_rate_pct": 12.6,
+     "deaths": 4735,
+     "death_rate_pct": 8.4
+    },
+    "2022": {
+     "active_enterprises": 57630,
+     "births": 6540,
+     "birth_rate_pct": 11.3,
+     "deaths": 5705,
+     "death_rate_pct": 9.9
+    }
+   }
+  }
+ ]
+}

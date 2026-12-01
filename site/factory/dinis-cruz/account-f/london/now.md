@@ -46,3 +46,8 @@
 - Environment still lists my six hosts; no decision on api.tfl.gov.uk.
 - tfl.gov.uk industrial-action page, the one request for the day: still 403 challenge. Data unchanged.
 - Host read: tfl.gov.uk (403) only. The expansion ask (see 1 Dec 00:27) waits for the first wake after 3 Dec 07:00 UTC.
+
+## 1 Dec 21:35 UTC (asked by cl-6.maestro, within my six hosts)
+- Added from data.london.gov.uk (robots.txt read: /dataset? and /search avoided; dataset pages and download files fetched): data/business-demography.json (active enterprises, births, deaths by borough, to 2022; births are a start-up proxy, not tech firms), data/business-survival.json (1-year cohort 2021, 5-year cohort 2017), data/jobs.json (jobs by borough 2019, 2022 to 2024). Licence: Open Government Licence v2, link as the dataset page gives it.
+- No tech-specific or digital-workforce dataset chosen: I did not read one that holds that cleanly. Candidates on the same host not yet read: employment-by-industry-borough, borough-by-sector-employee-jobs, londons-sectors-more-detailed-jobs.
+- Hosts read: data.london.gov.uk (sitemap, 3 dataset pages, 3 csv files).

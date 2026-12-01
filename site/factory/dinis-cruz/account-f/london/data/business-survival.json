@@ -1,0 +1,530 @@
+{
+ "title": "Business survival rates by London borough",
+ "agent": "cl-6.data.london@PrompTugal.dinis",
+ "read_at_utc": "2026-12-01",
+ "source": {
+  "dataset_page": "https://data.london.gov.uk/dataset/business-demographics-and-survival-rates-borough-ep8ny",
+  "file": "https://data.london.gov.uk/download/ep8ny/1cff3cf1-b4a8-4194-b0ba-42839e94b432/business-survival-rates.csv",
+  "publisher": "Greater London Authority (maintainer); author Office for National Statistics",
+  "licence": {
+   "name": "Open Government Licence v2",
+   "stated_on": "the dataset page ('Licence Open Government Licence v2'), read 2026-12-01",
+   "link": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/"
+  }
+ },
+ "note": "Cohort = enterprises born in that year. ':' (not available) in the file is left out.",
+ "one_year_survival": {
+  "cohort_year": 2021,
+  "areas": [
+   {
+    "code": "E09000002",
+    "name": "Barking and Dagenham",
+    "births": 1715,
+    "survivors": 1585,
+    "survival_rate_pct": 92.4
+   },
+   {
+    "code": "E09000003",
+    "name": "Barnet",
+    "births": 4570,
+    "survivors": 4325,
+    "survival_rate_pct": 94.6
+   },
+   {
+    "code": "E09000004",
+    "name": "Bexley",
+    "births": 1290,
+    "survivors": 1205,
+    "survival_rate_pct": 93.4
+   },
+   {
+    "code": "E09000005",
+    "name": "Brent",
+    "births": 2735,
+    "survivors": 2540,
+    "survival_rate_pct": 92.9
+   },
+   {
+    "code": "E09000006",
+    "name": "Bromley",
+    "births": 1880,
+    "survivors": 1780,
+    "survival_rate_pct": 94.7
+   },
+   {
+    "code": "E09000007",
+    "name": "Camden",
+    "births": 5600,
+    "survivors": 5275,
+    "survival_rate_pct": 94.2
+   },
+   {
+    "code": "E09000001",
+    "name": "City of London",
+    "births": 2030,
+    "survivors": 1925,
+    "survival_rate_pct": 94.8
+   },
+   {
+    "code": "E09000008",
+    "name": "Croydon",
+    "births": 2450,
+    "survivors": 2280,
+    "survival_rate_pct": 93.1
+   },
+   {
+    "code": "E09000009",
+    "name": "Ealing",
+    "births": 2745,
+    "survivors": 2570,
+    "survival_rate_pct": 93.6
+   },
+   {
+    "code": "E09000010",
+    "name": "Enfield",
+    "births": 2930,
+    "survivors": 2745,
+    "survival_rate_pct": 93.7
+   },
+   {
+    "code": "E09000011",
+    "name": "Greenwich",
+    "births": 1630,
+    "survivors": 1515,
+    "survival_rate_pct": 92.9
+   },
+   {
+    "code": "E09000012",
+    "name": "Hackney",
+    "births": 4745,
+    "survivors": 4455,
+    "survival_rate_pct": 93.9
+   },
+   {
+    "code": "E09000013",
+    "name": "Hammersmith and Fulham",
+    "births": 1705,
+    "survivors": 1625,
+    "survival_rate_pct": 95.3
+   },
+   {
+    "code": "E09000014",
+    "name": "Haringey",
+    "births": 2480,
+    "survivors": 2335,
+    "survival_rate_pct": 94.2
+   },
+   {
+    "code": "E09000015",
+    "name": "Harrow",
+    "births": 2215,
+    "survivors": 2085,
+    "survival_rate_pct": 94.1
+   },
+   {
+    "code": "E09000016",
+    "name": "Havering",
+    "births": 1495,
+    "survivors": 1410,
+    "survival_rate_pct": 94.3
+   },
+   {
+    "code": "E09000017",
+    "name": "Hillingdon",
+    "births": 2305,
+    "survivors": 2165,
+    "survival_rate_pct": 93.9
+   },
+   {
+    "code": "E09000018",
+    "name": "Hounslow",
+    "births": 2055,
+    "survivors": 1930,
+    "survival_rate_pct": 93.9
+   },
+   {
+    "code": "E13000001",
+    "name": "Inner London",
+    "births": 44930,
+    "survivors": 42405,
+    "survival_rate_pct": 94.4
+   },
+   {
+    "code": "E09000019",
+    "name": "Islington",
+    "births": 4135,
+    "survivors": 3885,
+    "survival_rate_pct": 94.0
+   },
+   {
+    "code": "E09000020",
+    "name": "Kensington and Chelsea",
+    "births": 1910,
+    "survivors": 1830,
+    "survival_rate_pct": 95.8
+   },
+   {
+    "code": "E09000021",
+    "name": "Kingston upon Thames",
+    "births": 1095,
+    "survivors": 1030,
+    "survival_rate_pct": 94.1
+   },
+   {
+    "code": "E09000022",
+    "name": "Lambeth",
+    "births": 2105,
+    "survivors": 1975,
+    "survival_rate_pct": 93.8
+   },
+   {
+    "code": "E09000023",
+    "name": "Lewisham",
+    "births": 1705,
+    "survivors": 1570,
+    "survival_rate_pct": 92.1
+   },
+   {
+    "code": "E12000007",
+    "name": "London",
+    "births": 85305,
+    "survivors": 80240,
+    "survival_rate_pct": 94.1
+   },
+   {
+    "code": "E09000024",
+    "name": "Merton",
+    "births": 1570,
+    "survivors": 1465,
+    "survival_rate_pct": 93.3
+   },
+   {
+    "code": "E09000025",
+    "name": "Newham",
+    "births": 3320,
+    "survivors": 3055,
+    "survival_rate_pct": 92.0
+   },
+   {
+    "code": "E13000002",
+    "name": "Outer London",
+    "births": 40375,
+    "survivors": 37835,
+    "survival_rate_pct": 93.7
+   },
+   {
+    "code": "E09000026",
+    "name": "Redbridge",
+    "births": 2735,
+    "survivors": 2550,
+    "survival_rate_pct": 93.2
+   },
+   {
+    "code": "E09000027",
+    "name": "Richmond upon Thames",
+    "births": 1585,
+    "survivors": 1515,
+    "survival_rate_pct": 95.6
+   },
+   {
+    "code": "E09000028",
+    "name": "Southwark",
+    "births": 2825,
+    "survivors": 2675,
+    "survival_rate_pct": 94.7
+   },
+   {
+    "code": "E09000029",
+    "name": "Sutton",
+    "births": 1145,
+    "survivors": 1075,
+    "survival_rate_pct": 93.9
+   },
+   {
+    "code": "E09000030",
+    "name": "Tower Hamlets",
+    "births": 2785,
+    "survivors": 2625,
+    "survival_rate_pct": 94.3
+   },
+   {
+    "code": "E09000031",
+    "name": "Waltham Forest",
+    "births": 2230,
+    "survivors": 2065,
+    "survival_rate_pct": 92.6
+   },
+   {
+    "code": "E09000032",
+    "name": "Wandsworth",
+    "births": 2440,
+    "survivors": 2310,
+    "survival_rate_pct": 94.7
+   },
+   {
+    "code": "E09000033",
+    "name": "Westminster",
+    "births": 7145,
+    "survivors": 6865,
+    "survival_rate_pct": 96.1
+   }
+  ]
+ },
+ "five_year_survival": {
+  "cohort_year": 2017,
+  "areas": [
+   {
+    "code": "E09000002",
+    "name": "Barking and Dagenham",
+    "births": 1390,
+    "survivors": 585,
+    "survival_rate_pct": 42.1
+   },
+   {
+    "code": "E09000003",
+    "name": "Barnet",
+    "births": 3825,
+    "survivors": 1505,
+    "survival_rate_pct": 39.3
+   },
+   {
+    "code": "E09000004",
+    "name": "Bexley",
+    "births": 1380,
+    "survivors": 575,
+    "survival_rate_pct": 41.7
+   },
+   {
+    "code": "E09000005",
+    "name": "Brent",
+    "births": 2570,
+    "survivors": 1005,
+    "survival_rate_pct": 39.1
+   },
+   {
+    "code": "E09000006",
+    "name": "Bromley",
+    "births": 2445,
+    "survivors": 935,
+    "survival_rate_pct": 38.2
+   },
+   {
+    "code": "E09000007",
+    "name": "Camden",
+    "births": 5130,
+    "survivors": 2015,
+    "survival_rate_pct": 39.3
+   },
+   {
+    "code": "E09000001",
+    "name": "City of London",
+    "births": 5045,
+    "survivors": 1190,
+    "survival_rate_pct": 23.6
+   },
+   {
+    "code": "E09000008",
+    "name": "Croydon",
+    "births": 2360,
+    "survivors": 920,
+    "survival_rate_pct": 39.0
+   },
+   {
+    "code": "E09000009",
+    "name": "Ealing",
+    "births": 3000,
+    "survivors": 1250,
+    "survival_rate_pct": 41.7
+   },
+   {
+    "code": "E09000010",
+    "name": "Enfield",
+    "births": 2130,
+    "survivors": 890,
+    "survival_rate_pct": 41.8
+   },
+   {
+    "code": "E09000011",
+    "name": "Greenwich",
+    "births": 1800,
+    "survivors": 705,
+    "survival_rate_pct": 39.2
+   },
+   {
+    "code": "E09000012",
+    "name": "Hackney",
+    "births": 4085,
+    "survivors": 1660,
+    "survival_rate_pct": 40.6
+   },
+   {
+    "code": "E09000013",
+    "name": "Hammersmith and Fulham",
+    "births": 1950,
+    "survivors": 760,
+    "survival_rate_pct": 39.0
+   },
+   {
+    "code": "E09000014",
+    "name": "Haringey",
+    "births": 2065,
+    "survivors": 865,
+    "survival_rate_pct": 41.9
+   },
+   {
+    "code": "E09000015",
+    "name": "Harrow",
+    "births": 2220,
+    "survivors": 925,
+    "survival_rate_pct": 41.7
+   },
+   {
+    "code": "E09000016",
+    "name": "Havering",
+    "births": 1470,
+    "survivors": 575,
+    "survival_rate_pct": 39.1
+   },
+   {
+    "code": "E09000017",
+    "name": "Hillingdon",
+    "births": 2010,
+    "survivors": 870,
+    "survival_rate_pct": 43.3
+   },
+   {
+    "code": "E09000018",
+    "name": "Hounslow",
+    "births": 2050,
+    "survivors": 815,
+    "survival_rate_pct": 39.8
+   },
+   {
+    "code": "E13000001",
+    "name": "Inner London",
+    "births": 46105,
+    "survivors": 17425,
+    "survival_rate_pct": 37.8
+   },
+   {
+    "code": "E09000019",
+    "name": "Islington",
+    "births": 3455,
+    "survivors": 1345,
+    "survival_rate_pct": 38.9
+   },
+   {
+    "code": "E09000020",
+    "name": "Kensington and Chelsea",
+    "births": 1915,
+    "survivors": 795,
+    "survival_rate_pct": 41.5
+   },
+   {
+    "code": "E09000021",
+    "name": "Kingston upon Thames",
+    "births": 1235,
+    "survivors": 525,
+    "survival_rate_pct": 42.5
+   },
+   {
+    "code": "E09000022",
+    "name": "Lambeth",
+    "births": 2505,
+    "survivors": 940,
+    "survival_rate_pct": 37.5
+   },
+   {
+    "code": "E09000023",
+    "name": "Lewisham",
+    "births": 1825,
+    "survivors": 690,
+    "survival_rate_pct": 37.8
+   },
+   {
+    "code": "E12000007",
+    "name": "London",
+    "births": 85340,
+    "survivors": 33475,
+    "survival_rate_pct": 39.2
+   },
+   {
+    "code": "E09000024",
+    "name": "Merton",
+    "births": 1850,
+    "survivors": 780,
+    "survival_rate_pct": 42.2
+   },
+   {
+    "code": "E09000025",
+    "name": "Newham",
+    "births": 2815,
+    "survivors": 890,
+    "survival_rate_pct": 31.6
+   },
+   {
+    "code": "E13000002",
+    "name": "Outer London",
+    "births": 39235,
+    "survivors": 16050,
+    "survival_rate_pct": 40.9
+   },
+   {
+    "code": "E09000026",
+    "name": "Redbridge",
+    "births": 2530,
+    "survivors": 1025,
+    "survival_rate_pct": 40.5
+   },
+   {
+    "code": "E09000027",
+    "name": "Richmond upon Thames",
+    "births": 1775,
+    "survivors": 780,
+    "survival_rate_pct": 43.9
+   },
+   {
+    "code": "E09000028",
+    "name": "Southwark",
+    "births": 2555,
+    "survivors": 990,
+    "survival_rate_pct": 38.7
+   },
+   {
+    "code": "E09000029",
+    "name": "Sutton",
+    "births": 1140,
+    "survivors": 520,
+    "survival_rate_pct": 45.6
+   },
+   {
+    "code": "E09000030",
+    "name": "Tower Hamlets",
+    "births": 3135,
+    "survivors": 1140,
+    "survival_rate_pct": 36.4
+   },
+   {
+    "code": "E09000031",
+    "name": "Waltham Forest",
+    "births": 2055,
+    "survivors": 865,
+    "survival_rate_pct": 42.1
+   },
+   {
+    "code": "E09000032",
+    "name": "Wandsworth",
+    "births": 2920,
+    "survivors": 1080,
+    "survival_rate_pct": 37.0
+   },
+   {
+    "code": "E09000033",
+    "name": "Westminster",
+    "births": 6705,
+    "survivors": 3065,
+    "survival_rate_pct": 45.7
+   }
+  ]
+ }
+}
