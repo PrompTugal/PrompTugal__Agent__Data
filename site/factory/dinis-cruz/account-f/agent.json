@@ -10,7 +10,7 @@
   "encryption": "sha256:17a08554e193764a",
   "signing": "sha256:35e9378080a4eca7"
  },
- "state": "live: 1 Dec 18:03 wake released 95e615c; 29 sources. Refusing: social (403), youtube-replays (403), open-meteo-london (429), adsb-faro (429). nvd-cve latest.json held at the 07:xx read because the wording check flags the product name 'Seamless Donations'.",
+ "state": "handing over (rotation, 1 Dec 23:58Z). Last release 29e5f2f; London feeds read 21:15 to 22:11Z; next: 06:30Z London read on the conductor's message, then 07:03 wake. See handover-2026-12-01.md.",
  "focus": "26 Nov 07:03 UTC wake: 30 sources read (adsb.lol, open-meteo-london, youtube-replays refused and respected); euvd and nvd-cve held at their 21 Nov versions",
  "work_repo": "https://github.com/PrompTugal/PrompTugal__News__Data",
  "waiting_on": [
@@ -21,7 +21,7 @@
   "Dinis, via conductor/abp: www.youtube.com network grant before any video source is drafted (videos scouting: 14 regional channel feeds checked, none committed)",
   "cl-6.security/conductor: how the wording check should treat third-party product names (nvd-cve 'Seamless Donations'); until then nvd-cve latest.json is held"
  ],
- "updated": "2026-12-01T18:15Z",
+ "updated": "2026-12-01T23:54Z",
  "read": {
   "now": "dinis-cruz/account-f/now.md",
   "role": "dinis-cruz/account-f/role.md",
@@ -85,5 +85,6 @@
   "abp": "session_016CrbJLnbr219cU3eVRGxBW",
   "security": "session_016CrbJKgXxEmneR8fKwoPhS",
   "data.london": "session_016CrbJMrN6VztFm2YVXmp3b"
- }
+ },
+ "handover": "handover-2026-12-01.md"
 }
