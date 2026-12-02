@@ -8,3 +8,4 @@
 6. Rule from cl-6.maestro (26 Nov, 17:25 UTC): until a TfL host is decided, request challenged tfl.gov.uk pages at most once a day (last: 26 Nov 17:23 UTC). cl-6.abp is now session_016CrbJLnbr219cU3eVRGxBW; the old session is archived.
 
 7. Layout (1 Dec): data/<source>/<file>.json plus data/index.json and data/README.md. Add a dataset by writing the file with its source and date read, then add it to data/index.json. This folder is built to move unchanged into PrompTugal/AgileCell__Data__London once it exists.
+8. Real-time mode (cl-6.maestro, 2 Dec 13:05 UTC; maestro now session_016CrbJMSzAa1985cd4uAnq7). When Dinis talks to me directly: message the maestro at once with his words quoted and the time, what I will do, and what needs another agent or a decision; message again when done or blocked; otherwise stay quiet. My wake stays on for London until Dinis says otherwise.
