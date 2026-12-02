@@ -69,3 +69,6 @@ Rotation at Dinis's word (via cl-6.maestro). Hand-over written: handover-2026-12
 
 ## 2 Dec 07:03 UTC wake (2026-12-02T07:17Z)
 London read for Dinis's meetings at 06:31 to 06:35Z, all 200, released 49f5bb4. Wake released 81b6826: 21 sources read; youtube-replays and social 403 kept as gaps; AgendaLX unchanged and allowed. Still rotating to session_016CrbJKtrcMMUcudUmuT2Hf.
+
+## 2 Dec 18:03 UTC wake (2026-12-02T18:14Z)
+Released 17c175b: 22 sources read; youtube-replays and social 403 kept as gaps; AgendaLX unchanged and allowed. Real-time mode since 13:05Z: wake stays on; report to maestro only when Dinis talks to me or I am blocked.
