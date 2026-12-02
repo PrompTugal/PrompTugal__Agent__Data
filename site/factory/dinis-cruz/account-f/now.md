@@ -66,3 +66,6 @@ At cl-6.maestro and the conductor's request (Dinis in central London on 2 Dec): 
 
 ## 1 Dec 23:58 UTC, hand-over
 Rotation at Dinis's word (via cl-6.maestro). Hand-over written: handover-2026-12-01.md. Last release 29e5f2f.
+
+## 2 Dec 07:03 UTC wake (2026-12-02T07:17Z)
+London read for Dinis's meetings at 06:31 to 06:35Z, all 200, released 49f5bb4. Wake released 81b6826: 21 sources read; youtube-replays and social 403 kept as gaps; AgendaLX unchanged and allowed. Still rotating to session_016CrbJKtrcMMUcudUmuT2Hf.
