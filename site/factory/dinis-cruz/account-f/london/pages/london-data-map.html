@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>London Data Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: a header with the verdict, a status-filtered map of every dataset grouped by theme, then the borough chart built from the files we hold. */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --fg:#14202b; --muted:#566574; --line:#d6dde4;
+  --accent:#1f5fa8; --held:#1b7a4b; --held-bg:#e1f3e8; --other:#1f5fa8; --other-bg:#e0ebf8;
+  --blocked:#b3342b; --blocked-bg:#fbe7e5; --todo:#7a5a00; --todo-bg:#fbf0d2; --bar:#1f5fa8;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1720; --surface:#17222e; --fg:#e6edf3; --muted:#93a3b3; --line:#2a3947;
+  --accent:#6aa9ec; --held:#5fd08f; --held-bg:#12301f; --other:#7db4f2; --other-bg:#142a45;
+  --blocked:#ff8f86; --blocked-bg:#3a1916; --todo:#f1c35a; --todo-bg:#3a2e0a; --bar:#6aa9ec; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1720; --surface:#17222e; --fg:#e6edf3; --muted:#93a3b3; --line:#2a3947;
+  --accent:#6aa9ec; --held:#5fd08f; --held-bg:#12301f; --other:#7db4f2; --other-bg:#142a45;
+  --blocked:#ff8f86; --blocked-bg:#3a1916; --todo:#f1c35a; --todo-bg:#3a2e0a; --bar:#6aa9ec; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body);padding-block:28px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.1}
+h2{font-size:1.25rem}
+h3{font-size:1rem}
+p{margin:0}
+.lede{color:var(--muted);max-width:68ch;margin-top:10px}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.tally button{all:unset;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.tally button:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tally button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.tally b{font:700 1.6rem/1 var(--display);font-variant-numeric:tabular-nums}
+.tally span{font-size:.8rem;color:var(--muted)}
+.themes{display:flex;flex-direction:column;gap:22px}
+.theme h2{margin-bottom:8px;display:flex;align-items:baseline;gap:10px}
+.theme h2 small{font:400 .8rem var(--body);color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card h3{overflow-wrap:anywhere}
+.pill{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pill.held{color:var(--held);background:var(--held-bg)}
+.pill.other{color:var(--other);background:var(--other-bg)}
+.pill.blocked{color:var(--blocked);background:var(--blocked-bg)}
+.pill.todo{color:var(--todo);background:var(--todo-bg)}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.82rem}
+.card dt{color:var(--muted)}
+.card dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.card .note{font-size:.82rem;color:var(--muted)}
+.empty{color:var(--muted);font-size:.9rem}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{all:unset;cursor:pointer;font-size:.82rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.bars{display:flex;flex-direction:column;gap:3px}
+.row{display:grid;grid-template-columns:minmax(110px,170px) 1fr minmax(64px,auto);gap:8px;align-items:center;font-size:.8rem}
+.row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .t{background:var(--bg);height:12px;border-radius:2px;overflow:hidden}
+.row .f{background:var(--bar);height:100%}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.src{font-size:.78rem;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.flow .card h3{font-size:.95rem}
+a{color:var(--accent)}
+footer{font-size:.8rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.row .f{transition:width .25s}}
+</style>
+</head><body>
+
+<div class="wrap">
+<header>
+  <h1>London Data Map</h1>
+  <p class="lede">What PrompTugal captures for London and what the London data agent holds, one card per dataset. Filter by status. Every card gives its source, licence and when it was read. Nothing is listed as held unless it was read at its source.</p>
+  <div class="tally" id="tally" role="group" aria-label="Filter by status"></div>
+</header>
+
+<section class="themes" id="themes" aria-live="polite"></section>
+
+<section class="chart" aria-labelledby="ch">
+  <h2 id="ch">The 33 boroughs, from the files we hold</h2>
+  <div class="seg" id="seg" role="group" aria-label="Choose a measure"></div>
+  <div class="bars" id="bars"></div>
+  <p class="src" id="chsrc"></p>
+</section>
+
+<section>
+  <h2 style="margin-bottom:10px">Where it is going</h2>
+  <div class="flow" id="flow"></div>
+</section>
+
+<footer>Read 1 Dec 2026 by cl-6.data.london. Cards marked "reported by cl-6.data" come from its message of 1 Dec; the London data agent has not read those feeds itself.</footer>
+</div>
+
+<script>
+var BOROUGHS = [{"n":"Barking and Dagenham","p":238295,"e":9490,"bi":1615,"br":17.0,"j":65000,"s1":92.4},{"n":"Barnet","p":408087,"e":29800,"bi":3650,"br":12.2,"j":174000,"s1":94.6},{"n":"Bexley","p":257103,"e":9980,"bi":1185,"br":11.9,"j":85000,"s1":93.4},{"n":"Brent","p":352201,"e":18215,"bi":2445,"br":13.4,"j":153000,"s1":92.9},{"n":"Bromley","p":336048,"e":16445,"bi":1870,"br":11.4,"j":122000,"s1":94.7},{"n":"Camden","p":216658,"e":39080,"bi":4935,"br":12.6,"j":473000,"s1":94.2},{"n":"City of London","p":15631,"e":22535,"bi":1875,"br":8.3,"j":740000,"s1":94.8},{"n":"Croydon","p":410085,"e":17140,"bi":2315,"br":13.5,"j":138000,"s1":93.1},{"n":"Ealing","p":387072,"e":20400,"bi":2535,"br":12.4,"j":148000,"s1":93.6},{"n":"Enfield","p":329400,"e":17355,"bi":2260,"br":13.0,"j":143000,"s1":93.7},{"n":"Greenwich","p":301225,"e":11615,"bi":1735,"br":14.9,"j":120000,"s1":92.9},{"n":"Hackney","p":266241,"e":28630,"bi":4465,"br":15.6,"j":211000,"s1":93.9},{"n":"Hammersmith and Fulham","p":190216,"e":13600,"bi":1605,"br":11.8,"j":161000,"s1":95.3},{"n":"Haringey","p":266218,"e":15365,"bi":2225,"br":14.5,"j":97000,"s1":94.2},{"n":"Harrow","p":272612,"e":17495,"bi":2065,"br":11.8,"j":92000,"s1":94.1},{"n":"Havering","p":280787,"e":11985,"bi":1680,"br":14.0,"j":102000,"s1":94.3},{"n":"Hillingdon","p":326671,"e":16220,"bi":2130,"br":13.1,"j":217000,"s1":93.9},{"n":"Hounslow","p":299486,"e":15085,"bi":1875,"br":12.4,"j":182000,"s1":93.9},{"n":"Islington","p":224551,"e":25030,"bi":3665,"br":14.6,"j":291000,"s1":94.0},{"n":"Kensington and Chelsea","p":145734,"e":14755,"bi":1500,"br":10.2,"j":154000,"s1":95.8},{"n":"Kingston upon Thames","p":172761,"e":9815,"bi":1220,"br":12.4,"j":92000,"s1":94.1},{"n":"Lambeth","p":314298,"e":15280,"bi":1855,"br":12.1,"j":179000,"s1":93.8},{"n":"Lewisham","p":301037,"e":11525,"bi":1595,"br":13.8,"j":95000,"s1":92.1},{"n":"Merton","p":218891,"e":12685,"bi":1505,"br":11.9,"j":94000,"s1":93.3},{"n":"Newham","p":376542,"e":16440,"bi":2875,"br":17.5,"j":154000,"s1":92.0},{"n":"Redbridge","p":321829,"e":17245,"bi":2575,"br":14.9,"j":97000,"s1":93.2},{"n":"Richmond upon Thames","p":196713,"e":14280,"bi":1355,"br":9.5,"j":106000,"s1":95.6},{"n":"Southwark","p":312366,"e":18145,"bi":2045,"br":11.3,"j":394000,"s1":94.7},{"n":"Sutton","p":213972,"e":9410,"bi":1040,"br":11.1,"j":85000,"s1":93.9},{"n":"Tower Hamlets","p":334240,"e":18905,"bi":2555,"br":13.5,"j":376000,"s1":94.3},{"n":"Waltham Forest","p":283713,"e":14075,"bi":2075,"br":14.7,"j":104000,"s1":92.6},{"n":"Wandsworth","p":339859,"e":17660,"bi":1980,"br":11.2,"j":149000,"s1":94.7},{"n":"Westminster","p":212367,"e":57630,"bi":6540,"br":11.3,"j":866000,"s1":96.1}];
+var DATASETS = [
+ {theme:"People and place", id:"pop", t:"Population by borough", st:"held", pub:"Office for National Statistics", host:"www.ons.gov.uk", lic:"Open Government Licence v3.0", read:"26 Nov 2026", fields:"code, name, population mid-2025 and mid-2024", note:"33 boroughs. London total 9,122,909 equals the sum of the boroughs."},
+ {theme:"Business and jobs", id:"bd", t:"Business demography", st:"held", pub:"GLA, author ONS", host:"data.london.gov.uk", lic:"Open Government Licence v2", read:"1 Dec 2026", fields:"active enterprises, births, deaths and their rates, 2018 to 2022", note:"Births are new VAT or PAYE businesses: a start-up proxy, not tech firms."},
+ {theme:"Business and jobs", id:"bs", t:"Business survival", st:"held", pub:"GLA, author ONS", host:"data.london.gov.uk", lic:"Open Government Licence v2", read:"1 Dec 2026", fields:"births, survivors, survival rate: 1-year (2021 cohort), 5-year (2017 cohort)", note:""},
+ {theme:"Business and jobs", id:"jb", t:"Jobs by borough", st:"held", pub:"GLA, author ONS", host:"data.london.gov.uk", lic:"Open Government Licence v2", read:"1 Dec 2026", fields:"jobs for 2019, 2022, 2023, 2024", note:"Job density and earlier years are in the source, not extracted."},
+ {theme:"Business and jobs", id:"ind", t:"Employment by industry and sector, by borough", st:"todo", pub:"GLA", host:"data.london.gov.uk", lic:"not read", read:"not read", fields:"candidates on the same host: employment-by-industry-borough, borough-by-sector-employee-jobs, londons-sectors-more-detailed-jobs", note:"Needed for any tech or digital workforce figure. None has been read."},
+ {theme:"Transport", id:"strike", t:"Tube strikes and industrial action", st:"blocked", pub:"Transport for London", host:"tfl.gov.uk", lic:"not read", read:"tried 26 Nov to 1 Dec, never read", fields:"none held", note:"The TfL website answers automated readers with a 403 verification challenge. No strike facts are held."},
+ {theme:"Transport", id:"ts", t:"Line status (tube, Overground, Elizabeth line, DLR)", st:"other", pub:"TfL open API", host:"api.tfl.gov.uk", lic:"TfL open data terms, not read by the London data agent", read:"1 Dec 21:17 UTC (reported)", fields:"per line: status, severity, reason, from and to", note:"Live status only. The 21:17 read mentioned no strike. Collected by cl-6.data."},
+ {theme:"Transport", id:"bp", t:"Bike points", st:"other", pub:"TfL open API", host:"api.tfl.gov.uk", lic:"not read by the London data agent", read:"1 Dec 21:15 to 21:17 UTC, TfL feeds (reported)", fields:"not listed to us", note:"Collected by cl-6.data."},
+ {theme:"Transport", id:"rd", t:"Road disruptions", st:"other", pub:"TfL open API", host:"api.tfl.gov.uk", lic:"not read by the London data agent", read:"1 Dec 21:17 UTC (reported)", fields:"counts plus the live disruptions", note:"Collected by cl-6.data."},
+ {theme:"Transport", id:"jc", t:"Traffic cameras (JamCams)", st:"other", pub:"TfL open API; clips on TfL's S3 files", host:"api.tfl.gov.uk", lic:"TfL transport data terms, as the page caption states", read:"1 Dec 18:04 UTC (list); files 21:23 and 21:28", fields:"camera list; a short MP4 clip and a still per camera", note:"Not a continuous stream. One camera's files were replaced once in 7 min 17 s, one interval only."},
+ {theme:"Transport", id:"lc", t:"London borough list from London Councils", st:"blocked", pub:"London Councils", host:"www.londoncouncils.gov.uk", lic:"not read", read:"26 Nov, 403", fields:"none held", note:"Borough list comes from ONS codes instead."},
+ {theme:"Environment and energy", id:"fl", t:"Flood warnings", st:"other", pub:"Environment Agency", host:"not listed to us", lic:"not read by the London data agent", read:"read time not stated to us", fields:"not listed to us", note:"Collected by cl-6.data as ea-flood."},
+ {theme:"Environment and energy", id:"td", t:"Thames tide", st:"other", pub:"Environment Agency", host:"not listed to us", lic:"not read by the London data agent", read:"1 Dec 21:15 to 21:17 UTC (reported)", fields:"not listed to us", note:"Collected by cl-6.data as ea-thames-tide."},
+ {theme:"Environment and energy", id:"ci", t:"Carbon intensity, London", st:"other", pub:"not listed to us", host:"not listed to us", lic:"not read by the London data agent", read:"1 Dec 21:15 to 21:17 UTC (reported)", fields:"not listed to us", note:"Collected by cl-6.data as carbon-intensity-london."},
+ {theme:"Environment and energy", id:"wx", t:"Weather, London", st:"other", pub:"Open-Meteo", host:"not listed to us", lic:"not read by the London data agent", read:"after 22:04 UTC 1 Dec (planned); an earlier run was reported as failed", fields:"not listed to us", note:"Collected by cl-6.data as open-meteo-london."},
+ {theme:"Money", id:"ct", t:"Public contracts", st:"other", pub:"Contracts Finder", host:"not listed to us", lic:"not read by the London data agent", read:"read time not stated to us", fields:"not listed to us", note:"Collected by cl-6.data as contracts-finder."}
+];
+var LABEL = {held:"Held here", other:"Captured by cl-6.data", blocked:"Blocked", todo:"Not yet read"};
+var PILL  = {held:"Held here", other:"Captured elsewhere", blocked:"Blocked", todo:"Not yet read"};
+var filter = "all";
+function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+
+function drawTally(){
+  var box=document.getElementById("tally"); box.textContent="";
+  var keys=["all","held","other","blocked","todo"];
+  keys.forEach(function(k){
+    var n = k==="all" ? DATASETS.length : DATASETS.filter(function(d){return d.st===k}).length;
+    var b=el("button"); b.type="button"; b.setAttribute("aria-pressed", String(filter===k));
+    b.appendChild(el("b",null,String(n))); b.appendChild(el("span",null,k==="all"?"All datasets":LABEL[k]));
+    b.onclick=function(){ filter=k; drawTally(); drawThemes(); };
+    box.appendChild(b);
+  });
+}
+function drawThemes(){
+  var root=document.getElementById("themes"); root.textContent="";
+  var order=[]; DATASETS.forEach(function(d){ if(order.indexOf(d.theme)<0) order.push(d.theme); });
+  var shown=0;
+  order.forEach(function(th){
+    var items=DATASETS.filter(function(d){ return d.theme===th && (filter==="all"||d.st===filter); });
+    if(!items.length) return; shown+=items.length;
+    var s=el("div","theme"); var h=el("h2",null,th); h.appendChild(el("small",null,items.length+" dataset"+(items.length>1?"s":""))); s.appendChild(h);
+    var g=el("div","cards");
+    items.forEach(function(d){
+      var c=el("div","card"); var top=el("div","top"); top.appendChild(el("h3",null,d.t)); top.appendChild(el("span","pill "+d.st,PILL[d.st])); c.appendChild(top);
+      var dl=el("dl");
+      [["Publisher",d.pub],["Host",d.host],["Licence",d.lic],["Read",d.read],["Fields",d.fields]].forEach(function(p){ dl.appendChild(el("dt",null,p[0])); dl.appendChild(el("dd",null,p[1])); });
+      c.appendChild(dl); if(d.note) c.appendChild(el("p","note",d.note)); g.appendChild(c);
+    });
+    s.appendChild(g); root.appendChild(s);
+  });
+  if(!shown) root.appendChild(el("p","empty","No datasets with this status."));
+}
+
+var MEASURES = [
+  {k:"p",  l:"Population, mid-2025", f:function(v){return v.toLocaleString("en-GB")}, src:"ONS mid-year estimates (Open Government Licence v3.0), read 26 Nov 2026."},
+  {k:"j",  l:"Jobs, 2024", f:function(v){return v.toLocaleString("en-GB")}, src:"GLA London Datastore, Jobs and Job Density, Borough (Open Government Licence v2), read 1 Dec 2026."},
+  {k:"e",  l:"Active enterprises, 2022", f:function(v){return v.toLocaleString("en-GB")}, src:"GLA London Datastore, Business Demographics, Borough (Open Government Licence v2), read 1 Dec 2026."},
+  {k:"bi", l:"Business births, 2022", f:function(v){return v.toLocaleString("en-GB")}, src:"As above. Births are new VAT or PAYE businesses, a start-up proxy and not a count of tech firms."},
+  {k:"s1", l:"1-year survival, 2021 cohort (%)", f:function(v){return v.toFixed(1)+"%"}, src:"GLA London Datastore, Business Survival Rates, Borough (Open Government Licence v2), read 1 Dec 2026."}
+];
+var cur = 0;
+function drawChart(){
+  var seg=document.getElementById("seg"); seg.textContent="";
+  MEASURES.forEach(function(m,i){
+    var b=el("button",null,m.l); b.type="button"; b.setAttribute("aria-pressed",String(i===cur));
+    b.onclick=function(){cur=i;drawChart()}; seg.appendChild(b);
+  });
+  var m=MEASURES[cur];
+  var rows=BOROUGHS.filter(function(r){return typeof r[m.k]==="number"}).sort(function(a,b){return b[m.k]-a[m.k]});
+  var max=rows.length?rows[0][m.k]:1;
+  var bars=document.getElementById("bars"); bars.textContent="";
+  rows.forEach(function(r){
+    var row=el("div","row"); row.appendChild(el("span","n",r.n)); row.title=r.n;
+    var t=el("div","t"); var f=el("div","f"); f.style.width=(100*r[m.k]/max)+"%"; t.appendChild(f); row.appendChild(t);
+    row.appendChild(el("span","v",m.f(r[m.k]))); bars.appendChild(row);
+  });
+  document.getElementById("chsrc").textContent=m.src;
+}
+
+var FLOW=[
+ {t:"PrompTugal__News__Data__London", s:"Seeded 2 Dec", d:"The London data repository: london/data/ by source, with london/data/index.json for the site to read. Every commit signed and checked by the cell signer check."},
+ {t:"PrompTugal__Agent__Data", s:"Previous home", d:"site/factory/dinis-cruz/account-f/london/, the same files, kept until the move is confirmed."},
+ {t:"AgileCell__Data__London", s:"Exists", d:"The cell's own work and collaboration. Its lead, cl-6.london, has started, asked for borough datasets to build a borough view, and receives this page."},
+ {t:"london.live.promptugal.news", s:"Held by design", d:"Pages, custom domain and DNS are switched on later by a follow-up change, after the lead's key commit and a security review."}
+];
+var fl=document.getElementById("flow");
+FLOW.forEach(function(x){ var c=el("div","card"); c.appendChild(el("h3",null,x.t)); c.appendChild(el("span","pill other",x.s)); c.appendChild(el("p","note",x.d)); fl.appendChild(c); });
+
+drawTally(); drawThemes(); drawChart();
+</script>
+</body></html>
