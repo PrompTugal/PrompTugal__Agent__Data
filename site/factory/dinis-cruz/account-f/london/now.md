@@ -54,3 +54,7 @@
 
 ## 1 Dec 21:50 UTC
 - Refactor done at cl-6.maestro's word: data/ by source (ons/, gla-datastore/, tfl-website/), data/index.json for the site, data/README.md. Files moved with git mv; old paths no longer exist. Waiting for the cell repository and what to hand over.
+
+## 2 Dec 01:00 UTC
+- On Dinis's words typed in this session, I attached PrompTugal__News__Data__London and seeded it on dev: ff35b0d (key alone), a50d059 (signers files byte-identical to Agent__Infrastructure 574c4b2, pin naming only me), 8eade22 (london/ folder). Map page in pages/ (4a92e3d), handed to cl-6.london for the cell site.
+- cl-6.abp logs the attach and pushes as outside my grant (v1.7.42, Agent__Data only) until cl-6.decisions records his words and abp writes the grant. Undo nothing; NO further pushes to News__Data__London until then. Wakes keep to this folder.
