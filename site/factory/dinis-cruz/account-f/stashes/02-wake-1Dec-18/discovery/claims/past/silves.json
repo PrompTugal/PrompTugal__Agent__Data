@@ -1,0 +1,44 @@
+{
+ "place": "silves",
+ "about": "Claims whose dates have passed, kept as the history of each event series.",
+ "claims": [
+  {
+   "@type": "Event",
+   "name": "A participação cívica em Portugal: desafios e oportunidades na área cultural",
+   "startDate": "2026-11-27",
+   "endDate": null,
+   "place": "silves",
+   "municipality": "Silves",
+   "evidence": [
+    {
+     "url": "https://www.sustainableliving.pt/pulse/2026-11-18",
+     "host": "sustainableliving.pt",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (sustainableliving.pt) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "Jazz nas Adegas: Low Tech Groove",
+   "startDate": "2026-11-27",
+   "endDate": null,
+   "place": "silves",
+   "municipality": "Silves",
+   "evidence": [
+    {
+     "url": "https://ma.to/event/jazz-nas-adegas-low-tech-groove-27-nov-2026",
+     "host": "ma.to",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (ma.to) are not ones whose terms let us copy them. Organiser: send them to us."
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "place": "vila-real-de-santo-antonio",
+ "about": "Claims whose dates have passed, kept as the history of each event series.",
+ "claims": [
+  {
+   "@type": "Event",
+   "name": "Monte Gordo Flea Market 2026",
+   "startDate": "2026-11-28",
+   "endDate": null,
+   "place": "vila-real-de-santo-antonio",
+   "municipality": "Vila Real de Santo António",
+   "evidence": [
+    {
+     "url": "https://algarvecircle.com/events/vila-real-de-santo-antonio-flea-market-2026-11-28",
+     "host": "algarvecircle.com",
+     "readable": false,
+     "register": "algarvecircle"
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (algarvecircle.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  }
+ ]
+}

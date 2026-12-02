@@ -1,0 +1,158 @@
+{
+ "place": "loule",
+ "about": "Claims whose dates have passed, kept as the history of each event series.",
+ "claims": [
+  {
+   "@type": "Event",
+   "name": "Reunião de Câmara",
+   "startDate": "2026-11-18",
+   "endDate": "2026-11-18",
+   "place": "loule",
+   "municipality": "Loulé",
+   "evidence": [
+    {
+     "url": "https://www.cm-loule.pt/pt/agenda.aspx",
+     "host": "cm-loule.pt",
+     "readable": false,
+     "register": "cm-loule"
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (cm-loule.pt) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "Misty Fest: Raül Refree & Maria Mazzotta",
+   "startDate": "2026-11-18",
+   "endDate": "2026-11-18",
+   "place": "loule",
+   "municipality": "Loulé",
+   "evidence": [
+    {
+     "url": "https://quintaproperty.com/whats-on-in-the-algarve-september-october-november-2026/",
+     "host": "quintaproperty.com",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (quintaproperty.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "Wine and Cheese Experience",
+   "startDate": "2026-11-18",
+   "endDate": "2026-11-18",
+   "place": "loule",
+   "municipality": "Loulé",
+   "evidence": [
+    {
+     "url": "https://happeningnext.com/event/wine-and-cheese-experience-eid3a0eavoi6e",
+     "host": "happeningnext.com",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (happeningnext.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "Crescendo Cycle Concert",
+   "startDate": "2026-11-21",
+   "endDate": "2026-11-21",
+   "place": "loule",
+   "municipality": "Loulé",
+   "evidence": [
+    {
+     "url": "https://conservatoriodeloule.pt/en/events/crescendo-cycle-concert-november-2026/",
+     "host": "conservatoriodeloule.pt",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (conservatoriodeloule.pt) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "St. Cecilia's Concert",
+   "startDate": "2026-11-23",
+   "endDate": "2026-11-23",
+   "place": "loule",
+   "municipality": "Loulé",
+   "evidence": [
+    {
+     "url": "https://conservatoriodeloule.pt/en/events/crescendo-cycle-concert-november-2026/",
+     "host": "conservatoriodeloule.pt",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (conservatoriodeloule.pt) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "Loulé Saturday Gypsy Market",
+   "startDate": "2026-11-28",
+   "endDate": "2026-11-28",
+   "place": "loule",
+   "municipality": "Loulé",
+   "evidence": [
+    {
+     "url": "https://algarvecircle.com/events/loule-gypsy-market-2026-11-28",
+     "host": "algarvecircle.com",
+     "readable": false,
+     "register": "algarvecircle"
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (algarvecircle.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "Contrapeso Festival #6: Vincent Peirani",
+   "startDate": "2026-11-28",
+   "endDate": "2026-11-28",
+   "place": "loule",
+   "municipality": "Loulé",
+   "evidence": [
+    {
+     "url": "https://algarvecircle.com/events/contrapeso-festival-6-vincent-peirani-2026-11-28",
+     "host": "algarvecircle.com",
+     "readable": false,
+     "register": "algarvecircle"
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (algarvecircle.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "Palm, Esparto and Cane",
+   "startDate": "2026-09-25",
+   "endDate": "2026-11-21",
+   "place": "loule",
+   "municipality": "Loulé",
+   "evidence": [
+    {
+     "url": "https://activealgarve.pt/event/exhibition-palm-esparto-and-cane-2026-09",
+     "host": "activealgarve.pt",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (activealgarve.pt) are not ones whose terms let us copy them. Organiser: send them to us."
+  }
+ ]
+}

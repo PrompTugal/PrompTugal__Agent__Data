@@ -1,0 +1,88 @@
+{
+ "place": "quarteira",
+ "about": "Claims whose dates have passed, kept as the history of each event series.",
+ "claims": [
+  {
+   "@type": "Event",
+   "name": "Quarteira Wednesday Market",
+   "startDate": "2026-11-18",
+   "endDate": "2026-11-18",
+   "place": "quarteira",
+   "municipality": "Quarteira",
+   "evidence": [
+    {
+     "url": "https://algarvecircle.com/whats-on/november-2026",
+     "host": "algarvecircle.com",
+     "readable": false,
+     "register": "algarvecircle"
+    },
+    {
+     "url": "https://algarvecircle.com/events",
+     "host": "algarvecircle.com",
+     "readable": false,
+     "register": "algarvecircle"
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (algarvecircle.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "Baile Social",
+   "startDate": "2026-11-28",
+   "endDate": "2026-11-28",
+   "place": "quarteira",
+   "municipality": "Quarteira",
+   "evidence": [
+    {
+     "url": "https://jf-quarteira.pt/agenda",
+     "host": "jf-quarteira.pt",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (jf-quarteira.pt) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "Noite Afrolatina no Illuminati",
+   "startDate": "2026-11-21",
+   "endDate": "2026-11-21",
+   "place": "quarteira",
+   "municipality": "Quarteira",
+   "evidence": [
+    {
+     "url": "https://bailaspot.com/portugal/quarteira",
+     "host": "bailaspot.com",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (bailaspot.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "Noite Afrolatina no Illuminati",
+   "startDate": "2026-11-28",
+   "endDate": "2026-11-28",
+   "place": "quarteira",
+   "municipality": "Quarteira",
+   "evidence": [
+    {
+     "url": "https://bailaspot.com/portugal/quarteira",
+     "host": "bailaspot.com",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (bailaspot.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  }
+ ]
+}

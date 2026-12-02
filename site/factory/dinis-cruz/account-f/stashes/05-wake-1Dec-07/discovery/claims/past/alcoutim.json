@@ -1,0 +1,31 @@
+{
+ "place": "alcoutim",
+ "about": "Claims whose dates have passed, kept as the history of each event series.",
+ "claims": [
+  {
+   "@type": "Event",
+   "name": "ALUT Algarviana Ultra Trail 2026 (8th edition)",
+   "startDate": "2026-11-26",
+   "endDate": "2026-11-29",
+   "place": "alcoutim",
+   "municipality": "Alcoutim",
+   "evidence": [
+    {
+     "url": "https://algarvecircle.com/events/alut-algarviana-ultra-trail-2026-8th-edition-2026-11-26",
+     "host": "algarvecircle.com",
+     "readable": false,
+     "register": "algarvecircle"
+    },
+    {
+     "url": "https://gotrail.run/en/event/alut-algarviana-ultra-trail",
+     "host": "gotrail.run",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (algarvecircle.com, gotrail.run) are not ones whose terms let us copy them. Organiser: send them to us."
+  }
+ ]
+}

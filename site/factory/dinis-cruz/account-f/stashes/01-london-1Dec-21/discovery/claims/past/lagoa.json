@@ -1,0 +1,100 @@
+{
+ "place": "lagoa",
+ "about": "Claims whose dates have passed, kept as the history of each event series.",
+ "claims": [
+  {
+   "@type": "Event",
+   "name": "Algarve Real Estate Summit 2026",
+   "startDate": "2026-11-20",
+   "endDate": "2026-11-20",
+   "place": "lagoa",
+   "municipality": "Lagoa",
+   "evidence": [
+    {
+     "url": "https://www.theportugalnews.com/news/2026-11-02/the-algarve-deserves-its-own-stage-the-vision-behind-the-algarve-real-estate-summit-2026/1109007",
+     "host": "theportugalnews.com",
+     "readable": false,
+     "register": "theportugalnews"
+    },
+    {
+     "url": "https://www.theportugalnews.com/news/2026-10-09/algarve-real-estate-summit-2026-where-the-algarve-meets-the-world/1097777",
+     "host": "theportugalnews.com",
+     "readable": false,
+     "register": "theportugalnews"
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (theportugalnews.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "Alice in Wonderland",
+   "startDate": "2026-11-19",
+   "endDate": "2026-11-21",
+   "place": "lagoa",
+   "municipality": "Lagoa",
+   "evidence": [
+    {
+     "url": "https://algarvecircle.com/whats-on/november-2026",
+     "host": "algarvecircle.com",
+     "readable": false,
+     "register": "algarvecircle"
+    },
+    {
+     "url": "https://www.algarveaddicts.com/algarve-events-november-2026",
+     "host": "algarveaddicts.com",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (algarvecircle.com, algarveaddicts.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "Harp concert with Rebeca Csalog",
+   "startDate": "2026-11-25",
+   "endDate": "2026-11-25",
+   "place": "lagoa",
+   "municipality": "Lagoa",
+   "evidence": [
+    {
+     "url": "https://algarvecircle.com/whats-on/november-2026",
+     "host": "algarvecircle.com",
+     "readable": false,
+     "register": "algarvecircle"
+    },
+    {
+     "url": "https://dailynata.com/whats-on",
+     "host": "dailynata.com",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (algarvecircle.com, dailynata.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "Deliver Us from Hunger!",
+   "startDate": "2026-11-28",
+   "endDate": "2026-11-28",
+   "place": "lagoa",
+   "municipality": "Lagoa",
+   "evidence": [
+    {
+     "url": "https://algarvecircle.com/whats-on/november-2026",
+     "host": "algarvecircle.com",
+     "readable": false,
+     "register": "algarvecircle"
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (algarvecircle.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  }
+ ]
+}

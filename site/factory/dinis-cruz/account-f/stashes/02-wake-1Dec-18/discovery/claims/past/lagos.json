@@ -1,0 +1,75 @@
+{
+ "place": "lagos",
+ "about": "Claims whose dates have passed, kept as the history of each event series.",
+ "claims": [
+  {
+   "@type": "Event",
+   "name": "Organ concert of the Algarve International Organ Festival 2026",
+   "startDate": "2026-11-18",
+   "endDate": "2026-11-18",
+   "place": "lagos",
+   "municipality": "Lagos",
+   "evidence": [
+    {
+     "url": "https://algarvecircle.com/events",
+     "host": "algarvecircle.com",
+     "readable": false,
+     "register": "algarvecircle"
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (algarvecircle.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "Feira Franca de Lagos 2026",
+   "startDate": "2026-11-20",
+   "endDate": "2026-11-22",
+   "place": "lagos",
+   "municipality": "Lagos",
+   "evidence": [
+    {
+     "url": "https://algarvecircle.com/events",
+     "host": "algarvecircle.com",
+     "readable": false,
+     "register": "algarvecircle"
+    },
+    {
+     "url": "https://www.cm-lagos.pt/municipio/eventos?filter_34[1]=2026-11-17&start=20",
+     "host": "cm-lagos.pt",
+     "readable": true,
+     "register": "events-pt"
+    }
+   ],
+   "status": "to confirm at a readable source",
+   "details_from": null,
+   "details_note": "A readable source is cited; its details are not yet read."
+  },
+  {
+   "@type": "Event",
+   "name": "International Algarve Organ Festival 2026",
+   "startDate": "2026-11-18",
+   "endDate": "2026-11-29",
+   "place": "lagos",
+   "municipality": "Lagos",
+   "evidence": [
+    {
+     "url": "https://www.cm-lagos.pt/municipio/eventos?filter_34[1]=2026-11-17&start=20",
+     "host": "cm-lagos.pt",
+     "readable": true,
+     "register": "events-pt"
+    },
+    {
+     "url": "https://www.theportugalnews.com/news/2026-10-22/autumn-festivals-and-events-in-the-algarve/1104742",
+     "host": "theportugalnews.com",
+     "readable": false,
+     "register": "theportugalnews"
+    }
+   ],
+   "status": "to confirm at a readable source",
+   "details_from": null,
+   "details_note": "A readable source is cited; its details are not yet read."
+  }
+ ]
+}

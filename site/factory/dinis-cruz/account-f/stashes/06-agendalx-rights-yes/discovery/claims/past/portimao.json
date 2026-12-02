@@ -1,0 +1,44 @@
+{
+ "place": "portimao",
+ "about": "Claims whose dates have passed, kept as the history of each event series.",
+ "claims": [
+  {
+   "@type": "Event",
+   "name": "Choque Frontal ao Vivo 2026",
+   "startDate": "2026-11-19",
+   "endDate": "2026-11-19",
+   "place": "portimao",
+   "municipality": "Portimão",
+   "evidence": [
+    {
+     "url": "https://algarveholidaytips.com/events/choque-frontal-ao-vivo-2026-portimao-tempo/",
+     "host": "algarveholidaytips.com",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (algarveholidaytips.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  },
+  {
+   "@type": "Event",
+   "name": "November Workshops at the Educational Farm of Portimão",
+   "startDate": "2026-11-28",
+   "endDate": "2026-11-28",
+   "place": "portimao",
+   "municipality": "Portimão",
+   "evidence": [
+    {
+     "url": "https://www.algarveatlas.com/en/events/atelies-de-novembro-na-quinta-pedagogica-de-portimao-7805",
+     "host": "algarveatlas.com",
+     "readable": false,
+     "register": "algarveatlas"
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (algarveatlas.com) are not ones whose terms let us copy them. Organiser: send them to us."
+  }
+ ]
+}

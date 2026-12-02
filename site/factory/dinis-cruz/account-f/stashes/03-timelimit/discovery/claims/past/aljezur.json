@@ -1,0 +1,31 @@
+{
+ "place": "aljezur",
+ "about": "Claims whose dates have passed, kept as the history of each event series.",
+ "claims": [
+  {
+   "@type": "Event",
+   "name": "Aljezur Sweet Potato Festival",
+   "startDate": "2026-11-27",
+   "endDate": "2026-11-29",
+   "place": "aljezur",
+   "municipality": "Aljezur",
+   "evidence": [
+    {
+     "url": "https://www.visitportugal.com/en/node/525149",
+     "host": "visitportugal.com",
+     "readable": false,
+     "register": "turismo-portugal"
+    },
+    {
+     "url": "https://eventos.visitalgarve.pt/en/16443/aljezur-sweet-potato-festival",
+     "host": "eventos.visitalgarve.pt",
+     "readable": false,
+     "register": null
+    }
+   ],
+   "status": "details withheld",
+   "details_from": null,
+   "details_note": "Details withheld: the sources cited (visitportugal.com, eventos.visitalgarve.pt) are not ones whose terms let us copy them. Organiser: send them to us."
+  }
+ ]
+}
