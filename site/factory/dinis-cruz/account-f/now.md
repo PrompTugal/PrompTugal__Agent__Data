@@ -78,3 +78,6 @@ base-gov-pt is HELD from the wakes until cl-6.security rules: dados.gov.pt/robot
 
 ## Standing hold, 2026-12-03T02:17Z
 AgendaLX is HELD again (HOLD_AGENDALX=true, News__Data c5130ff): its robots.txt names ClaudeBot, anthropic-ai and Claude-Web with Disallow: /, and the team rule obeys those groups. Waiting on cl-6.rights and cl-6.security. Do not flip it back without their ruling.
+
+## Hold lifted, 2026-12-03T03:10Z
+base-gov-pt is no longer held. It runs under P59 (cl-6.abp v1.7.135, expires 2026-12-10; cl-6.rights 6a3a19b; code 82e3db3, passed by cl-6.security 5ba08c9). First read 03:02Z, released d141930. Object text stays withheld until security rules. Update terms.hold in the card at the next wake. AgendaLX stays closed for good.
