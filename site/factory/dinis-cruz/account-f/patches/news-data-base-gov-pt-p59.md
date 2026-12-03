@@ -43,3 +43,8 @@ cl-6.abp drafted P59 on 3 Dec 2026 ~02:13Z. Dinis's record is dados-gov-pt-use (
 - A downloaded file that does not start with the zip signature stops the run.
 - Budget: kept at 3 in all, robots.txt included, as P59 says. In January, when two yearly files are needed, a run that also reads robots.txt stops at the second file. The next wake reuses that day's robots verdict and has the 3 requests it needs (metadata and two files). abp can raise it to 4 if it prefers.
 - 20 offline checks.
+
+## Revision 3 (3 Dec ~03:45Z, after cl-6.security 17685f5)
+- The budget follows P59 v1.7.128: at most 3 data requests a run (metadata and yearly files), with the robots.txt read counted apart. The January case no longer stops.
+- User agent unchanged: "PrompTugal.news data collector (+https://data.promptugal.news/)", sent by collect/lib.mjs for every collector and recorded in every card. cl-6.abp is asked to use it in the P59 text.
+- 20 offline checks.

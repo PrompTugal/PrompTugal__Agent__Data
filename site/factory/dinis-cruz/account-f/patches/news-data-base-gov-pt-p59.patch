@@ -43,7 +43,7 @@ index e836a81..3312fad 100644
   "api": {
    "latest": "https://data.promptugal.news/api/v1/base-gov-pt/latest.json",
 diff --git a/sources/base-gov-pt/collect.mjs b/sources/base-gov-pt/collect.mjs
-index f0d6064..b94c828 100644
+index f0d6064..eb6cf32 100644
 --- a/sources/base-gov-pt/collect.mjs
 +++ b/sources/base-gov-pt/collect.mjs
 @@ -20,7 +20,18 @@ const PAGE = 'https://dados.gov.pt/pt/datasets/' + DATASET + '/'
@@ -52,13 +52,13 @@ index f0d6064..b94c828 100644
  const MAX_UNZIPPED = 3 * 1024 ** 3   // zip bomb guard: stop after 3 GiB of JSON (the real file is about 0.6 GiB)
 -const MAX_ZIP = 400 * 1024 ** 2      // the real file is about 70 MB; a response declared larger is not downloaded (it is held in memory)
 +const MAX_ZIP = 100 * 1024 ** 2      // P59 (cl-6.abp, 3 Dec 2026): under 100 MB, declared and read (the real file is about 70 MB; it is held in memory)
-+// P59 (cl-6.abp, drafted 3 Dec 2026; Dinis's record dados-gov-pt-use, 65a7e00): dados.gov.pt only, at most 3 requests a run, no redirects
++// P59 (cl-6.abp, drafted 3 Dec 2026; Dinis's record dados-gov-pt-use, 65a7e00): dados.gov.pt only, at most 3 data requests a run plus robots.txt, no redirects
 +// followed, robots.txt read at most once a day. Stop on: any Disallow that covers the paths read; any group naming ClaudeBot, Claude-User,
 +// Claude-Web, Claude-SearchBot or anthropic-ai; 403, 429, a challenge or any redirect. robots.txt answering 5xx: read on only once
 +// cl-6.rights' register line exists (its record id goes in RIGHTS_5XX), else stop.
 +const ROBOTS = 'https://dados.gov.pt/robots.txt'
 +const RIGHTS_5XX = null
-+const MAX_REQUESTS = 3
++const MAX_REQUESTS = 3   // data requests a run (metadata and yearly files); the robots.txt read is apart (P59 v1.7.128)
 +const CLAUDE = /claudebot|claude-user|claude-web|claude-searchbot|anthropic-ai/i
 +const PATHS = [`/api/1/datasets/${DATASET}/`, '/s/resources/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/', '/s/resources/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/0/contratos2026.zip']   // the last stands for each yearly file
 +// Object text can name officials or other people (cl-6.abp, P59): not published until cl-6.security passes a rule on it.
@@ -137,7 +137,7 @@ index f0d6064..b94c828 100644
 +    // robots.txt at most once a day: a verdict younger than 24 hours that allowed the read is reused
 +    let robots = prev?.dados_robots && prev.dados_robots.ok && Date.parse(run.started) - Date.parse(prev.dados_robots.checked_at) < DAY ? prev.dados_robots : null
 +    if (!robots) {
-+        const rr = await get(ROBOTS, { redirect: 'manual', tries: 1 }); requests++; note(run, 'robots', ROBOTS, rr)
++        const rr = await get(ROBOTS, { redirect: 'manual', tries: 1 }); note(run, 'robots', ROBOTS, rr)   // not counted: P59 v1.7.128 allows 3 data requests plus robots.txt
 +        robots = { checked_at: rr.at, status: rr.status, ...robotsVerdict(rr.status, rr.ok ? rr.bytes.toString('utf8') : '') }
 +    }
 +    if (!robots.ok) { stopRead(run, 'robots-verdict', ROBOTS, robots.why); return null }
