@@ -8,7 +8,7 @@
  "policy": {
   "version": "1.7.163",
   "sha256": "3760fa9383b013b7",
-  "note": "As given by cl-6.abp at 09:52Z (dev 6d23152), after the wake. This session started before it, so the version loaded at its start is not available to me; my grant changed at 1.7.135 (P59) and 1.7.159. The 1.7.13 in earlier reports was copied forward and not checked."
+  "note": "As given by cl-6.abp at 09:52Z (dev 6d23152), after the wake. This session started before it, so the version loaded at its start is not available to me; my grant last changed at 1.7.135 (P59; cl-6.abp corrected at 09:53Z that 1.7.159 changed nothing in it). The 1.7.13 in earlier reports was copied forward and not checked."
  },
  "text_included": false,
  "sessions": 1,
