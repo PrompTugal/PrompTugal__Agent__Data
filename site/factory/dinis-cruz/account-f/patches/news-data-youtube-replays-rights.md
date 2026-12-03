@@ -22,3 +22,8 @@ New fields: `terms.rights_ruling` (the conditions) and `terms.key`.
 - chapters keep the labels and drop the prose;
 - a GOOGLE_API_KEY set in the environment is not sent;
 - a 403 quotaExceeded stops after one call and sets tell_dinis.
+
+## Revision 2 (3 Dec ~11:25Z, after cl-6.security d7ad4d7: passed, with two non-blocking asks)
+1. test.mjs uses placeholder names ("Speaker A", "Speaker B").
+2. collect.mjs wraps r.json() in try. A non-JSON error body, such as an HTML 429 page, leaves body null. The 429 still sets tell_dinis, and the last read is kept. A new test uses a stub whose json() throws.
+10 checks.

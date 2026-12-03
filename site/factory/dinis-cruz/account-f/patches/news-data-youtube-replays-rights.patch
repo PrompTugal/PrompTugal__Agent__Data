@@ -20,7 +20,7 @@ index d17d0fc..f0923b4 100644
   "api": {
    "latest": "https://data.promptugal.news/api/v1/youtube-replays/latest.json",
 diff --git a/sources/youtube-replays/collect.mjs b/sources/youtube-replays/collect.mjs
-index 7ad558b..fc18b63 100644
+index 7ad558b..e3b4172 100644
 --- a/sources/youtube-replays/collect.mjs
 +++ b/sources/youtube-replays/collect.mjs
 @@ -37,6 +37,9 @@ const hms = s => s === null ? null : `${Math.floor(s / 3600)}:${String(Math.floo
@@ -41,7 +41,7 @@ index 7ad558b..fc18b63 100644
          // speakers only where the line names them: "... with A B, C D and E F"
          let speakers = []
          const w = / with (.+)$/.exec(title)
-@@ -58,17 +62,18 @@ export function chapters(description) {
+@@ -58,26 +62,28 @@ export function chapters(description) {
  
  export default async function (run, prev) {
      altered = { dropped_em_dash: 0, dropped_words: 0 }
@@ -61,12 +61,15 @@ index 7ad558b..fc18b63 100644
 +        // the key: only the environment's network proxy adds X-Goog-Api-Key (cl-6.rights, 3 Dec 2026: key in the environment only,
 +        // never in a repository). This code reads no key from anywhere; there is no key= in any address.
 +        const r = await run.get(name, `${API}/${method.split('.')[0]}?${query}`)
-+        const reason = r.json()?.error?.errors?.[0]?.reason || ''
++        let body = null; try { body = r.json() } catch {}   // an HTML error page (e.g. a 429) is not JSON: body stays null
++        const reason = body?.error?.errors?.[0]?.reason || ''
 +        if (r.status === 429 || reason === 'quotaExceeded' || /terms|policy|suspend|banned/i.test(reason)) alert = `HTTP ${r.status}${reason ? ' ' + reason : ''} on ${method}: stopped; cl-6.data tells Dinis (cl-6.rights, 3 Dec 2026)`
          run.raw.length = 0
          const x = run.reads[run.reads.length - 1]; if (x) x.url = `${API}/${method.split('.')[0]}?(${method}, ${cost} unit)`
-         return { status: r.status, body: r.json() }
-@@ -77,7 +82,7 @@ export default async function (run, prev) {
+-        return { status: r.status, body: r.json() }
++        return { status: r.status, body }
+     }
+     const kept = why => {   // no refresh: keep the last read, and delete it once it is too old for the terms
          if (!prev) return null
          const t = Date.parse(prev.read_at || '')
          const old = Number.isFinite(t) && Date.now() - t > KEEP_DAYS * 864e5
@@ -75,7 +78,7 @@ index 7ad558b..fc18b63 100644
          if (old) { out.videos = []; out.counts = { ...(out.counts || {}), videos: 0, with_chapters: 0, chapters: 0 }; out.deleted_because = `The last read was more than ${KEEP_DAYS} days old and could not be refreshed: the YouTube terms allow stored API data for 30 calendar days at most, so the videos were deleted.` }
          return out
      }
-@@ -86,7 +91,7 @@ export default async function (run, prev) {
+@@ -86,7 +92,7 @@ export default async function (run, prev) {
      const ch = await call('channels.list', 'channel', `part=snippet,contentDetails&forHandle=${HANDLE}&fields=items(id,snippet(title,customUrl),contentDetails/relatedPlaylists/uploads)`, 1)
      if (ch.status === 401 || ch.status === 403) {
          const reason = ch.body?.error?.errors?.[0]?.reason || ch.body?.error?.status || 'refused'
@@ -84,7 +87,7 @@ index 7ad558b..fc18b63 100644
      }
      const c = ch.body?.items?.[0]
      if (ch.status !== 200 || !c || !/^UC[\w-]{22}$/.test(c.id) || !/^UU[\w-]{22}$/.test(c.contentDetails?.relatedPlaylists?.uploads || '')) return kept('the channel could not be resolved; last read kept')
-@@ -146,7 +151,8 @@ export default async function (run, prev) {
+@@ -146,7 +152,8 @@ export default async function (run, prev) {
          channel: { id: c.id, title: channelTitle, custom_url: clean(c.snippet?.customUrl, 60), url: `https://www.youtube.com/channel/${c.id}`, official_check: { title_is_web_summit: channelTitle === 'Web Summit', library_leads: leadIds.length, library_leads_among_uploads_since_window: leadIds.filter(i => have.has(i)).length } },
          library_title_checks: titleChecks,
          delete_or_refresh_by: new Date(Date.parse(run.started) + 30 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z'),
@@ -96,10 +99,10 @@ index 7ad558b..fc18b63 100644
  }
 diff --git a/sources/youtube-replays/test.mjs b/sources/youtube-replays/test.mjs
 new file mode 100644
-index 0000000..0adbd6b
+index 0000000..01c3650
 --- /dev/null
 +++ b/sources/youtube-replays/test.mjs
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,23 @@
 +// Offline checks for youtube-replays (cl-6.data, 3 Dec 2026, after cl-6.rights register/youtube-data-api.md). No network: fetch is replaced. Run: node sources/youtube-replays/test.mjs
 +import assert from 'node:assert/strict'
 +import { chapters, prose } from './collect.mjs'
@@ -107,8 +110,8 @@ index 0000000..0adbd6b
 +assert.equal(prose('Opening keynote'), false)
 +assert.equal(prose('In this talk we discuss how small towns in the Algarve can use open data.'), true)
 +assert.equal(prose('x'.repeat(81)), true)
-+const ch = chapters('0:00 Intro\n1:30 Panel with Ana Silva and Rui Costa\n5:00 In this part the speakers explain at length why the market will change in the next years.\n')
-+assert.deepEqual(ch.map(c => c.title), ['Intro', 'Panel with Ana Silva and Rui Costa'])
++const ch = chapters('0:00 Intro\n1:30 Panel with Speaker A and Speaker B\n5:00 In this part the speakers explain at length why the market will change in the next years.\n')
++assert.deepEqual(ch.map(c => c.title), ['Intro', 'Panel with Speaker A and Speaker B'])
 +// no key from env
 +process.env.GOOGLE_API_KEY = 'SHOULD-NOT-BE-SENT'
 +const seen = []; globalThis.fetch = async (url, o) => { seen.push(o.headers); return new Response(JSON.stringify({ error: { errors: [{ reason: 'quotaExceeded' }] } }), { status: 403 }) }
@@ -117,4 +120,9 @@ index 0000000..0adbd6b
 +assert.ok(!JSON.stringify(seen).includes('SHOULD-NOT-BE-SENT'))
 +assert.match(out.last_attempt.tell_dinis, /quotaExceeded/)
 +assert.equal(seen.length, 1)
-+console.log('OK yt (7 checks)')
++// an HTML 429 page (not JSON) still stops the run, sets tell_dinis and keeps the last read
++seen.length = 0; globalThis.fetch = async (url, o) => { seen.push(o.headers); return new Response('<html>Too Many Requests</html>', { status: 429 }) }
++const run2 = { ...run, reads: [], get: async (name, url, opts) => { const r = await fetch(url, opts || {}); const b = Buffer.from(await r.arrayBuffer()); return { status: r.status, json: () => JSON.parse(b.toString()) } } }
++const out2 = await collect(run2, { read_at: '2026-12-02T00:00:00Z', videos: [{ id: 'a' }] })
++assert.match(out2.last_attempt.tell_dinis, /HTTP 429/); assert.equal(out2.videos.length, 1); assert.equal(seen.length, 1)
++console.log('OK yt (10 checks)')
