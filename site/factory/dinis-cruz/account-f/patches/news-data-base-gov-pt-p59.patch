@@ -43,7 +43,7 @@ index e836a81..3312fad 100644
   "api": {
    "latest": "https://data.promptugal.news/api/v1/base-gov-pt/latest.json",
 diff --git a/sources/base-gov-pt/collect.mjs b/sources/base-gov-pt/collect.mjs
-index f0d6064..ca5aaeb 100644
+index f0d6064..b94c828 100644
 --- a/sources/base-gov-pt/collect.mjs
 +++ b/sources/base-gov-pt/collect.mjs
 @@ -20,7 +20,18 @@ const PAGE = 'https://dados.gov.pt/pt/datasets/' + DATASET + '/'
@@ -81,7 +81,7 @@ index f0d6064..ca5aaeb 100644
          ...buyer(r, placeId),
          contractors, price_eur: Number.isFinite(price) ? price : null, base_price_eur: Number.isFinite(Number(r.precoBaseProcedimento)) && Number(r.precoBaseProcedimento) > 0 ? Number(r.precoBaseProcedimento) : null,
          published, signed: date(r.dataCelebracaoContrato), decision: date(r.dataDecisaoAdjudicacao),
-@@ -114,15 +130,66 @@ export function shape(r, placeId, readAt, windowStart) {
+@@ -114,15 +130,67 @@ export function shape(r, placeId, readAt, windowStart) {
  
  const note = (run, name, url, r) => run.reads.push({ name, url, at: r.at, status: r.status, bytes: r.bytes.length, sha256: r.sha256, ...(r.error ? { error: r.error } : {}) })
  
@@ -111,6 +111,7 @@ index f0d6064..ca5aaeb 100644
 +    if (status === 404) return { ok: true, why: 'no robots.txt (404): no rules published' }
 +    if (typeof status === 'number' && status >= 500) return RIGHTS_5XX ? { ok: true, why: `robots.txt answered ${status}; read on under P59 and cl-6.rights ${RIGHTS_5XX}` } : { ok: false, why: `robots.txt answered ${status}: stopped until cl-6.rights' register line (P59)` }
 +    if (status !== 200) return { ok: false, why: `robots.txt answered ${status}: stopped` }
++    if (/^\s*</.test(String(text)) || /<html|<body|<script/i.test(String(text))) return { ok: false, why: 'robots.txt answered 200 with an HTML page (a challenge or error page), not rules: treated as a refusal, stopped' }
 +    const groups = robotsGroups(text)
 +    const named = groups.filter(g => g.agents.some(a => CLAUDE.test(a)))
 +    if (named.length) return { ok: false, why: `robots.txt names ${named.flatMap(g => g.agents.filter(a => CLAUDE.test(a))).join(', ')}: stopped (P59)` }
@@ -142,7 +143,8 @@ index f0d6064..ca5aaeb 100644
 +    if (!robots.ok) { stopRead(run, 'robots-verdict', ROBOTS, robots.why); return null }
 +    const ds = await fetchOne('dataset', API); if (!ds) return null
      const meta = ds.ok ? ds.json() : null
-     if (!meta || !Array.isArray(meta.resources)) return null
+-    if (!meta || !Array.isArray(meta.resources)) return null
++    if (!meta || !Array.isArray(meta.resources)) { stopRead(run, 'dataset-check', API, `HTTP ${ds.status} but not the dataset JSON (a challenge page?): treated as a refusal, stopped (P59)`); return null }
      const licence = meta.license || null
      if (licence !== 'other-pd') { run.reads.push({ name: 'licence-check', url: API, at: ds.at, status: 'error', error: `dataset licence is now ${String(licence).slice(0, 40)}, not other-pd: stopped, to be read by a person` }); return null }   // the terms we read on 2026-11-18 must still hold
      const years = [...new Set([+today.slice(0, 4), +windowStart.slice(0, 4)])]
@@ -150,7 +152,7 @@ index f0d6064..ca5aaeb 100644
      const files = [], contracts = []
      let unchanged = true
      for (const y of years) {
-@@ -138,11 +205,11 @@ export default async function (run) {
+@@ -138,12 +206,13 @@ export default async function (run) {
      const prevContracts = prev?.places ? Object.values(prev.places).flat() : null   // data.b@: the output keeps contracts by place
      if (unchanged && prevContracts && prev.shape === SHAPE) {   // a change of shape (e.g. buyer_kind) reads the file again
          // the weekly file has not changed since the last read: keep the contracts of that read that are still in the window
@@ -162,9 +164,11 @@ index f0d6064..ca5aaeb 100644
 -            const r = await get(f.resource, { timeout: 600000 }); note(run, f.file, f.resource, r)   // the file's bytes are not kept in the vault: 70 MB of other bodies' contracts
 +            const r = await fetchOne(f.file, f.resource, { timeout: 600000, maxBytes: MAX_ZIP }); if (!r) return null   // the file's bytes are not kept in the vault: 70 MB of other bodies' contracts
              if (!r.ok) return null
++            if (r.bytes.length < 4 || r.bytes.readUInt32LE(0) !== 0x04034b50) { stopRead(run, 'zip-check', f.resource, `HTTP ${r.status} but not a zip file (a challenge page?): treated as a refusal, stopped (P59)`); return null }
              f.sha256_prefix = r.sha256.slice(0, 16); f.read_at = r.at
              try { for await (const x of contractsOf(r.bytes)) {
-@@ -162,6 +229,7 @@ export default async function (run) {
+                 seen++
+@@ -162,6 +231,7 @@ export default async function (run) {
      return { shape: SHAPE, source: run.id, title: run.card.title, read_at: run.started,
          provenance: run.prov({ source: PAGE, dataset: PAGE, terms_page: PAGE, how: `IMPIC's yearly file on dados.gov.pt (${files.map(f => f.file).join(', ')}), stream-parsed in memory, the approach of PrompTugal__News__Civic tools/extract-base.mjs` }),
          about: `Public contracts published on the Portal BASE in the last ${WINDOW_DAYS} days (from ${windowStart}) where the contracting entity is the câmara municipal of Lisboa or of one of the Algarve's 16 municipalities (Quarteira is a parish of Loulé and has no câmara of its own). From IMPIC's open data, which is updated about weekly: a contract appears here some days after it is signed. object is cut to 200 characters. A contractor that is a company keeps its name and NIF; a contractor that looks like a natural person (its NIF, or none) is shown only as "a natural person", and the contract's object text is then left out. Our record, not an official one: each contract links its page on base.gov.pt.`,
@@ -174,10 +178,10 @@ index f0d6064..ca5aaeb 100644
          dataset: sources, places: byPlace }
 diff --git a/sources/base-gov-pt/test-robots.mjs b/sources/base-gov-pt/test-robots.mjs
 new file mode 100644
-index 0000000..e82fcc8
+index 0000000..cd1e6f4
 --- /dev/null
 +++ b/sources/base-gov-pt/test-robots.mjs
-@@ -0,0 +1,31 @@
+@@ -0,0 +1,37 @@
 +// Offline checks of the P59 rules in collect.mjs (cl-6.data, 3 Dec 2026). No network: fetch is replaced. Run: node sources/base-gov-pt/test-robots.mjs
 +import assert from 'node:assert/strict'
 +import { robotsVerdict, allowedBy, robotsGroups, shape } from './collect.mjs'
@@ -191,6 +195,7 @@ index 0000000..e82fcc8
 +ok('Disallow: /api/ stops', () => assert.equal(robotsVerdict(200, 'User-agent: *\nDisallow: /api/\n').ok, false))
 +ok('Disallow: /s/ stops', () => assert.equal(robotsVerdict(200, 'User-agent: *\nDisallow: /s/\n').ok, false))
 +ok('Disallow /*.zip stops', () => assert.equal(robotsVerdict(200, 'User-agent: *\nDisallow: /*.zip\n').ok, false))
++ok('robots 200 with an HTML page stops', () => assert.equal(robotsVerdict(200, '<!DOCTYPE html><html><body>Just a moment...</body></html>').ok, false))
 +ok('an unrelated Disallow passes', () => assert.equal(robotsVerdict(200, 'User-agent: *\nDisallow: /admin/\n').ok, true))
 +ok('a ClaudeBot group stops, even if it allows', () => assert.equal(robotsVerdict(200, 'User-agent: ClaudeBot\nAllow: /\n\nUser-agent: *\nAllow: /\n').ok, false))
 +ok('anthropic-ai in a shared group stops', () => assert.equal(robotsVerdict(200, 'User-agent: GPTBot\nUser-agent: anthropic-ai\nDisallow: /\n').ok, false))
@@ -208,4 +213,9 @@ index 0000000..e82fcc8
 +const run2 = { id: 'base-gov-pt-test', started: '2026-12-03T03:00:00Z', reads: [] }
 +assert.equal(await collect(run2), null)
 +ok('redirect stops the run, no second hop', () => { assert.equal(calls.length, 2); assert.ok(run2.reads.some(r => r.status === 'stopped' && /redirect/.test(r.error))) })
++// a 200 challenge page on the dataset API stops the run
++calls.length = 0; globalThis.fetch = async (url, o) => { calls.push([url, o.redirect]); return url.endsWith('robots.txt') ? new Response('User-agent: *\nAllow: /\n', { status: 200 }) : new Response('<html>Just a moment...</html>', { status: 200 }) }
++const run3 = { id: 'base-gov-pt-test', started: '2026-12-03T03:00:00Z', reads: [] }
++assert.equal(await collect(run3), null)
++ok('a 200 page that is not the dataset JSON stops the run', () => { assert.equal(calls.length, 2); assert.ok(run3.reads.some(r => r.status === 'stopped' && /challenge/.test(r.error))) })
 +console.log(`OK (${n} cases)`)
