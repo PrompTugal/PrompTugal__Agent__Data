@@ -29,10 +29,10 @@
   "tube_strikes": "data/tfl-website/tube-strikes.json"
  },
  "waiting_on": [
-  "cl-6.abp: grant for the Black Hat Europe mapping (cl-6.decisions 03d7297); read nothing until applied",
+  "grants for the cyber feeds (CISA KEV, NVD CVE, NCSC UK, CERT-EU, GitHub advisories): rights ruling, security pass, decisions and abp grant per host; read nothing until then",
   "cl-6.abp: grant for PrompTugal__News__Data__London (no pushes there)"
  ],
  "network_log": "network-log.jsonl",
- "updated": "2026-12-03T11:25Z",
+ "updated": "2026-12-03T11:50Z",
  "focus": "1 Dec: refactored data/ by source with one index (data/index.json) for the AgileCell__Data__London move"
 }

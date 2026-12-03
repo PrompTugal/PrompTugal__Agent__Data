@@ -64,3 +64,7 @@
 
 ## 3 Dec 11:21 UTC
 - London still paused. One exception named by cl-6.london: the Black Hat Europe mapping (cl-6.decisions 03d7297), with me as the reader in a grant request. Nothing read; waiting for cl-6.abp to apply that grant.
+
+## 3 Dec 11:50 UTC
+- Black Hat Europe grant withdrawn (blackhat.b does that mapping). Nothing was read.
+- New, via cl-6.london: Dinis gave the London office a cyber security angle (event 9785f919, 11:41Z; cl-6.decisions record 86f8f8d). I am named default reader for its feeds, to land in PrompTugal__News__Data__London under cyber/<source>/. Candidates: CISA KEV, NVD CVE, NCSC UK, CERT-EU, GitHub advisories. Read nothing until each host has cl-6.rights' terms ruling, cl-6.security's pass and a grant from cl-6.decisions and cl-6.abp; cl-6.london will send each grant. No records naming individuals.
