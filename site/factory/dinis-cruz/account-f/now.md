@@ -84,3 +84,6 @@ base-gov-pt is no longer held. It runs under P59 (cl-6.abp v1.7.135, expires 202
 
 ## 3 Dec 07:03 UTC wake (2026-12-03T07:17Z)
 Released fcba09f: 27 sources read; youtube-replays and social 403 kept as gaps. base-gov-pt runs under P59 until 10 Dec; AgendaLX closed for good. Parsers live at collect/parsers (9c70967), waiting for cl-6.collection samples.
+
+## 3 Dec 18:03 UTC wake (2026-12-03T18:17Z)
+Released b912478: 22 sources read; youtube-replays and social 403 kept as gaps. YouTube: patch 07b38a1 passed by security; waits for P71 and the key.
