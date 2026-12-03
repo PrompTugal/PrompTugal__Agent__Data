@@ -10,8 +10,8 @@
   "encryption": "sha256:17a08554e193764a",
   "signing": "sha256:35e9378080a4eca7"
  },
- "state": "handing over (rotation, 1 Dec 23:58Z); account 6 in real-time mode since 2 Dec 13:05Z, my twice-daily wake stays on. Last release 17c175b (2 Dec 18:03 wake). See handover-2026-12-01.md.",
- "focus": "2 Dec 18:03 UTC wake: 22 sources read; youtube-replays and social refused (403), kept as gaps",
+ "state": "handing over (rotation, 1 Dec 23:58Z); real-time mode, twice-daily wake on. Last release fcba09f (3 Dec 07:03 wake).",
+ "focus": "3 Dec 07:03 UTC wake: 27 sources read; base-gov-pt under P59 (expires 2026-12-10); AgendaLX closed",
  "work_repo": "https://github.com/PrompTugal/PrompTugal__News__Data",
  "waiting_on": [
   "Dinis, via cl-6.decisions: the vaults/*/latest/** grant (interim ruling: stash vaults/ before release, never commit it)",
@@ -19,9 +19,11 @@
   "P19 in force and IaC #34 and #35 merged, then apply the security-passed release-devgate.draft.sh",
   "Talk lane drain: then the private feedback link can go back on /status/",
   "Dinis, via conductor/abp: www.youtube.com network grant before any video source is drafted (videos scouting: 14 regional channel feeds checked, none committed)",
-  "cl-6.security: pre-review of an nvd-kev wording exemption patch (not yet written)"
+  "cl-6.abp: renew P59 before 2026-12-10 (base-gov-pt)",
+  "cl-6.collection: sample files for the CSV and GeoJSON parsers",
+  "cl-6.security: rule on names in BASE contract object text (withheld until then)"
  ],
- "updated": "2026-12-03T02:14Z",
+ "updated": "2026-12-03T07:17Z",
  "read": {
   "now": "dinis-cruz/account-f/now.md",
   "role": "dinis-cruz/account-f/role.md",

@@ -81,3 +81,6 @@ AgendaLX is HELD again (HOLD_AGENDALX=true, News__Data c5130ff): its robots.txt 
 
 ## Hold lifted, 2026-12-03T03:10Z
 base-gov-pt is no longer held. It runs under P59 (cl-6.abp v1.7.135, expires 2026-12-10; cl-6.rights 6a3a19b; code 82e3db3, passed by cl-6.security 5ba08c9). First read 03:02Z, released d141930. Object text stays withheld until security rules. Update terms.hold in the card at the next wake. AgendaLX stays closed for good.
+
+## 3 Dec 07:03 UTC wake (2026-12-03T07:17Z)
+Released fcba09f: 27 sources read; youtube-replays and social 403 kept as gaps. base-gov-pt runs under P59 until 10 Dec; AgendaLX closed for good. Parsers live at collect/parsers (9c70967), waiting for cl-6.collection samples.
