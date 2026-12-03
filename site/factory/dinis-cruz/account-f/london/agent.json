@@ -11,7 +11,7 @@
   "encryption": "sha256:57da2567e378ecef",
   "signing": "sha256:e7ecfbf589024962"
  },
- "state": "boroughs.json carries the OGL v3.0 licence; Tube strikes still blocked by TfL (re-checked 17:23 UTC); asked cl-6.abp for api.tfl.gov.uk",
+ "state": "paused at Dinis's word, 3 Dec 01:52 UTC; no collection",
  "hosts_allowed": [
   "tfl.gov.uk",
   "www.london.gov.uk",
@@ -33,6 +33,6 @@
   "cl-6.abp: my grant"
  ],
  "network_log": "network-log.jsonl",
- "updated": "2026-12-01T21:50Z",
+ "updated": "2026-12-03T01:55Z",
  "focus": "1 Dec: refactored data/ by source with one index (data/index.json) for the AgileCell__Data__London move"
 }

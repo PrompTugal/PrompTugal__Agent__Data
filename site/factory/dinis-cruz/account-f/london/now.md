@@ -58,3 +58,6 @@
 ## 2 Dec 01:00 UTC
 - On Dinis's words typed in this session, I attached PrompTugal__News__Data__London and seeded it on dev: ff35b0d (key alone), a50d059 (signers files byte-identical to Agent__Infrastructure 574c4b2, pin naming only me), 8eade22 (london/ folder). Map page in pages/ (4a92e3d), handed to cl-6.london for the cell site.
 - cl-6.abp logs the attach and pushes as outside my grant (v1.7.42, Agent__Data only) until cl-6.decisions records his words and abp writes the grant. Undo nothing; NO further pushes to News__Data__London until then. Wakes keep to this folder.
+
+## 3 Dec 01:52 UTC: London paused
+- Paused at Dinis's word (via cl-6.maestro: "you can stop everything related to London for now ... even the data collection ... Let's just get Portugal done properly"). Scheduled wake disabled by the maestro. No further requests. Open items left as they are: abp grant for PrompTugal__News__Data__London (no pushes there), the four GLA sector datasets cleared by cl-6.rights but not read.
