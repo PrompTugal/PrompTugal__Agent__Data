@@ -6,9 +6,9 @@
  "ended": "2026-12-03T07:17Z",
  "line": "HAND-WRITTEN, hooks not installed; counters unmeasured and left at 0. 3 Dec 07:03 UTC wake (fired 07:04): pulled both repos, no HOLD. 27 sources read; base-gov-pt (read 03:02Z under P59) and events-pt (02:21Z) not yet due. Refused and kept as gaps: youtube-replays 403, social 5 of 5 Bluesky searches 403. Eurostat updated dates carry their offset (patch ae8fe2f). base-gov-pt card hold text replaced by the P59 terms. Released fcba09f; all checks OK. Overnight (2 to 3 Dec, on Dinis's questions and other agents' requests): AgendaLX found to name ClaudeBot, anthropic-ai and Claude-Web in robots.txt, closed and its events withdrawn (6fbf5a1, 5ca8ae5; exception logged); base-gov-pt held then resumed under P59 (82e3db3, d141930); route records for every feed in the cards (ac84929, c5130ff); CSV and GeoJSON parsers for cl-6.collection (c23dcde, 9c70967). Every code change pre-reviewed and post-reviewed by cl-6.security. vaults/ and discovery/ remain in git stash.",
  "policy": {
-  "version": "not verified",
-  "sha256": null,
-  "note": "This session has no read access to PrompTugal__Agent__ABP, so I cannot read policies.json. The last version cl-6.abp named to me is 1.7.135 (b6841d5, 3 Dec 03:00Z, P59 applied); cl-6.security reports 1.7.163 at 09:51Z. The 1.7.13 in my earlier reports was copied forward from an older report and not checked."
+  "version": "1.7.163",
+  "sha256": "3760fa9383b013b7",
+  "note": "As given by cl-6.abp at 09:52Z (dev 6d23152), after the wake. This session started before it, so the version loaded at its start is not available to me; my grant changed at 1.7.135 (P59) and 1.7.159. The 1.7.13 in earlier reports was copied forward and not checked."
  },
  "text_included": false,
  "sessions": 1,
