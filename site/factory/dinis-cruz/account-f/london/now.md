@@ -61,3 +61,6 @@
 
 ## 3 Dec 01:52 UTC: London paused
 - Paused at Dinis's word (via cl-6.maestro: "you can stop everything related to London for now ... even the data collection ... Let's just get Portugal done properly"). Scheduled wake disabled by the maestro. No further requests. Open items left as they are: abp grant for PrompTugal__News__Data__London (no pushes there), the four GLA sector datasets cleared by cl-6.rights but not read.
+
+## 3 Dec 11:21 UTC
+- London still paused. One exception named by cl-6.london: the Black Hat Europe mapping (cl-6.decisions 03d7297), with me as the reader in a grant request. Nothing read; waiting for cl-6.abp to apply that grant.
