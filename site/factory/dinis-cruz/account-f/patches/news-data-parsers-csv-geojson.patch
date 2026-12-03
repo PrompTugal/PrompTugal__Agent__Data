@@ -1,9 +1,9 @@
 diff --git a/collect/parsers/common.mjs b/collect/parsers/common.mjs
 new file mode 100644
-index 0000000..832334b
+index 0000000..ce22cea
 --- /dev/null
 +++ b/collect/parsers/common.mjs
-@@ -0,0 +1,78 @@
+@@ -0,0 +1,86 @@
 +// Shared rules for the dados.gov.pt parsers (cl-6.data, 3 Dec 2026; plan agreed with cl-6.collection, plan/dados-pipeline.md 6a428ac).
 +// Pure functions: bytes and the sidecar <sha256>.meta.json in, the <sha256>.clean.json object out. No network, no file writes.
 +import crypto from 'node:crypto'
@@ -15,7 +15,9 @@ index 0000000..832334b
 +
 +// Columns that may hold a natural person's data are dropped, not cleaned: names, tax and identity numbers, e-mail, phone,
 +// personal addresses. Matched on the column name (Portuguese and English) and, for e-mail and phone, on the values too.
-+const PERSONAL_COLUMN = /(^|[^a-z])(nome|name|apelido|surname|nif|nipc_pessoa|cc|bi|cartao|cidadao|email|e_mail|mail|telefone|telemovel|telem|phone|mobile|contacto|contact|morada_pessoal|data_nascimento|birth|idade|age|genero|sexo|gender)([^a-z]|$)/i
++const PERSONAL_COLUMN = /(^|[^a-z])(nome|name|apelido|surname|nif|nipc_pessoa|cc|bi|cartao|cidadao|email|e_mail|mail|telefone|telemovel|telem|phone|mobile|contacto|contact|idade|age|genero|sexo|gender|titular|proprietario|requerente|responsavel|matricula|plate|iban|nib)([^a-z]|$)/i
++// any form, also inside a longer name (cl-6.security 3415093): addresses, birth, nationality, licence plates, bank accounts
++const PERSONAL_PART = /(morada|endereco|address|nascimento|birth|nacionalidade|nationality|matricula|iban)/i
 +const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/
 +const PHONE_PT = /(^|\D)(\+351\s?)?[29]\d{2}\s?\d{3}\s?\d{3}(\D|$)/
 +const NIF_PERSON = /(^|\D)[123]\d{8}(\D|$)/
@@ -23,10 +25,12 @@ index 0000000..832334b
 +
 +export function personalColumn(name, values) {
 +    const n = String(name).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_')
-+    if (ALLOW_NAME.test(n.replace(/_/g, ' ')) || ALLOW_NAME.test(n)) return null
-+    if (PERSONAL_COLUMN.test(n)) return 'column name suggests personal data'
-+    const sample = values.filter(v => typeof v === 'string' && v).slice(0, 500)
-+    if (sample.some(v => EMAIL.test(v))) return 'values contain an e-mail address'
++    // the allow-list skips only the column-name test; the value tests always run (cl-6.security 3415093)
++    const allowed = ALLOW_NAME.test(n.replace(/_/g, ' ')) || ALLOW_NAME.test(n)
++    if (!allowed && (PERSONAL_COLUMN.test(n) || PERSONAL_PART.test(n))) return 'column name suggests personal data'
++    const all = values.filter(v => typeof v === 'string' && v)
++    if (all.some(v => EMAIL.test(v))) return 'values contain an e-mail address'   // every value, not a sample
++    const sample = all.slice(0, 500)
 +    if (sample.filter(v => PHONE_PT.test(v)).length > Math.max(2, sample.length * 0.05)) return 'values look like phone numbers'
 +    if (sample.filter(v => NIF_PERSON.test(v)).length > Math.max(2, sample.length * 0.05)) return "values look like a natural person's tax number"
 +    return null
@@ -45,8 +49,12 @@ index 0000000..832334b
 +}
 +
 +/** Text from a file we do not control: no control characters, no markup brackets, one line, cut. */
++// cell by cell, in every kept text (cl-6.security 3415093): e-mail addresses and Portuguese phone numbers are replaced
++const EMAIL_G = /[\w.+-]+@[\w-]+\.[\w.-]+/g
++const PHONE_G = /(\+351\s?)?(?<!\d)[29]\d{2}\s?\d{3}\s?\d{3}(?!\d)/g
 +export function cleanText(s) {
 +    const t = String(s ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/g, ' ').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim()
++        .replace(EMAIL_G, '[e-mail removed]').replace(PHONE_G, '[phone removed]')
 +    return t.length > MAX_TEXT ? t.slice(0, MAX_TEXT - 1).trimEnd() + '…' : t
 +}
 +
@@ -146,7 +154,7 @@ index 0000000..2c01462
 +}
 diff --git a/collect/parsers/geojson.mjs b/collect/parsers/geojson.mjs
 new file mode 100644
-index 0000000..96ed3d8
+index 0000000..c2039f5
 --- /dev/null
 +++ b/collect/parsers/geojson.mjs
 @@ -0,0 +1,42 @@
@@ -175,7 +183,7 @@ index 0000000..96ed3d8
 +    const props = use.map(f => (f && typeof f.properties === 'object' && f.properties) || {})
 +    const names = [...new Set(props.flatMap(p => Object.keys(p)))]
 +    const dropped = [], keep = []
-+    for (const n of names) { const why = personalColumn(n, props.map(p => p[n] == null ? '' : String(p[n]))); if (why) dropped.push({ column: n, why }); else keep.push(n) }
++    for (const n of names) { const why = personalColumn(n, props.map(p => p[n] == null ? '' : typeof p[n] === 'object' ? JSON.stringify(p[n]) : String(p[n]))); if (why) dropped.push({ column: n, why }); else keep.push(n) }
 +    const typedProps = props.map(p => Object.fromEntries(keep.map(n => [n, typeof p[n] === 'number' ? { v: p[n], t: Number.isInteger(p[n]) ? 'integer' : 'number' } : typeof p[n] === 'boolean' ? { v: p[n], t: 'boolean' } : typed(p[n] == null ? '' : typeof p[n] === 'object' ? JSON.stringify(p[n]) : p[n])])))
 +    const columns = keep.map(n => ({ name: cleanText(n), type: columnType(typedProps.map(p => p[n].t)) }))
 +    const budget = { n: 0 }, kinds = {}
@@ -194,10 +202,10 @@ index 0000000..96ed3d8
 +}
 diff --git a/collect/parsers/test.mjs b/collect/parsers/test.mjs
 new file mode 100644
-index 0000000..9d1649c
+index 0000000..6140678
 --- /dev/null
 +++ b/collect/parsers/test.mjs
-@@ -0,0 +1,48 @@
+@@ -0,0 +1,54 @@
 +// Offline checks for collect/parsers (cl-6.data, 3 Dec 2026). Synthetic files only; no network. Run: node collect/parsers/test.mjs
 +import assert from 'node:assert/strict'
 +import { parseCsv, detectSeparator, rows } from './csv.mjs'
@@ -245,4 +253,10 @@ index 0000000..9d1649c
 +ok('geojson: integer column typed', () => assert.equal(g.columns.find(c => c.name === 'OBJECTID').type, 'integer'))
 +ok('geojson: ArcGIS error answer refused', () => { const b = Buffer.from('{"error":{"code":400}}'); assert.throws(() => parseGeoJson(b, meta(b)), /ArcGIS error/) })
 +ok('geojson: non-WGS84 crs refused', () => { const b = Buffer.from(JSON.stringify({ type: 'FeatureCollection', crs: { type: 'name', properties: { name: 'EPSG:3763' } }, features: [] })); assert.throws(() => parseGeoJson(b, meta(b)), /not WGS 84/) })
++// cl-6.security 3415093
++ok('allow-listed name still gets the value tests', () => assert.ok(personalColumn('nome_entidade', ['Junta', 'presidente@junta-x.pt'])))
++ok('one e-mail anywhere in the column drops it', () => assert.ok(personalColumn('observacoes', [...Array(1000).fill('ok'), 'x@y.pt'])))
++ok('e-mail and phone redacted cell by cell', () => { const b = Buffer.from('a,b\n"Ligue 912 345 678 ou +351 289000000",1\n'); const o = parseCsv(b, meta(b)); assert.equal(o.rows[0].a, 'Ligue [phone removed] ou [phone removed]') })
++for (const c of ['Morada', 'endereco_postal', 'Address Line', 'titular', 'Proprietario', 'requerente', 'responsavel', 'matricula', 'plate', 'IBAN', 'nib', 'nacionalidade', 'local_nascimento']) ok(`column ${c} dropped`, () => assert.ok(personalColumn(c, ['x'])))
++ok('geojson: object-valued property tested as JSON', () => { const b = Buffer.from(JSON.stringify({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: { info: { contacto: 'a@b.pt' } }, geometry: null }] })); const o = parseGeoJson(b, meta(b)); assert.ok(!o.columns.some(c => c.name === 'info')); assert.ok(!JSON.stringify(o.rows).includes('a@b.pt')) })
 +console.log(`OK (${n} cases)`)

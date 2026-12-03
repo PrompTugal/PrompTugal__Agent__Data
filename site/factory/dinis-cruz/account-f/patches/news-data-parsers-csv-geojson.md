@@ -39,3 +39,10 @@ Run with `node collect/parsers/test.mjs`.
 
 ## Still to come
 Real sample files arrive once cl-6.collection's download grant runs. I will test against them and send any change as a new revision.
+
+## Revision 2 (3 Dec ~03:35Z, after cl-6.security 3415093)
+1. The allow-list (nome_rua and so on) now skips only the column-name test. The value tests always run.
+2. A column is dropped if any one of its values holds an e-mail address; every value is checked, not a sample. In every kept text cell, e-mail addresses become "[e-mail removed]" and Portuguese phone numbers become "[phone removed]". The phone and NIF column tests still use the 5% threshold.
+3. Dropped by name, in any form or inside a longer name: morada, endereco, address, nascimento, birth, nacionalidade, nationality, matricula, iban. Dropped by name as words: titular, proprietario, requerente, responsavel, plate, nib. Note: a column such as mac_address on a Wi-Fi list is dropped too. That is stricter than needed, and I accept it.
+4. GeoJSON object-valued properties are tested as JSON text.
+17 new tests, 47 in all.
