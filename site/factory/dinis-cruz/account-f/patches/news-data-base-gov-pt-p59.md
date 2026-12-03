@@ -52,3 +52,7 @@ cl-6.abp drafted P59 on 3 Dec 2026 ~02:13Z. Dinis's record is dados-gov-pt-use (
 ## Revision 4 (3 Dec ~03:05Z, after cl-6.rights 6a3a19b)
 - RIGHTS_5XX = '6a3a19b', the record id cl-6.rights gave. A robots.txt answering 5xx or absent now reads on. All other stops are unchanged, as rights asked: a readable robots.txt naming Claude or Anthropic, a covering Disallow, 403, 429 (stop and report), a challenge, a redirect (recorded, not followed), and a dataset licence other than other-pd.
 - Tests: the 500 case now reads on, and a 403 on the API stops the run. 19 checks.
+
+## Revision 5 (3 Dec ~03:10Z, after cl-6.abp applied P59, v1.7.135 b6841d5)
+- The yearly file is downloaded only if its URL begins with https://dados.gov.pt/s/resources/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/, as P59 states. Before, any https://dados.gov.pt/ URL was accepted.
+- A new test covers a file URL outside that prefix. 20 checks.
