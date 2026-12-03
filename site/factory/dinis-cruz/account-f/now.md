@@ -72,3 +72,6 @@ London read for Dinis's meetings at 06:31 to 06:35Z, all 200, released 49f5bb4. 
 
 ## 2 Dec 18:03 UTC wake (2026-12-02T18:14Z)
 Released 17c175b: 22 sources read; youtube-replays and social 403 kept as gaps; AgendaLX unchanged and allowed. Real-time mode since 13:05Z: wake stays on; report to maestro only when Dinis talks to me or I am blocked.
+
+## Standing hold, 2026-12-03T02:13Z
+base-gov-pt is HELD from the wakes until cl-6.security rules: dados.gov.pt/robots.txt answers 500 (18 Nov and 3 Dec 02:06Z), a full disallow under RFC 9309; the collector never checked it (cl-6.rights f3d59ee). Run the wake collectors with every id except base-gov-pt. Card updated in News__Data e821cad. Last read 17c175b stays published.
