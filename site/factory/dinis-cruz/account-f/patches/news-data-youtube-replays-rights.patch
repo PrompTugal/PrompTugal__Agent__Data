@@ -1,0 +1,120 @@
+diff --git a/sources/youtube-replays/card.json b/sources/youtube-replays/card.json
+index d17d0fc..f0923b4 100644
+--- a/sources/youtube-replays/card.json
++++ b/sources/youtube-replays/card.json
+@@ -75,7 +75,15 @@
+    }
+   ],
+   "republish": "per item: the videos, titles and descriptions stay Web Summit's; we publish the link, the embed address and values read through the API, replaced every run (at most 30 calendar days old), with YouTube named as the source and its Terms linked. Commercial use of what YouTube serves is not ours to grant: unclear. A site that sells subscriptions should link and embed the videos with YouTube's player and not charge to watch them.",
+-  "open_question": "Dinis: (1) who accepted the YouTube API Services Terms of Service for the project the key belongs to (an agent never does)? (2) The Developer Policies ask an API Client to display a link to YouTube's Terms and the YouTube Brand Features where it shows YouTube content: the sites that show these videos (library.b@'s pages, the Website) must do so, and library.b@ should be told. (3) Whether our reading of the 30-day rule is right (latest read only, refreshed every 6 hours, deleted if 25 days old without a refresh) is for a person to confirm. (4) No dated copy of a read is kept anywhere, so there is no way to show later what a count was on a given day; history needs YouTube's written approval or the channel owner's own authorisation."
++  "open_question": "Dinis: (1) who accepted the YouTube API Services Terms of Service for the project the key belongs to (an agent never does)? (2) The Developer Policies ask an API Client to display a link to YouTube's Terms and the YouTube Brand Features where it shows YouTube content: the sites that show these videos (library.b@'s pages, the Website) must do so, and library.b@ should be told. (3) Whether our reading of the 30-day rule is right (latest read only, refreshed every 6 hours, deleted if 25 days old without a refresh) is for a person to confirm. (4) No dated copy of a read is kept anywhere, so there is no way to show later what a count was on a given day; history needs YouTube's written approval or the channel owner's own authorisation.",
++  "rights_ruling": {
++   "by": "cl-6.rights",
++   "at": "2026-12-03T10:56Z",
++   "record": "register/youtube-data-api.md",
++   "class": "E (an API the provider offers)",
++   "conditions": "Dinis accepts the YouTube API Services Terms himself when he creates the project and key. Chapter titles as short labels only (none that read as prose), dropped at once if the channel or YouTube asks. \"Source: YouTube (channel), read <date>\" with the YouTube Terms and Google Privacy Policy linked. Standard player only (youtube-nocookie, no overlay, referrerpolicy strict-origin-when-cross-origin). Counts with their read date, refreshed every run; no totals or ranking across channels; no thumbnails, no downloads. Key in the environment only, restricted to YouTube Data API v3, never in a repository, page or log. Stop and tell Dinis on 403 quotaExceeded, 429 or any terms notice."
++  },
++  "key": "Added only by the environment network proxy as x-goog-api-key on www.googleapis.com. The code reads no key; GitHub Actions has none and keeps the last read."
+  },
+  "api": {
+   "latest": "https://data.promptugal.news/api/v1/youtube-replays/latest.json",
+diff --git a/sources/youtube-replays/collect.mjs b/sources/youtube-replays/collect.mjs
+index 7ad558b..fc18b63 100644
+--- a/sources/youtube-replays/collect.mjs
++++ b/sources/youtube-replays/collect.mjs
+@@ -37,6 +37,9 @@ const hms = s => s === null ? null : `${Math.floor(s / 3600)}:${String(Math.floo
+ const count = v => (v !== undefined && /^\d{1,12}$/.test(String(v))) ? +v : null
+ const NAME = /^\p{Lu}[\p{L}'.-]+(?: \p{Lu}[\p{L}'.-]+){1,3}$/u
+ 
++/** A chapter title that reads as prose, not a short label: over 80 characters, over 12 words, or a sentence of more than 6 words. */
++export const prose = t => t.length > 80 || t.split(/\s+/).length > 12 || (/[.!?]$/.test(t) && t.split(/\s+/).length > 6)
++
+ /** Timestamp lines of a description: "0:00 Title", "1:02:03 - Title", "(12:30) Title". The description itself is not kept. */
+ export function chapters(description) {
+     const out = []
+@@ -47,6 +50,7 @@ export function chapters(description) {
+         if (p.slice(1).some(n => n > 59)) continue
+         const sec = p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]
+         const title = clean(m[2], 120); if (!title) continue
++        if (prose(title)) continue   // cl-6.rights (register/youtube-data-api.md, 3 Dec 2026): short labels only, no title that reads as prose
+         // speakers only where the line names them: "... with A B, C D and E F"
+         let speakers = []
+         const w = / with (.+)$/.exec(title)
+@@ -58,17 +62,18 @@ export function chapters(description) {
+ 
+ export default async function (run, prev) {
+     altered = { dropped_em_dash: 0, dropped_words: 0 }
+-    let units = 0
++    let units = 0, alert = null
+     const spent = { 'channels.list': 0, 'playlistItems.list': 0, 'videos.list': 0, 'search.list': 0 }
+     // one call; the cost is counted before it is made, and the run stops at the cap. Nothing is kept as raw bytes, and the
+     // address recorded in reads.json carries no video id and no page token.
+     const call = async (method, name, query, cost) => {
+-        if (units + cost > UNIT_CAP) return { stopped: true }
++        if (alert || units + cost > UNIT_CAP) return { stopped: true }
+         units += cost; spent[method] += cost
+-        // the key: in a session, the network proxy adds X-Goog-Api-Key; in GitHub Actions, the repository secret GOOGLE_API_KEY
+-        // (if set) is sent as that header. Never in an address, never logged (reads.json keeps the address only).
+-        const KEY = process.env.GOOGLE_API_KEY
+-        const r = await run.get(name, `${API}/${method.split('.')[0]}?${query}`, KEY ? { headers: { 'x-goog-api-key': KEY } } : undefined)
++        // the key: only the environment's network proxy adds X-Goog-Api-Key (cl-6.rights, 3 Dec 2026: key in the environment only,
++        // never in a repository). This code reads no key from anywhere; there is no key= in any address.
++        const r = await run.get(name, `${API}/${method.split('.')[0]}?${query}`)
++        const reason = r.json()?.error?.errors?.[0]?.reason || ''
++        if (r.status === 429 || reason === 'quotaExceeded' || /terms|policy|suspend|banned/i.test(reason)) alert = `HTTP ${r.status}${reason ? ' ' + reason : ''} on ${method}: stopped; cl-6.data tells Dinis (cl-6.rights, 3 Dec 2026)`
+         run.raw.length = 0
+         const x = run.reads[run.reads.length - 1]; if (x) x.url = `${API}/${method.split('.')[0]}?(${method}, ${cost} unit)`
+         return { status: r.status, body: r.json() }
+@@ -77,7 +82,7 @@ export default async function (run, prev) {
+         if (!prev) return null
+         const t = Date.parse(prev.read_at || '')
+         const old = Number.isFinite(t) && Date.now() - t > KEEP_DAYS * 864e5
+-        const out = { ...prev, last_attempt: { at: run.started, outcome: why, units_used: units } }
++        const out = { ...prev, last_attempt: { at: run.started, outcome: why, units_used: units, ...(alert ? { tell_dinis: alert } : {}) } }
+         if (old) { out.videos = []; out.counts = { ...(out.counts || {}), videos: 0, with_chapters: 0, chapters: 0 }; out.deleted_because = `The last read was more than ${KEEP_DAYS} days old and could not be refreshed: the YouTube terms allow stored API data for 30 calendar days at most, so the videos were deleted.` }
+         return out
+     }
+@@ -86,7 +91,7 @@ export default async function (run, prev) {
+     const ch = await call('channels.list', 'channel', `part=snippet,contentDetails&forHandle=${HANDLE}&fields=items(id,snippet(title,customUrl),contentDetails/relatedPlaylists/uploads)`, 1)
+     if (ch.status === 401 || ch.status === 403) {
+         const reason = ch.body?.error?.errors?.[0]?.reason || ch.body?.error?.status || 'refused'
+-        return kept(reason === 'quotaExceeded' ? 'quota exceeded for the day; last read kept' : 'no key in this environment; last read kept')
++        return kept(alert ? alert : 'no key in this environment; last read kept')
+     }
+     const c = ch.body?.items?.[0]
+     if (ch.status !== 200 || !c || !/^UC[\w-]{22}$/.test(c.id) || !/^UU[\w-]{22}$/.test(c.contentDetails?.relatedPlaylists?.uploads || '')) return kept('the channel could not be resolved; last read kept')
+@@ -146,7 +151,8 @@ export default async function (run, prev) {
+         channel: { id: c.id, title: channelTitle, custom_url: clean(c.snippet?.customUrl, 60), url: `https://www.youtube.com/channel/${c.id}`, official_check: { title_is_web_summit: channelTitle === 'Web Summit', library_leads: leadIds.length, library_leads_among_uploads_since_window: leadIds.filter(i => have.has(i)).length } },
+         library_title_checks: titleChecks,
+         delete_or_refresh_by: new Date(Date.parse(run.started) + 30 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z'),
+-        attribution: 'Video data and players: YouTube (https://www.youtube.com/). Use of YouTube is under the YouTube Terms of Service: https://www.youtube.com/t/terms',
++        attribution: `Source: YouTube (${channelTitle} channel), read ${run.started.slice(0, 10)}. YouTube Terms of Service: https://www.youtube.com/t/terms. Google Privacy Policy: https://policies.google.com/privacy`,
++        player: { embed: 'https://www.youtube-nocookie.com/embed/<id>', referrerpolicy: 'strict-origin-when-cross-origin', overlay: false, thumbnails: false, downloads: false, note: 'Standard YouTube player only; counts are shown with their read time and refreshed every run; no totals or ranking across channels (cl-6.rights, 3 Dec 2026).' },
+         videos,
+     }
+ }
+diff --git a/sources/youtube-replays/test.mjs b/sources/youtube-replays/test.mjs
+new file mode 100644
+index 0000000..0adbd6b
+--- /dev/null
++++ b/sources/youtube-replays/test.mjs
+@@ -0,0 +1,18 @@
++// Offline checks for youtube-replays (cl-6.data, 3 Dec 2026, after cl-6.rights register/youtube-data-api.md). No network: fetch is replaced. Run: node sources/youtube-replays/test.mjs
++import assert from 'node:assert/strict'
++import { chapters, prose } from './collect.mjs'
++import collect from './collect.mjs'
++assert.equal(prose('Opening keynote'), false)
++assert.equal(prose('In this talk we discuss how small towns in the Algarve can use open data.'), true)
++assert.equal(prose('x'.repeat(81)), true)
++const ch = chapters('0:00 Intro\n1:30 Panel with Ana Silva and Rui Costa\n5:00 In this part the speakers explain at length why the market will change in the next years.\n')
++assert.deepEqual(ch.map(c => c.title), ['Intro', 'Panel with Ana Silva and Rui Costa'])
++// no key from env
++process.env.GOOGLE_API_KEY = 'SHOULD-NOT-BE-SENT'
++const seen = []; globalThis.fetch = async (url, o) => { seen.push(o.headers); return new Response(JSON.stringify({ error: { errors: [{ reason: 'quotaExceeded' }] } }), { status: 403 }) }
++const reads = []; const run = { id: 'yt-test', started: '2026-12-03T11:00:00Z', reads, raw: [], get: async (name, url, opts) => { const r = await fetch(url, opts || {}); const b = Buffer.from(await r.arrayBuffer()); reads.push({ name, url }); return { status: r.status, json: () => JSON.parse(b.toString()) } }, prov: x => x }
++const out = await collect(run, { read_at: '2026-12-02T00:00:00Z', videos: [{ id: 'a' }] })
++assert.ok(!JSON.stringify(seen).includes('SHOULD-NOT-BE-SENT'))
++assert.match(out.last_attempt.tell_dinis, /quotaExceeded/)
++assert.equal(seen.length, 1)
++console.log('OK yt (7 checks)')
