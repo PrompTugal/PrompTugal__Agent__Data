@@ -75,3 +75,6 @@ Released 17c175b: 22 sources read; youtube-replays and social 403 kept as gaps; 
 
 ## Standing hold, 2026-12-03T02:13Z
 base-gov-pt is HELD from the wakes until cl-6.security rules: dados.gov.pt/robots.txt answers 500 (18 Nov and 3 Dec 02:06Z), a full disallow under RFC 9309; the collector never checked it (cl-6.rights f3d59ee). Run the wake collectors with every id except base-gov-pt. Card updated in News__Data e821cad. Last read 17c175b stays published.
+
+## Standing hold, 2026-12-03T02:17Z
+AgendaLX is HELD again (HOLD_AGENDALX=true, News__Data c5130ff): its robots.txt names ClaudeBot, anthropic-ai and Claude-Web with Disallow: /, and the team rule obeys those groups. Waiting on cl-6.rights and cl-6.security. Do not flip it back without their ruling.
