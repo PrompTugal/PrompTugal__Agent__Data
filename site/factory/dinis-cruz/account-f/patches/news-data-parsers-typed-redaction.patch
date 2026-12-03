@@ -1,0 +1,45 @@
+diff --git a/collect/parsers/common.mjs b/collect/parsers/common.mjs
+index ce22cea..059eaad 100644
+--- a/collect/parsers/common.mjs
++++ b/collect/parsers/common.mjs
+@@ -46,15 +46,15 @@ export function decode(bytes, hint) {
+ // cell by cell, in every kept text (cl-6.security 3415093): e-mail addresses and Portuguese phone numbers are replaced
+ const EMAIL_G = /[\w.+-]+@[\w-]+\.[\w.-]+/g
+ const PHONE_G = /(\+351\s?)?(?<!\d)[29]\d{2}\s?\d{3}\s?\d{3}(?!\d)/g
++const tidy = s => String(s ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/g, ' ').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim()
+ export function cleanText(s) {
+-    const t = String(s ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/g, ' ').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim()
+-        .replace(EMAIL_G, '[e-mail removed]').replace(PHONE_G, '[phone removed]')
++    const t = tidy(s).replace(EMAIL_G, '[e-mail removed]').replace(PHONE_G, '[phone removed]')
+     return t.length > MAX_TEXT ? t.slice(0, MAX_TEXT - 1).trimEnd() + '…' : t
+ }
+ 
+ /** A cell to a typed value: integer, decimal (dot or Portuguese comma), ISO date, dd/mm/yyyy date, boolean, or text. */
+ export function typed(raw) {
+-    const s = cleanText(raw)
++    const s = tidy(raw)   // numbers, dates and booleans are read before redaction; only text cells are redacted (cl-6.security 380cbb3)
+     if (s === '') return { v: null, t: 'empty' }
+     if (/^-?\d{1,15}$/.test(s) && !/^0\d/.test(s)) return { v: Number(s), t: 'integer' }
+     if (/^-?\d{1,3}(\.\d{3})+,\d+$/.test(s)) return { v: Number(s.replace(/\./g, '').replace(',', '.')), t: 'number' }
+@@ -63,7 +63,7 @@ export function typed(raw) {
+     if (/^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?)?/.test(s)) return { v: s, t: 'date' }
+     const m = s.match(/^(\d{2})[/-](\d{2})[/-](\d{4})$/); if (m && +m[2] <= 12 && +m[1] <= 31) return { v: `${m[3]}-${m[2]}-${m[1]}`, t: 'date' }
+     if (/^(true|false|sim|não|nao|yes|no)$/i.test(s)) return { v: /^(true|sim|yes)$/i.test(s), t: 'boolean' }
+-    return { v: s, t: 'text' }
++    return { v: cleanText(s), t: 'text' }
+ }
+ 
+ /** One column type from the cell types seen: the narrowest that fits every non-empty cell. */
+diff --git a/collect/parsers/test.mjs b/collect/parsers/test.mjs
+index 6140678..c066bca 100644
+--- a/collect/parsers/test.mjs
++++ b/collect/parsers/test.mjs
+@@ -51,4 +51,8 @@ ok('one e-mail anywhere in the column drops it', () => assert.ok(personalColumn(
+ ok('e-mail and phone redacted cell by cell', () => { const b = Buffer.from('a,b\n"Ligue 912 345 678 ou +351 289000000",1\n'); const o = parseCsv(b, meta(b)); assert.equal(o.rows[0].a, 'Ligue [phone removed] ou [phone removed]') })
+ for (const c of ['Morada', 'endereco_postal', 'Address Line', 'titular', 'Proprietario', 'requerente', 'responsavel', 'matricula', 'plate', 'IBAN', 'nib', 'nacionalidade', 'local_nascimento']) ok(`column ${c} dropped`, () => assert.ok(personalColumn(c, ['x'])))
+ ok('geojson: object-valued property tested as JSON', () => { const b = Buffer.from(JSON.stringify({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: { info: { contacto: 'a@b.pt' } }, geometry: null }] })); const o = parseGeoJson(b, meta(b)); assert.ok(!o.columns.some(c => c.name === 'info')); assert.ok(!JSON.stringify(o.rows).includes('a@b.pt')) })
++// cl-6.security 380cbb3
++ok('a 9-digit sum starting with 2 stays a number', () => assert.deepEqual(typed('245000000'), { v: 245000000, t: 'integer' }))
++ok('a sum with decimal comma stays a number', () => assert.deepEqual(typed('912345678,50'), { v: 912345678.5, t: 'number' }))
++ok('a phone in a text cell is still redacted', () => assert.deepEqual(typed('tel. 912 345 678'), { v: 'tel. [phone removed]', t: 'text' }))
+ console.log(`OK (${n} cases)`)
