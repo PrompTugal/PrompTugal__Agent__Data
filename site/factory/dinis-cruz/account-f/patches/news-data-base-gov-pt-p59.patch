@@ -43,7 +43,7 @@ index e836a81..3312fad 100644
   "api": {
    "latest": "https://data.promptugal.news/api/v1/base-gov-pt/latest.json",
 diff --git a/sources/base-gov-pt/collect.mjs b/sources/base-gov-pt/collect.mjs
-index f0d6064..eb6cf32 100644
+index f0d6064..e2c7b9f 100644
 --- a/sources/base-gov-pt/collect.mjs
 +++ b/sources/base-gov-pt/collect.mjs
 @@ -20,7 +20,18 @@ const PAGE = 'https://dados.gov.pt/pt/datasets/' + DATASET + '/'
@@ -57,7 +57,7 @@ index f0d6064..eb6cf32 100644
 +// Claude-Web, Claude-SearchBot or anthropic-ai; 403, 429, a challenge or any redirect. robots.txt answering 5xx: read on only once
 +// cl-6.rights' register line exists (its record id goes in RIGHTS_5XX), else stop.
 +const ROBOTS = 'https://dados.gov.pt/robots.txt'
-+const RIGHTS_5XX = null
++const RIGHTS_5XX = '6a3a19b'   // cl-6.rights, register/wikimedia-and-dados-robots.md Addendum 2, on Dinis's own word at 2026-12-03T02:58Z
 +const MAX_REQUESTS = 3   // data requests a run (metadata and yearly files); the robots.txt read is apart (P59 v1.7.128)
 +const CLAUDE = /claudebot|claude-user|claude-web|claude-searchbot|anthropic-ai/i
 +const PATHS = [`/api/1/datasets/${DATASET}/`, '/s/resources/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/', '/s/resources/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/0/contratos2026.zip']   // the last stands for each yearly file
@@ -178,7 +178,7 @@ index f0d6064..eb6cf32 100644
          dataset: sources, places: byPlace }
 diff --git a/sources/base-gov-pt/test-robots.mjs b/sources/base-gov-pt/test-robots.mjs
 new file mode 100644
-index 0000000..cd1e6f4
+index 0000000..a8498d0
 --- /dev/null
 +++ b/sources/base-gov-pt/test-robots.mjs
 @@ -0,0 +1,37 @@
@@ -188,7 +188,7 @@ index 0000000..cd1e6f4
 +import collect from './collect.mjs'
 +let n = 0; const ok = (name, f) => { f(); n++; console.log('pass ', name) }
 +ok('404 means no rules', () => assert.equal(robotsVerdict(404, '').ok, true))
-+ok('500 stops while RIGHTS_5XX is unset', () => assert.equal(robotsVerdict(500, '').ok, false))
++ok('500 reads on under rights 6a3a19b', () => assert.equal(robotsVerdict(500, '').ok, true))
 +ok('403 stops', () => assert.equal(robotsVerdict(403, '').ok, false))
 +ok('allow-all passes', () => assert.equal(robotsVerdict(200, 'User-agent: *\nAllow: /\n').ok, true))
 +ok('Disallow: / stops', () => assert.equal(robotsVerdict(200, 'User-agent: *\nDisallow: /\n').ok, false))
@@ -203,11 +203,11 @@ index 0000000..cd1e6f4
 +ok('wildcard Disallow /*.zip covers the file', () => assert.equal(allowedBy([['disallow', '/*.zip']], '/s/resources/a/contratos2026.zip'), false))
 +ok('groups parse shared user-agent lines', () => assert.equal(robotsGroups('User-agent: a\nUser-agent: b\nDisallow: /x\n')[0].agents.length, 2))
 +ok('object text is withheld', () => { const c = shape({ idcontrato: '1', dataPublicacao: '2026-12-01', adjudicatarios: [{ nifEntContrato: '505450062', descEntContrato: 'X Lda' }], objectoContrato: 'Obra feita pelo Senhor Fulano', adjudicante: [{ nifEntContrato: '500051070' }] }, 'lisboa', 'x', '2026-09-01'); assert.equal(c.object, null); assert.match(c.object_withheld, /P59/) })
-+// a run with fetch replaced: robots 500 must stop before any other request
-+const calls = []; globalThis.fetch = async (url, o) => { calls.push([url, o.redirect]); return new Response('err', { status: 500 }) }
++// a run with fetch replaced: robots 500 reads on, and a 403 on the dataset API stops the run
++const calls = []; globalThis.fetch = async (url, o) => { calls.push([url, o.redirect]); return url.endsWith('robots.txt') ? new Response('err', { status: 500 }) : new Response('no', { status: 403 }) }
 +const run = { id: 'base-gov-pt-test', started: '2026-12-03T03:00:00Z', reads: [] }
-+ok('robots 500: run returns null', () => {}); assert.equal(await collect(run), null)
-+ok('robots 500: only robots.txt requested, redirect manual', () => { assert.equal(calls.length, 1); assert.equal(calls[0][0], 'https://dados.gov.pt/robots.txt'); assert.equal(calls[0][1], 'manual') })
++assert.equal(await collect(run), null)
++ok('robots 500 reads on; a 403 stops; redirect manual', () => { assert.equal(calls.length, 2); assert.equal(calls[0][0], 'https://dados.gov.pt/robots.txt'); assert.equal(calls[0][1], 'manual'); assert.ok(run.reads.some(r => r.status === 'stopped' && /403/.test(r.error))) })
 +// a redirect on the dataset API stops the run
 +calls.length = 0; globalThis.fetch = async (url, o) => { calls.push([url, o.redirect]); return url.endsWith('robots.txt') ? new Response('User-agent: *\nAllow: /\n', { status: 200 }) : new Response('', { status: 302, headers: { location: 'https://elsewhere.example/' } }) }
 +const run2 = { id: 'base-gov-pt-test', started: '2026-12-03T03:00:00Z', reads: [] }
