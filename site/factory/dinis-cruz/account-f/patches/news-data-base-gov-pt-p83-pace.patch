@@ -1,0 +1,28 @@
+diff --git a/sources/base-gov-pt/collect.mjs b/sources/base-gov-pt/collect.mjs
+index 87ac43e..373d871 100644
+--- a/sources/base-gov-pt/collect.mjs
++++ b/sources/base-gov-pt/collect.mjs
+@@ -212,7 +212,7 @@ export default async function (run) {
+     } else {
+         unchanged = false   // read again: the note and records_scanned must say so
+         for (const f of files) {
+-            const r = await fetchOne(f.file, f.resource, { timeout: 600000, maxBytes: MAX_ZIP }); if (!r) return null   // the file's bytes are not kept in the vault: 70 MB of other bodies' contracts
++            const r = await fetchOne(f.file, f.resource, { timeout: 600000, maxBytes: MAX_ZIP, gap: 10000 })   // P83: resource files at least 10 s after the request before; if (!r) return null   // the file's bytes are not kept in the vault: 70 MB of other bodies' contracts
+             if (!r.ok) return null
+             if (r.bytes.length < 4 || r.bytes.readUInt32LE(0) !== 0x04034b50) { stopRead(run, 'zip-check', f.resource, `HTTP ${r.status} but not a zip file (a challenge page?): treated as a refusal, stopped (P59)`); return null }
+             f.sha256_prefix = r.sha256.slice(0, 16); f.read_at = r.at
+diff --git a/sources/base-gov-pt/test-robots.mjs b/sources/base-gov-pt/test-robots.mjs
+index 7adde1f..0ab6389 100644
+--- a/sources/base-gov-pt/test-robots.mjs
++++ b/sources/base-gov-pt/test-robots.mjs
+@@ -32,4 +32,10 @@ const runWith = async (robots, rest) => { calls.length = 0; globalThis.fetch = a
+   ok('a file URL outside the P59 prefix is not downloaded', () => { assert.equal(out, null); assert.equal(calls.length, 2) }) }
+ { const { run } = await runWith(() => new Response(FILE + '\nDisallow: /x/\n', { status: 200 }), () => new Response('{}', { status: 200 }))
+   ok('a changed file stops before any data request and says to tell abp and rights', () => { assert.equal(calls.length, 1); assert.ok(run.reads.some(r => r.status === 'stopped' && /tell cl-6.abp and cl-6.rights/.test(r.error))) }) }
++// P83 pacing: the yearly file waits at least 10 s after the dataset call (fetch replaced; the real gap is timed)
++{ const stamps = []; calls.length = 0
++  globalThis.fetch = async (url, o) => { stamps.push([url, Date.now()]); if (url.endsWith('robots.txt')) return new Response(FILE, { status: 200 }); if (url.includes('/api/')) return new Response(JSON.stringify({ license: 'other-pd', resources: [{ title: 'contratos2026.zip', format: 'zip', url: 'https://dados.gov.pt/s/resources/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/x/contratos2026.zip', filesize: 1000, last_modified: 'new' }] }), { status: 200 }); return new Response('not a zip', { status: 200 }) }
++  await collect({ id: 'base-gov-pt-test', started: '2026-12-04T18:00:00Z', reads: [] })
++  const api = stamps.find(s => s[0].includes('/api/')), zip = stamps.find(s => s[0].endsWith('.zip'))
++  ok('the file waits at least 10 s after the dataset call', () => { assert.ok(api && zip); assert.ok(zip[1] - api[1] >= 10000, `gap ${zip[1] - api[1]} ms`) }) }
+ console.log(`OK (${n} cases)`)
