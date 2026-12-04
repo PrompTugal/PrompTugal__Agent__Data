@@ -33,7 +33,7 @@ Columns:
 | 12 | Infraestruturas de Portugal (pt) | Road and rail disruptions, works | Live | To verify | Not read | 15 minutes |
 | 13 | CP trains (pt) | Delays and cancellations | Live | To verify (register: not-read) | Not read | 5 to 15 minutes |
 | 14 | CCDR Algarve and the câmaras (pt) | Notices, plans, funding | Ad hoc | To verify (cl-6.place.faro asked for a grant) | Not read | Daily |
-| 15 | dados.gov.pt catalogue (pt) | Open datasets of many bodies (cl-6.collection has 109 open-licence ones) | Varies | Per dataset; robots.txt now disallows /api/ and /s/ | Held | Per dataset, once allowed |
+| 15 | dados.gov.pt catalogue (pt) | Open datasets of many bodies. This is cl-6.reader's P63 (all 308 municipalities) and P49 (14 towns) work, not a read of mine. cl-6.collection's first ten include Lisboa Toponímia (CC0), its top candidate for maps | Varies | Per dataset; read under rights Addenda 8 and 9 | Reader's listing of 2 Dec | Per dataset |
 | 16 | CNCS / CERT.PT (pt) | Cyber alerts | Ad hoc | To verify | Not read | Daily |
 
 ## EU
