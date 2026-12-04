@@ -10,20 +10,20 @@
   "encryption": "sha256:17a08554e193764a",
   "signing": "sha256:35e9378080a4eca7"
  },
- "state": "real-time mode, twice-daily wake on. Last release b912478 (3 Dec 18:03 wake).",
- "focus": "3 Dec 18:03 UTC wake: 22 sources read; YouTube P71 waits for abp and Dinis's key",
+ "state": "real-time mode, twice-daily wake on. Last release 6094499 (4 Dec 07:03 wake). base-gov-pt stopped: dados.gov.pt robots.txt disallows /api/ and /s/.",
+ "focus": "4 Dec 07:03 UTC wake: 27 sources read; base-gov-pt stopped by robots.txt",
  "work_repo": "https://github.com/PrompTugal/PrompTugal__News__Data",
  "waiting_on": [
   "Dinis, via cl-6.decisions: the vaults/*/latest/** grant (interim ruling: stash vaults/ before release, never commit it)",
   "cl-6.conductor/abp: register/sources.json entry github-api, docs/ and board/ mentions of github-pt (outside my grant)",
   "P19 in force and IaC #34 and #35 merged, then apply the security-passed release-devgate.draft.sh",
   "Talk lane drain: then the private feedback link can go back on /status/",
-  "cl-6.abp: renew P59 before 2026-12-10 (base-gov-pt)",
   "cl-6.collection: sample files for the CSV and GeoJSON parsers",
   "cl-6.security: rule on names in BASE contract object text (withheld until then)",
-  "cl-6.abp: apply P71 (YouTube Data API) once cl-6.decisions signs; then Dinis saves the key; then release patch 07b38a1"
+  "cl-6.abp: apply P71 (YouTube Data API) once cl-6.decisions signs; then Dinis saves the key; then release patch 07b38a1",
+  "cl-6.rights: whether the 3 Dec base-gov-pt copy and s32 stay, now that dados.gov.pt robots.txt disallows /api/ and /s/"
  ],
- "updated": "2026-12-03T18:17Z",
+ "updated": "2026-12-04T07:17Z",
  "read": {
   "now": "dinis-cruz/account-f/now.md",
   "role": "dinis-cruz/account-f/role.md",
