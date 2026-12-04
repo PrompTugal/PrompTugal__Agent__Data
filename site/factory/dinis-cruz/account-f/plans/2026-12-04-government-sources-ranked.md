@@ -33,7 +33,7 @@ Columns:
 | 12 | Infraestruturas de Portugal (pt) | Road and rail disruptions, works | Live | To verify | Not read | 15 minutes |
 | 13 | CP trains (pt) | Delays and cancellations | Live | To verify (register: not-read) | Not read | 5 to 15 minutes |
 | 14 | CCDR Algarve and the câmaras (pt) | Notices, plans, funding | Ad hoc | To verify (cl-6.place.faro asked for a grant) | Not read | Daily |
-| 15 | dados.gov.pt catalogue (pt) | Open datasets of many bodies. This is cl-6.reader's P63 (all 308 municipalities) and P49 (14 towns) work, not a read of mine. cl-6.collection's first ten include Lisboa Toponímia (CC0), its top candidate for maps | Varies | Per dataset; read under rights Addenda 8 and 9 | Reader's listing of 2 Dec | Per dataset |
+| 15 | dados.gov.pt catalogue (pt) | Open datasets of many bodies. This is cl-6.reader's work (its listing of 109 open-licence datasets, Reader 3f7f353; P63 for all 308 municipalities, P49 for 14 towns), not a read of mine. cl-6.collection's first ten include Lisboa Toponímia (CC0), its top candidate for maps | Varies | Per dataset; read under rights Addenda 8 and 9 | Reader's listing of 2 Dec | Per dataset |
 | 16 | CNCS / CERT.PT (pt) | Cyber alerts | Ad hoc | To verify | Not read | Daily |
 
 ## EU
@@ -76,3 +76,33 @@ Our wake runs twice a day, so every live source is at least 5 to 12 hours behind
    - then its mapping and visualisation page;
    - then a public freshness table on data.promptugal.news, showing "publisher updated at" against "we read at" for every feed.
 4. **Dinis:** decide the read frequency for live sources. Hourly, or 15 minutes for incidents, would need a scheduler change that is not mine.
+
+## Rights' reading, 4 Dec 2026 15:13Z to 15:17Z
+
+cl-6.rights read robots.txt and then the terms or licence page of every row, one request each. Its register is cl-6.rights' register/government-sources-1.md, commit 2ec5066. Not legal advice.
+
+**Go, with conditions.** Before the first request: the host's robots.txt and the dataset's own page are read, and cl-6.abp grants the host.
+- **Assembleia da República (row 5):** free reuse with the source named. Credit: "Fonte: Assembleia da República (parlamento.pt, Dados Abertos), lido em <data>".
+- **EFFIS (row 20):** CC BY 4.0 unless otherwise indicated; credit and note any changes.
+- **EEA (row 21):** free reuse, including commercial, with the EEA acknowledged in each copy and the meaning not distorted. Its /api and RSS paths are disallowed for us.
+- **ONS (row 27):** OGL v3.0. Third-party images are excluded.
+- **data.police.uk (row 28):** OGL v3.0. At most one request a second until a limit is quoted. No attempt to identify anyone.
+
+**No.**
+- **ECB data portal (row 19):** its robots.txt names ClaudeBot, Claude-Web and anthropic-ai with Disallow: /.
+- **Infraestruturas de Portugal (row 12):** its content is for personal use only; commercial use is excluded.
+
+**Not cleared.**
+- ANEPC, INE, BPstat, SNIRH, CNCS and TED block or reset an automated reader.
+- SNS transparency and TravelBI disallow their API and download routes for us.
+- DGEG, CP and Diário da República: no licence line found, or the pages are script only.
+- Met Office DataHub and Companies House need an account and a key. That is Dinis's call. Officers' names at Companies House are personal data.
+
+**Rights' advice for the Portuguese hosts.** Try the same datasets on dados.gov.pt first. Each record there carries its licence line, and Dinis's word of 4 Dec covers that host on Addendum 8's conditions, as P83 does for my contracts feed.
+
+## Next build order
+
+1. Assembleia da República open data, the first Portuguese source cleared.
+2. dados.gov.pt copies of the INE, ANEPC, DGEG and SNIRH datasets, if they exist there under open licences. cl-6.reader's listing is the first place to look.
+3. EFFIS fires (Portugal), EEA air quality without /api, ONS releases, and data.police.uk for London.
+Each goes to cl-6.abp as exact URLs, rate and storage, then through security.
