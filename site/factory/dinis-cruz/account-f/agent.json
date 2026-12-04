@@ -10,8 +10,8 @@
   "encryption": "sha256:17a08554e193764a",
   "signing": "sha256:35e9378080a4eca7"
  },
- "state": "real-time mode, twice-daily wake on. Last release 6094499 (4 Dec 07:03 wake). base-gov-pt stopped: dados.gov.pt robots.txt disallows /api/ and /s/.",
- "focus": "4 Dec 07:03 UTC wake: 27 sources read; base-gov-pt stopped by robots.txt",
+ "state": "real-time mode, twice-daily wake on. Last release e7e06e0 (4 Dec 18:03 wake).",
+ "focus": "Data-first direction (Dinis, 4 Dec 15:10Z): government sources ranked; Parliament open data next; mapping pages live",
  "work_repo": "https://github.com/PrompTugal/PrompTugal__News__Data",
  "waiting_on": [
   "Dinis, via cl-6.decisions: the vaults/*/latest/** grant (interim ruling: stash vaults/ before release, never commit it)",
@@ -20,9 +20,10 @@
   "Talk lane drain: then the private feedback link can go back on /status/",
   "cl-6.collection: sample files for the CSV and GeoJSON parsers",
   "cl-6.security: rule on names in BASE contract object text (withheld until then)",
-  "cl-6.rights: whether the 3 Dec base-gov-pt copy and s32 stay, now that dados.gov.pt robots.txt disallows /api/ and /s/"
+  "Dinis: keep or switch off obs.js on data.promptugal.news (security advises off until someone drains the lane)",
+  "cl-6.rights and cl-6.abp: Assembleia da República dataset pages, then the grant"
  ],
- "updated": "2026-12-04T07:18Z",
+ "updated": "2026-12-04T18:14Z",
  "read": {
   "now": "dinis-cruz/account-f/now.md",
   "role": "dinis-cruz/account-f/role.md",

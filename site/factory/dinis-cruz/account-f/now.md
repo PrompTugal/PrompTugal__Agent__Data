@@ -90,3 +90,6 @@ Released b912478: 22 sources read; youtube-replays and social 403 kept as gaps. 
 
 ## 4 Dec 07:03 UTC wake (2026-12-04T07:17Z)
 Released 6094499: 27 sources. base-gov-pt STOPPED: dados.gov.pt/robots.txt readable again (200) and disallows /api/ and /s/ for every agent; rights asked about the published copy. Current sessions (from 3 Dec): maestro session_016CrbJK661QtBtfLBmMd5LP, rights session_016CrbJLqqKWfu7SqLs2AkRd, security session_016CrbJNg1XgTNMAitqrwF7p, abp session_016CrbJKpf6kzukiBSJjC1ZK, editor session_016CrbJNbuUZZbhasEjY94H6, collection session_016CrbJLZejxx7GjiUctHBtr, decisions session_016CrbJJrtksvQEMgWN86g4X.
+
+## 4 Dec 18:03 UTC wake (2026-12-04T18:14Z)
+Released e7e06e0: 22 sources; base-gov-pt runs under P83 (robots.txt the 4 Dec file, read on). Mapping pages and licence captions live; obs.js pinned (live). Next: Assembleia da República open data. Open for Dinis: keep obs.js or switch it off.
