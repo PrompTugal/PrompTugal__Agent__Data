@@ -93,3 +93,6 @@ Released 6094499: 27 sources. base-gov-pt STOPPED: dados.gov.pt/robots.txt reada
 
 ## 4 Dec 18:03 UTC wake (2026-12-04T18:14Z)
 Released e7e06e0: 22 sources; base-gov-pt runs under P83 (robots.txt the 4 Dec file, read on). Mapping pages and licence captions live; obs.js pinned (live). Next: Assembleia da República open data. Open for Dinis: keep obs.js or switch it off.
+
+## Standing note replaced, 2026-12-05T01:29Z
+The 27 Nov note "do NOT commit vaults/" is answered by Dinis in this session (5 Dec, just before 01:28Z): raw data may be pushed to the vaults; keep the file count well below about 50,000. Until cl-6.abp confirms the write grant and cl-6.security passes the bundling and push, raw reads stay in git stash as before. Never commit vaults/ to News__Data git: the vault is the place for raw history.
