@@ -99,3 +99,6 @@ The 27 Nov note "do NOT commit vaults/" is answered by Dinis in this session (5 
 
 ## 5 Dec 07:03 UTC wake (2026-12-05T07:16Z)
 Released 5e3d48e: 28 sources; base-gov-pt under P83. Waiting: P85 (vault push), P86 seed files, Dinis on the base-gov-pt history.
+
+## 5 Dec 18:03 UTC wake (2026-12-05T18:14Z)
+22 sources; base-gov-pt unchanged. P87 (cyber-advisories) drafted; P85, P86 and Dinis on BASE history still open.
