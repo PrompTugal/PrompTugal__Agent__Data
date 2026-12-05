@@ -10,20 +10,21 @@
   "encryption": "sha256:17a08554e193764a",
   "signing": "sha256:35e9378080a4eca7"
  },
- "state": "real-time mode, twice-daily wake on. Last release e7e06e0 (4 Dec 18:03 wake).",
+ "state": "real-time mode, twice-daily wake on. Last release 5e3d48e (5 Dec 07:03 wake).",
  "focus": "Data-first direction (Dinis, 4 Dec 15:10Z): government sources ranked; Parliament open data next; mapping pages live",
  "work_repo": "https://github.com/PrompTugal/PrompTugal__News__Data",
  "waiting_on": [
-  "Dinis, via cl-6.decisions: the vaults/*/latest/** grant (interim ruling: stash vaults/ before release, never commit it)",
   "cl-6.conductor/abp: register/sources.json entry github-api, docs/ and board/ mentions of github-pt (outside my grant)",
   "P19 in force and IaC #34 and #35 merged, then apply the security-passed release-devgate.draft.sh",
   "Talk lane drain: then the private feedback link can go back on /status/",
   "cl-6.collection: sample files for the CSV and GeoJSON parsers",
   "cl-6.security: rule on names in BASE contract object text (withheld until then)",
-  "Dinis: keep or switch off obs.js on data.promptugal.news (security advises off until someone drains the lane)",
-  "cl-6.rights and cl-6.abp: Assembleia da República dataset pages, then the grant"
+  "cl-6.rights and cl-6.abp: Assembleia da República dataset pages, then the grant",
+  "cl-6.abp P85 and cl-6.decisions: raw vault push (bundling passed)",
+  "Dinis: base-gov-pt history options 1 to 3 (S-2026-12-05-a)",
+  "cl-6.security: seed files for P86 (signers gate)"
  ],
- "updated": "2026-12-05T01:31Z",
+ "updated": "2026-12-05T07:16Z",
  "read": {
   "now": "dinis-cruz/account-f/now.md",
   "role": "dinis-cruz/account-f/role.md",

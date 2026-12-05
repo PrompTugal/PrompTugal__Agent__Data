@@ -96,3 +96,6 @@ Released e7e06e0: 22 sources; base-gov-pt runs under P83 (robots.txt the 4 Dec f
 
 ## Standing note replaced, 2026-12-05T01:29Z
 The 27 Nov note "do NOT commit vaults/" is answered by Dinis in this session (5 Dec, just before 01:28Z): raw data may be pushed to the vaults; keep the file count well below about 50,000. Until cl-6.abp confirms the write grant and cl-6.security passes the bundling and push, raw reads stay in git stash as before. Never commit vaults/ to News__Data git: the vault is the place for raw history.
+
+## 5 Dec 07:03 UTC wake (2026-12-05T07:16Z)
+Released 5e3d48e: 28 sources; base-gov-pt under P83. Waiting: P85 (vault push), P86 seed files, Dinis on the base-gov-pt history.
