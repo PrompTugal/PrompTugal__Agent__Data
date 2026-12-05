@@ -24,14 +24,15 @@
   "Dinis: base-gov-pt history options 1 to 3 (S-2026-12-05-a)",
   "cl-6.security: seed files for P86 (signers gate)"
  ],
- "updated": "2026-12-05T07:16Z",
+ "updated": "2026-12-05T15:51Z",
  "read": {
   "now": "dinis-cruz/account-f/now.md",
   "role": "dinis-cruz/account-f/role.md",
   "learnings": "dinis-cruz/account-f/learnings.md",
   "restart": "dinis-cruz/account-f/restart.md",
   "history": "history/PROVENANCE.md",
-  "git_log": "history/git-log.md"
+  "git_log": "history/git-log.md",
+  "handover": "dinis-cruz/account-f/handover-2026-12-05.md"
  },
  "timeline": [
   {
