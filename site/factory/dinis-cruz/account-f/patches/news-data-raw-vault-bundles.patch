@@ -1,0 +1,115 @@
+diff --git a/scripts/bundle-raw-vault.mjs b/scripts/bundle-raw-vault.mjs
+new file mode 100644
+index 0000000..9bcf35d
+--- /dev/null
++++ b/scripts/bundle-raw-vault.mjs
+@@ -0,0 +1,68 @@
++// Bundle the raw reads into one file per source per day, before they go to the public raw-history vault (cl-6.data, 5 Dec 2026).
++// Dinis, 5 Dec 2026 01:27:49Z (cl-6.decisions record 2026-12-05__raw-data-to-vaults.json): "You can push raw data to vaults ...
++// the only little worry is when you start to have crazy amount of files, and by crazy I mean like 50,000 files".
++// The collectors write one raw file per request under vaults/<source>/YYYY/MM/DD/HH/<name>, about 200 files a day. This turns
++// them into ~/vaults-bundled/<source>/YYYY/MM/DD.json (outside the repository), about 25 files a day:
++//   { source, date, files: [ { path, bytes, sha256, encoding: "utf8" | "base64", body } ] }
++// sorted by path. A bundle that already exists is merged: a file already in it (same path and sha256) is kept once, so running
++// this again, or over an older backlog, never duplicates. vaults/<source>/latest/ is not bundled (it is a copy of the last read).
++// Pure file work: no network, no secret. push-raw-vault.mjs then copies ~/vaults-bundled/ (not vaults/) to the vault, with its
++// deny list unchanged.
++//
++//   node scripts/bundle-raw-vault.mjs [--from <dir>] [--to <dir>]
++import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, lstatSync } from 'node:fs';
++import { join, relative } from 'node:path';
++import { createHash } from 'node:crypto';
++import { homedir } from 'node:os';
++
++const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
++export const DAY_PATH = /^(\d{4})\/(\d{2})\/(\d{2})\/\d{2}\/[^/]+$/;   // YYYY/MM/DD/HH/<file>, relative to vaults/<source>/
++
++const isUtf8 = b => { try { new TextDecoder('utf-8', { fatal: true }).decode(b); return !b.includes(0); } catch { return false; } };
++
++/** Every raw file under from/<source>/YYYY/MM/DD/HH/, grouped by source and day. Symlinks are refused. */
++export function collect(from) {
++  const groups = new Map();
++  for (const source of readdirSync(from)) {
++    const root = join(from, source);
++    if (!lstatSync(root).isDirectory()) continue;
++    const walk = d => {
++      for (const e of readdirSync(d)) {
++        const p = join(d, e), st = lstatSync(p);
++        if (st.isSymbolicLink()) throw new Error(`symlink refused: ${p}`);
++        if (st.isDirectory()) { if (d === root && e === 'latest') continue; walk(p); continue; }
++        const rel = relative(root, p).split('\\').join('/'), m = rel.match(DAY_PATH);
++        if (!m) continue;
++        const key = `${source}/${m[1]}/${m[2]}/${m[3]}`;
++        if (!groups.has(key)) groups.set(key, { source, date: `${m[1]}-${m[2]}-${m[3]}`, files: [] });
++        const b = readFileSync(p), utf = isUtf8(b);
++        groups.get(key).files.push({ path: rel, bytes: b.length, sha256: createHash('sha256').update(b).digest('hex'), encoding: utf ? 'utf8' : 'base64', body: utf ? b.toString('utf8') : b.toString('base64') });
++      }
++    };
++    walk(root);
++  }
++  return groups;
++}
++
++/** Writes or merges each day's bundle; returns how many bundles were written and how many files were new. */
++export function bundle(from, to) {
++  let written = 0, added = 0;
++  for (const [key, g] of collect(from)) {
++    const f = join(to, `${key}.json`);
++    const old = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : { source: g.source, date: g.date, files: [] };
++    const seen = new Set(old.files.map(x => `${x.path} ${x.sha256}`));
++    const fresh = g.files.filter(x => !seen.has(`${x.path} ${x.sha256}`));
++    if (!fresh.length && existsSync(f)) continue;
++    old.files.push(...fresh); old.files.sort((a, b) => a.path.localeCompare(b.path) || a.sha256.localeCompare(b.sha256));
++    mkdirSync(join(f, '..'), { recursive: true });
++    writeFileSync(f, JSON.stringify(old) + '\n');
++    written++; added += fresh.length;
++  }
++  return { written, added };
++}
++
++if (import.meta.url === `file://${process.argv[1]}`) {
++  const from = arg('--from', 'vaults'), to = arg('--to', join(homedir(), 'vaults-bundled'));   // outside the repository, so nothing raw can be committed to git
++  const r = bundle(from, to);
++  console.log(`bundled: ${r.written} day files written, ${r.added} raw files added, into ${to}/`);
++}
+diff --git a/scripts/push-raw-vault.mjs b/scripts/push-raw-vault.mjs
+index f9fbe47..962c2e8 100644
+--- a/scripts/push-raw-vault.mjs
++++ b/scripts/push-raw-vault.mjs
+@@ -17,7 +17,7 @@ import { homedir } from 'node:os';
+ import { spawnSync } from 'node:child_process';
+ 
+ const DENY = new Set(['contracts-finder', 'events-pt']);   // their raw pages hold contact details: the private vault only
+-const SRC = 'vaults';
++const SRC = join(homedir(), 'vaults-bundled');   // cl-6.data, 5 Dec 2026: one bundle per source per day, made by scripts/bundle-raw-vault.mjs (Dinis 01:27:49Z: keep the file count well below 50,000)
+ const DEST = join(homedir(), 'vaults', 'promptugal-data-raw-history');
+ const VAULT_ID = 'zqyku8mc';
+ const ALLOWED_TOP_FILES = new Set(['README.md']);
+diff --git a/scripts/test-bundle-raw-vault.mjs b/scripts/test-bundle-raw-vault.mjs
+new file mode 100644
+index 0000000..a8ff620
+--- /dev/null
++++ b/scripts/test-bundle-raw-vault.mjs
+@@ -0,0 +1,22 @@
++// Offline checks for scripts/bundle-raw-vault.mjs (cl-6.data, 5 Dec 2026). Temporary folders only; no network.
++import assert from 'node:assert/strict'
++import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, symlinkSync, existsSync } from 'node:fs'
++import { join } from 'node:path'
++import { tmpdir } from 'node:os'
++import { bundle } from './bundle-raw-vault.mjs'
++let n = 0; const ok = (name, f) => { f(); n++; console.log('pass ', name) }
++const base = mkdtempSync(join(tmpdir(), 'bundle-')), from = join(base, 'in'), to = join(base, 'out')
++const put = (p, b) => { mkdirSync(join(from, p, '..'), { recursive: true }); writeFileSync(join(from, p), b) }
++put('ipma-uv/2026/12/04/07/uv.json', '{"a":1}'); put('ipma-uv/2026/12/04/18/uv.json', '{"a":2}'); put('ipma-uv/latest/uv.json', '{"x":0}')
++put('ea-flood/2026/12/05/07/b.bin', Buffer.from([0, 1, 255])); put('ea-flood/notes.txt', 'not a dated read')
++const r1 = bundle(from, to), r2 = bundle(from, to)
++const uv = JSON.parse(readFileSync(join(to, 'ipma-uv/2026/12/04.json'), 'utf8')), fl = JSON.parse(readFileSync(join(to, 'ea-flood/2026/12/05.json'), 'utf8'))
++ok('one file per source per day', () => { assert.equal(r1.written, 2); assert.equal(uv.files.length, 2) })
++ok('a second run adds nothing', () => assert.deepEqual(r2, { written: 0, added: 0 }))
++ok('latest/ and undated files are not bundled', () => { assert.ok(!uv.files.some(f => f.path.startsWith('latest'))); assert.ok(!existsSync(join(to, 'ipma-uv/latest.json'))); assert.equal(fl.files.length, 1) })
++ok('text kept as utf8, binary as base64, with sha256', () => { assert.equal(uv.files[0].encoding, 'utf8'); assert.equal(fl.files[0].encoding, 'base64'); assert.equal(fl.files[0].body, 'AAH/'); assert.match(uv.files[0].sha256, /^[0-9a-f]{64}$/) })
++put('ipma-uv/2026/12/04/19/uv.json', '{"a":3}')
++ok('a later read merges into the same day', () => { bundle(from, to); assert.equal(JSON.parse(readFileSync(join(to, 'ipma-uv/2026/12/04.json'), 'utf8')).files.length, 3) })
++symlinkSync('/etc/passwd', join(from, 'ipma-uv/2026/12/04/07/link.json'))
++ok('a symlink is refused', () => assert.throws(() => bundle(from, to), /symlink refused/))
++console.log(`OK (${n} cases)`)
