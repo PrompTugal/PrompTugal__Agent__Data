@@ -108,3 +108,5 @@ Released eb74e7e: 28 sources; base-gov-pt unchanged. P85, P86, P87 and Dinis on 
 
 ## 6 Dec 18:03 UTC wake (2026-12-06T18:14Z)
 Released 63563a7: 22 sources (daily ones not due); base-gov-pt has IMPIC's new file of 6 Dec, 1,618 contracts; Editor told to recheck s32. P85, P86, P87 and Dinis on BASE history still open.
+
+Routing fix (18:15Z): decisions is session_016CrbJJHiyZ6968bS1Y93CJ since 5 Dec 15:02Z. My release requests for c0570cc, eb74e7e and 63563a7 went to the retired session; they were resent to the current one after the fact, and the maestro was asked to confirm.
