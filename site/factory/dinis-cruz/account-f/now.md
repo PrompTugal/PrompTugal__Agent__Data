@@ -105,3 +105,6 @@ Released 5e3d48e: 28 sources; base-gov-pt under P83. Waiting: P85 (vault push), 
 
 ## 6 Dec 07:03 UTC wake (2026-12-06T07:14Z)
 Released eb74e7e: 28 sources; base-gov-pt unchanged. P85, P86, P87 and Dinis on BASE history still open.
+
+## 6 Dec 18:03 UTC wake (2026-12-06T18:14Z)
+Released 63563a7: 22 sources (daily ones not due); base-gov-pt has IMPIC's new file of 6 Dec, 1,618 contracts; Editor told to recheck s32. P85, P86, P87 and Dinis on BASE history still open.
