@@ -12,4 +12,4 @@
 1. When Dinis decides or acts in this session, message the maestro at once. Include his words quoted, this session's link, the event id if known, the time (date -u), and what I did. Send the same to cl-6.decisions (session_016CrbJJHiyZ6968bS1Y93CJ since 5 Dec 15:02Z; the old session_016CrbJJrtksvQEMgWN86g4X is retired) to record.
 2. When I finish, start or get blocked on a piece of work, send one line to the maestro: the commit or link, and what waits on whom.
 3. Keep agent.json and now.md current.
-Do not wait to be asked. Maestro since 3 Dec 10:49Z: session_016CrbJM3hT3m6mFttzyj9V1. abp since 10:52Z: session_016CrbJKpf6kzukiBSJjC1ZK. security: a successor is being started; ask the maestro.
+Do not wait to be asked. Session ids: use the table in handover-2026-12-05.md (maestro session_016CrbJNbUBdrASP1X3mRwgr). The maestro's list of record is sessions.json in Site__Agent__Maestro__Claude__6, which this session cannot read, so the maestro sends a line when a session is replaced (asked 6 Dec 18:16Z).
