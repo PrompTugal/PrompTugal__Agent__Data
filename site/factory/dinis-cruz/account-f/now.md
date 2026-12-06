@@ -102,3 +102,6 @@ Released 5e3d48e: 28 sources; base-gov-pt under P83. Waiting: P85 (vault push), 
 
 ## 5 Dec 18:03 UTC wake (2026-12-05T18:14Z)
 22 sources; base-gov-pt unchanged. P87 (cyber-advisories) drafted; P85, P86 and Dinis on BASE history still open.
+
+## 6 Dec 07:03 UTC wake (2026-12-06T07:14Z)
+Released eb74e7e: 28 sources; base-gov-pt unchanged. P85, P86, P87 and Dinis on BASE history still open.
