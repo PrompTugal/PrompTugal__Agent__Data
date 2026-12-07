@@ -120,3 +120,6 @@ Dinis, relayed by the maestro: "Yes, read the base gov history" (event ae96098b,
 
 ## 7 Dec 00:23Z
 S-2026-12-05-a: security passed the locator tool (Security 15ee2b6; the wx nit applied). Ran once at 00:22:46Z: 56 rows (distinct texts), 63 contracts, 5 commits linked. The list is in my scratchpad only, not git. The earlier "41" was 56 less the 15 texts where the name follows a street or building word; the reader codes all 56 (code C fits those). Waiting on decisions to name the reader.
+
+## 7 Dec 07:03 UTC wake (2026-12-07T07:13Z)
+Released 0338682: 28 sources; base-gov-pt unchanged (the window now from 8 Sep, 1,596). Release request to decisions before release. Maestro is gen 13 (session_016CrbJLBDcRJSva2DWpKKvV). Waiting on: the reader for the S-2026-12-05-a list, the wake record (Dinis), P85, P86, P87.
