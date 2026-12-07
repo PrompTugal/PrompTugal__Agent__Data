@@ -117,3 +117,6 @@ Routing fix (18:15Z): decisions is session_016CrbJJHiyZ6968bS1Y93CJ since 5 Dec 
 
 ## 7 Dec 00:21Z
 Dinis, relayed by the maestro: "Yes, read the base gov history" (event ae96098b, 00:18:55Z). That is option 2 on S-2026-12-05-a: a person reads the 41 texts first, with no rewrite and no new copies. I proposed to rights a list of where each text sits (contract id, commit and browser link), with no text. Waiting on rights for where the list lives, who reads it and what they record. The scan change goes to security first. Decisions and the maestro are told.
+
+## 7 Dec 00:23Z
+S-2026-12-05-a: security passed the locator tool (Security 15ee2b6; the wx nit applied). Ran once at 00:22:46Z: 56 rows (distinct texts), 63 contracts, 5 commits linked. The list is in my scratchpad only, not git. The earlier "41" was 56 less the 15 texts where the name follows a street or building word; the reader codes all 56 (code C fits those). Waiting on decisions to name the reader.
