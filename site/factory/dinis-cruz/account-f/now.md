@@ -123,3 +123,6 @@ S-2026-12-05-a: security passed the locator tool (Security 15ee2b6; the wx nit a
 
 ## 7 Dec 07:03 UTC wake (2026-12-07T07:13Z)
 Released 0338682: 28 sources; base-gov-pt unchanged (the window now from 8 Sep, 1,596). Release request to decisions before release. Maestro is gen 13 (session_016CrbJLBDcRJSva2DWpKKvV). Waiting on: the reader for the S-2026-12-05-a list, the wake record (Dinis), P85, P86, P87.
+
+## 7 Dec 18:03 UTC wake (2026-12-07T18:14Z)
+Released d8f25c3: 23 sources (daily ones not due); base-gov-pt unchanged (1,596). Waiting on: the reader for the S-2026-12-05-a list, the wake record (Dinis), P85, P86, P87.
