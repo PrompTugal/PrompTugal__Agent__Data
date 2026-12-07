@@ -13,3 +13,6 @@
 2. When I finish, start or get blocked on a piece of work, send one line to the maestro: the commit or link, and what waits on whom.
 3. Keep agent.json and now.md current.
 Do not wait to be asked. Session ids: use the table in handover-2026-12-05.md (maestro session_016CrbJLBDcRJSva2DWpKKvV since 7 Dec 02:00Z). The maestro's list of record is sessions.json in Site__Agent__Maestro__Claude__6, which this session cannot read, so the maestro sends a line when a session is replaced (asked 6 Dec 18:16Z).
+
+## Timestamps (7 Dec, after two misses)
+Never type a time into a message. Run `date -u +%H:%M:%SZ` first and copy its output. On 7 Dec at 00:24Z and 07:16Z I typed estimated times; security and decisions caught them.
