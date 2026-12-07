@@ -114,3 +114,6 @@ Routing fix (18:15Z): decisions is session_016CrbJJHiyZ6968bS1Y93CJ since 5 Dec 
 18:17Z: the new decisions session asks for record ids. I gave it the conductor's wake trigger and P83, and it has the asks for P85, P86, P87 and S-2026-12-05-a. The Editor rechecked s32 against 63563a7 (1,618 contracts; window 7 Sep to 5 Dec; 179 contractors are not companies). Putting those counts in latest.json is a collector change, so it goes to security as a patch first.
 
 18:18Z: decisions recorded the three wake releases after the fact (S3, dev 50ea8f6, records/2026-12-06__s3-data-wake-releases.json). It holds no record for the wake itself, so I asked the maestro which one covers it. The release request goes to decisions BEFORE every release.
+
+## 7 Dec 00:21Z
+Dinis, relayed by the maestro: "Yes, read the base gov history" (event ae96098b, 00:18:55Z). That is option 2 on S-2026-12-05-a: a person reads the 41 texts first, with no rewrite and no new copies. I proposed to rights a list of where each text sits (contract id, commit and browser link), with no text. Waiting on rights for where the list lives, who reads it and what they record. The scan change goes to security first. Decisions and the maestro are told.
