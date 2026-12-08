@@ -10,7 +10,7 @@
   "encryption": "sha256:17a08554e193764a",
   "signing": "sha256:35e9378080a4eca7"
  },
- "state": "real-time mode, twice-daily wake on; hand-over written (handover-2026-12-05.md). Last release d8f25c3 (7 Dec 18:03 wake).",
+ "state": "real-time mode, twice-daily wake on; hand-over written (handover-2026-12-05.md). Last release b4fa7f8 (8 Dec 07:03 wake).",
  "focus": "Data-first direction (Dinis, 4 Dec 15:10Z): government sources ranked; Parliament open data next; mapping pages live",
  "work_repo": "https://github.com/PrompTugal/PrompTugal__News__Data",
  "waiting_on": [
@@ -24,7 +24,7 @@
   "Dinis: base-gov-pt history options 1 to 3 (S-2026-12-05-a)",
   "cl-6.security: seed files for P86 (signers gate)"
  ],
- "updated": "2026-12-07T18:14Z",
+ "updated": "2026-12-08T07:14Z",
  "read": {
   "now": "dinis-cruz/account-f/now.md",
   "role": "dinis-cruz/account-f/role.md",

@@ -126,3 +126,6 @@ Released 0338682: 28 sources; base-gov-pt unchanged (the window now from 8 Sep, 
 
 ## 7 Dec 18:03 UTC wake (2026-12-07T18:14Z)
 Released d8f25c3: 23 sources (daily ones not due); base-gov-pt unchanged (1,596). Waiting on: the reader for the S-2026-12-05-a list, the wake record (Dinis), P85, P86, P87.
+
+## 8 Dec 07:03 UTC wake (2026-12-08T07:14Z)
+Released b4fa7f8: 27 sources; base-gov-pt unchanged (the window now from 9 Sep, 1,574). Waiting on: the reader for the S-2026-12-05-a list, the wake record (Dinis), P85, P86, P87.
