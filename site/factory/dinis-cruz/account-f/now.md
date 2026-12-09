@@ -135,3 +135,6 @@ Released e05edb9: 23 sources (daily ones not due); base-gov-pt unchanged (1,574)
 
 ## 9 Dec 07:03 UTC wake (2026-12-09T07:18Z)
 Released b3dc788: 28 sources; base-gov-pt unchanged (the window now from 10 Sep, 1,558). Waiting on: Dinis to name the reader for the S-2026-12-05-a list (decisions chasing via the maestro since 8 Dec 18:16Z), the wake record (Dinis), P85, P86, P87.
+
+## 9 Dec 18:03 UTC wake (2026-12-09T18:16Z)
+Released 87684af: 22 sources (daily ones not due); base-gov-pt unchanged (1,558). Waiting on: Dinis to name the reader for the S-2026-12-05-a list, the wake record (Dinis), P85, P86, P87.
