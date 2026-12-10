@@ -141,3 +141,6 @@ Released 87684af: 22 sources (daily ones not due); base-gov-pt unchanged (1,558)
 
 ## 10 Dec 07:03 UTC wake (2026-12-10T07:18Z)
 Released 96cee00: 28 sources; base-gov-pt unchanged (the window now from 11 Sep, 1,531). Waiting on: Dinis to name the reader for the S-2026-12-05-a list, the wake record (Dinis), P85, P86, P87.
+
+## 10 Dec 18:03 UTC wake (2026-12-10T18:15Z)
+Released e72e32b: 22 sources (daily ones not due); base-gov-pt unchanged (1,531). adsb-faro answered 429 once (no retry; watch next wake). Waiting on: Dinis to name the reader for the S-2026-12-05-a list, the wake record (Dinis), P85, P86, P87.
