@@ -147,3 +147,6 @@ Released e72e32b: 22 sources (daily ones not due); base-gov-pt unchanged (1,531)
 
 ## 11 Dec 07:03 UTC wake (2026-12-11T07:19Z)
 Released 256ab26: 28 sources; adsb-faro back to 200; base-gov-pt unchanged (1,506). Waiting on: Dinis to name the reader for the S-2026-12-05-a list, the wake record (Dinis), P85, P86, P87.
+
+## 11 Dec 18:03 UTC wake (2026-12-11T18:19Z)
+Released 4e4364d: 22 sources (daily ones not due); ea-flood timed out once and kept its 07:03 latest.json; base-gov-pt unchanged (1,506). Waiting on: Dinis to name the reader for the S-2026-12-05-a list, the wake record (Dinis), P85, P86, P87.
