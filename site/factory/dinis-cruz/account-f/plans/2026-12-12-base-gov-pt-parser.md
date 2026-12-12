@@ -32,3 +32,17 @@ Dinis, 12 Dec 2026 at 02:48:16Z (event 9fbbdd76, recorded by cl-6.decisions in 1
 - Which cell ("share with the cell") is still to be confirmed.
 - The private vault and its keys: P85 and D1, the latter Dinis's.
 - The category list: the editor may want different groups.
+
+## Security's changes (cl-6.security, 12 Dec 2026 02:53Z, Security d416045): to be in the patch
+1. **A schema for every output field.** Each field is an enum, a boolean, a number or a whitelisted id. The invented test texts carry canary tokens of 6 or more characters, and the tests assert that none reaches any output, log, error message or temporary file. This replaces the 20-character substring test.
+2. **No object text in error or exception messages.** Extracted files are deleted at run end, and any attempted write of text fails closed.
+3. **person_possible is published per place only when it is 5 or more.** Otherwise it is folded into the region or "other".
+4. **The private vault is internal.**
+   - The key is never published and is held by custodians.
+   - Rows are sealed.
+   - supplier is null unless the file shows a company.
+   - Readers are named agents with verified encryption keys.
+   - Retention is stated.
+   - Only thresholded counts leave the vault.
+5. **The cell is named and confirmed by Dinis or decisions** before any key goes to it.
+Security reviews the patch by bytes.
