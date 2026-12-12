@@ -174,3 +174,4 @@ Correction (00:33Z): register/sources.json holds only the 146 hand-kept, not-col
 - TO DO at the 07:03 wake: in register/sources.json, set agendalx to not-read (closed since 4 Dec, rights dc0f8b3). The public register still says "read". Release it, and tell rights and decisions.
 - TO DO: write the T-0001 collector patch for security (from the editor's record; no host read before P93).
 - TO DO at the 07:03 wake: add cl-6.collection's 12 proposed register rows (its sources/register-proposal.json at 6a7ecf6, sent as text 00:40Z; ids dados-gov-pt, wikidata-dumps-pt and ten dadosgov-*), each with proposed_by. Add notes on impic-dados-gov-pt and cm-lisboa-open-data. Data only; report it to decisions.
+- TO DO at the 07:03 wake: in register/sources.json, add "names_person": true to blog-henrique-cruz (and to any other row named for a person, after a full pass). Rights is asked whether to keep, anonymise or remove the row. Tell newsroom the commit.
