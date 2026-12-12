@@ -176,3 +176,11 @@ Correction (00:33Z): register/sources.json holds only the 146 hand-kept, not-col
 - TO DO at the 07:03 wake: add cl-6.collection's 12 proposed register rows (its sources/register-proposal.json at 6a7ecf6, sent as text 00:40Z; ids dados-gov-pt, wikidata-dumps-pt and ten dadosgov-*), each with proposed_by. Add notes on impic-dados-gov-pt and cm-lisboa-open-data. Data only; report it to decisions.
 - TO DO at the 07:03 wake: REMOVE the newsletter row named for a person from register/sources.json (rights ruled (c) at 00:42Z: keep it out until a consent record exists; no history rewrite). The check found no other row naming a private person. Tell rights and newsroom the commit.
 - TO DO (patch to security first; aim for 07:03): mark the cards of cisa-kev, euvd and enisa-pubs "rights: not yet ruled, not for display" (rights 01:29Z; this lapses when rights rules). Rights asked whether the data site's own pages should hide them too. Rights got a 403 on cisa.gov/robots.txt; my collector reads the cisa.gov feed JSON (200). An alternative is the cisagov/kev-data repo.
+
+## 12 Dec 01:33Z: rights Addendum 7 (cyber feeds)
+- KEV values stay (CC0; show "not endorsed by CISA or DHS"). Move the fetch from cisa.gov to the cisagov/kev-data GitHub copy (a separate patch, after this one).
+- enisa-pubs is REFUSED: robots.txt names Claude agents. Stop it and take it off the site.
+- EUVD is off the public pages and API until a person reads its API terms.
+- Patch withheld-enisa-euvd (sha256 d9320f6a) is with security. It is stashed in News__Data as "withheld-enisa-euvd patch d9320f6a (awaiting security)".
+- AT 07:03: run collect/run.mjs with an explicit list of the due sources minus enisa-pubs and euvd, unless the patch is passed and applied.
+- This conflicts with Dinis's 18 Nov decision to read ENISA anyway; decisions is to put it to him. Asked security and rights whether to delete data/enisa-pubs and data/euvd from the tree.
