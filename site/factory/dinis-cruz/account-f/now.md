@@ -225,3 +225,4 @@ Correction (00:33Z): register/sources.json holds only the 146 hand-kept, not-col
 - Licence-notes patch (sha256 a29cd565; home patches/news-data-licence-notes-without-open-meteo.patch, 562f665) is with security. It is stashed in News__Data as "licence notes without open-meteo".
 - AT 07:03 run exactly: node collect/run.mjs base-gov-pt eurostat-tourism events-pt ipma-city-forecasts ipma-fire-risk ipma-observations ipma-sea ipma-uv ipma-warnings. events-pt now reads Lagos and Tavira. After the release, send website and homepage the commit (Tavira by-place and IPMA paths).
 - The maestro says: no successor; carry on and compact (Dinis's 10 Dec rule). The hand-over of 12 Dec is the restart point.
+- 02:04Z: released News__Data b37c564 (licence notes without Open-Meteo, passed a29cd565). Live: neither London file names Open-Meteo. AT 07:03: check that events-pt/latest.json has no teatrodasfiguras.pt URLs, and tell security.
