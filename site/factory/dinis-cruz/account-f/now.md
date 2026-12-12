@@ -173,3 +173,4 @@ Correction (00:33Z): register/sources.json holds only the 146 hand-kept, not-col
 - abp drafted P93 (portugal.gov.pt, adene.pt, adp.pt; unapplied, v1.7.225). It needs rights' file as text (from rights), security's pass of the collector patch, and decisions' S3 record. No tag push before P92; nothing under .github.
 - TO DO at the 07:03 wake: in register/sources.json, set agendalx to not-read (closed since 4 Dec, rights dc0f8b3). The public register still says "read". Release it, and tell rights and decisions.
 - TO DO: write the T-0001 collector patch for security (from the editor's record; no host read before P93).
+- TO DO at the 07:03 wake: add cl-6.collection's 12 proposed register rows (its sources/register-proposal.json at 6a7ecf6, sent as text 00:40Z; ids dados-gov-pt, wikidata-dumps-pt and ten dadosgov-*), each with proposed_by. Add notes on impic-dados-gov-pt and cm-lisboa-open-data. Data only; report it to decisions.
