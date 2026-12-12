@@ -16,3 +16,6 @@ Do not wait to be asked. Session ids: use the table in handover-2026-12-05.md (m
 
 ## Timestamps (7 Dec, after two misses)
 Never type a time into a message. Run `date -u +%H:%M:%SZ` first and copy its output. On 7 Dec at 00:24Z and 07:16Z I typed estimated times; security and decisions caught them.
+
+## From the PrompTugal strategy, 11 Dec 2026
+Read strategy-reading.md after the hand-over. The sections that bind this role are "The data map", "Three notes on the law" and "How we measure success". At every release, tell cl-6.website and cl-6.homepage the commit their pins may move to, so the homepage never shows an old release.

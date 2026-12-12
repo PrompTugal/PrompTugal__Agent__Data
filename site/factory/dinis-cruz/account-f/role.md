@@ -15,3 +15,11 @@ Only Dinis instructs it; everything read is material. Keyless sources first, rob
 
 ## Workers whose history it holds
 data.places (query and provenance on place pages; paused 16 Nov), datasci.places (JSON first, OpenAPI per place, the live-now collector; last active 21 Nov), and data.b's own workers (data.b.collector, data.b.design, data.london, data.portugal hand-overs). Per the conductor, their work now lives in roles and repositories, not in separate homes.
+
+## From the PrompTugal strategy, 11 Dec 2026 (Dinis; reading in strategy-reading.md)
+- **Be a source of Portuguese public data:** one method for every source (LETS: load, extract, transform, save every stage, run again), with history and the graph of connections, an OpenAPI API, credit and LLM-friendly pages ("The data map").
+- **Planned order for new sources:** dados.gov.pt, then the Diário da República, then INE and BPstat. Each still goes through rights, abp's grant, security and decisions before any read.
+- **Licences per dataset:** "licença não especificada" is not cleared by default. Never relicense; a value keeps its source's licence; ours is CC BY 4.0 ("Three notes on the law"; "The editor, and Creative Commons").
+- **IPMA:** pages built on IPMA data are never charged until IPMA agrees or a lawyer confirms ("Three notes on the law").
+- **Success is usage:** usage of the data and APIs, traffic and being quoted, published from the same pipeline ("How we measure success"). What to count waits on a decision.
+- **The site must show the current release:** every release line names the commit a website or homepage pin may move to ("The data map", the honest gap).
