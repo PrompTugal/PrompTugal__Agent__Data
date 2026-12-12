@@ -219,3 +219,9 @@ Correction (00:33Z): register/sources.json holds only the 146 hand-kept, not-col
 - Rights eb7135b: ea-flood, ea-thames-tide, carbon-intensity-london and contracts-finder are CLEAR, but each needs abp's grant (P99) and security. EA pace: ONE readings?latest call per 15 minutes, so the EA collectors must be REWRITTEN before they run. nvd-cve and tfl x4 stay paused.
 - abp wants, per ruled source: exact URLs and paths, request count and pace, collector file plus the security-pass hash of its head, and the credit line. TO DO.
 - Rights wants "charge": "never" on every page using IPMA values, so the build can refuse a charge flag. TO DO (build patch).
+
+## 12 Dec 02:01Z
+- Released News__Data 2ed15f3: 27f7e3e (withhold open-meteo-london and social), b302b66 (Tavira resume), 2ed15f3 (by-place data). Live: their pages and API files answer 404.
+- Licence-notes patch (sha256 a29cd565; home patches/news-data-licence-notes-without-open-meteo.patch, 562f665) is with security. It is stashed in News__Data as "licence notes without open-meteo".
+- AT 07:03 run exactly: node collect/run.mjs base-gov-pt eurostat-tourism events-pt ipma-city-forecasts ipma-fire-risk ipma-observations ipma-sea ipma-uv ipma-warnings. events-pt now reads Lagos and Tavira. After the release, send website and homepage the commit (Tavira by-place and IPMA paths).
+- The maestro says: no successor; carry on and compact (Dinis's 10 Dec rule). The hand-over of 12 Dec is the restart point.
