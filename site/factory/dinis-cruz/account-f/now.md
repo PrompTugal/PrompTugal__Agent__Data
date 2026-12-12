@@ -182,5 +182,5 @@ Correction (00:33Z): register/sources.json holds only the 146 hand-kept, not-col
 - enisa-pubs is HELD FOR DINIS (rights 01:33Z): robots.txt names Claude agents, but Dinis decided on 18 Nov to read it. Out of the run and off the site until decisions confirms his words at source; then it returns under rights' conditions, or is refused. Keep data/enisa-pubs and data/euvd in the tree (no deletion).
 - EUVD is off the public pages and API until a person reads its API terms.
 - Patch r3 (sha256 7a75f8c3; validate also requires withheld.by/at/record/why) is with security as pasted bytes. It is stashed in News__Data as "withheld-enisa-euvd patch r3 (awaiting security)". If it is not applied by 07:03, log the explicit run.mjs source list in the run record (security).
-- AT 07:03: run collect/run.mjs with an explicit list of the due sources minus enisa-pubs and euvd, unless the patch is passed and applied.
+- DONE 01:37Z: patch r3 passed by security (01:36Z) and released as News__Data fb6fec6. run.mjs now skips withheld cards itself, so the 07:03 wake runs as usual with no explicit list. Security will check that the four URLs answer 404 live.
 - This conflicts with Dinis's 18 Nov decision to read ENISA anyway; decisions is to put it to him. Asked security and rights whether to delete data/enisa-pubs and data/euvd from the tree.
