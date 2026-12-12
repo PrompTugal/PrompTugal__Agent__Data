@@ -19,3 +19,6 @@ Never type a time into a message. Run `date -u +%H:%M:%SZ` first and copy its ou
 
 ## From the PrompTugal strategy, 11 Dec 2026
 Read strategy-reading.md after the hand-over. The sections that bind this role are "The data map", "Three notes on the law" and "How we measure success". At every release, tell cl-6.website and cl-6.homepage the commit their pins may move to, so the homepage never shows an old release.
+
+## Read the queue before every commit and release (12 Dec, after a miss)
+Run ReadNotifications immediately before every commit and every release. On 12 Dec at about 01:58Z I released the Tavira resume while security's 01:57Z hold was queued and unread. It was cleared at 01:59Z, but the order was wrong.
