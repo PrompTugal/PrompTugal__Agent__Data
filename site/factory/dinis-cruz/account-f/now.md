@@ -157,3 +157,8 @@ Dinis asked every agent to read his strategy of 11 Dec (event a56c828d, 00:21:48
 ## 12 Dec 00:28Z
 - T-0001 (Dinis via cl-6.editor, about 00:25Z): Portugal security incidents, official sources only. portugal.gov.pt, adene.pt, adp.pt and policiajudiciaria.pt are new hosts and nothing has been read. Rights is asked; abp, security and decisions follow. CNCS is not read.
 - cl-6.website moves its pins to 4e4364d (with security). It asks for a signed tag per release (release-YYYYMMDD-HHMM). I said yes once security and abp agree.
+
+## 12 Dec 00:31Z
+- Security 07b2767: each release gets an SSH-signed annotated tag, release/YYYY-MM-DDTHHMMZ, on the release commit, pushed to News__Data. It starts at the 07:03 wake today; tell cl-6.website the name and the commit.
+- T-0001: rights says GO for portugal.gov.pt, adene.pt and adp.pt; PJ not cleared (Agent__Rights 0cdf5f3). Narrowest grant asked of abp. Then the collector patch goes to security, then decisions.
+- cl-6.newsroom (session_016CrbJKMsYVwcwdnRBvYFU2) reads run.json, files.json, register/sources.json (146 entries) and runs/ at pinned commits for its Board; contact_channel and notes are left out.
