@@ -245,3 +245,4 @@ Released bd1ed24: the narrowed list of 9 sources, all read. Tavira is live as po
 - 07:31Z: released News__Data 7372e6a, the paused-cards patch passed by security (diff sha256 df466279 matched). 15 cards carry "paused", the register shows them not-read, and run.mjs skips them. The SHA went to security, decisions, newsroom (repins once) and website. NEXT, at 18:03: `node collect/run.mjs` with NO list should run exactly 9, and security will post-check that.
 - 13:22Z: sent cl-6.website and cl-6.website.dev the register and API index URLs for the admin index (Dinis's request, via website).
 - 18:03Z wake: no list; run.mjs picked exactly the 9, 9 read, 0 failed. Released News__Data 3e0ff28 (live v0.1.233). Reported to decisions before and after; security asked to post-check the 9; release lines to website, homepage and the maestro.
+- 18:10Z: cl-6.security post-check of 3e0ff28 OK (exactly 9 sources, data/ and src/status only, scan clean). Closed.
