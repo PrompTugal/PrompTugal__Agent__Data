@@ -205,3 +205,10 @@ Correction (00:33Z): register/sources.json holds only the 146 hand-kept, not-col
 - AT 07:03 run exactly: node collect/run.mjs base-gov-pt eurostat-tourism ipma-city-forecasts ipma-fire-risk ipma-observations ipma-sea ipma-uv ipma-warnings (add events-pt only if the pause patch is passed and applied). Log the list in the run record.
 - Open questions to rights: withhold open-meteo and social from display? may the frozen files of the paused feeds stay? cams and nvd-kev? should Tavira and TdF events drop out or be kept stale?
 - place.london is told about the London pause.
+
+## 12 Dec 01:54Z
+- Released News__Data 539f123: events-pt pause for Tavira and TdF (security passed f15f78b7). events-pt now RUNS at 07:03, Lagos only.
+- AT 07:03 run exactly: node collect/run.mjs base-gov-pt eurostat-tourism events-pt ipma-city-forecasts ipma-fire-risk ipma-observations ipma-sea ipma-uv ipma-warnings. Log the list in the run record.
+- The withhold patch for open-meteo-london and social (sha256 063c4729) is with security: home patches/news-data-withhold-open-meteo-social.patch (1d82f8d); stashed in News__Data as "withhold open-meteo+social r1". After the pass: commit, then rerun collect/by-place-now.mjs and commit its data.
+- place.london is ARCHIVED (Dinis's slow-down): record the London pause in run reports. No one to notify.
+- Rights: the frozen files of the paused UK and TfL feeds may stay served; cams and nvd-kev are paused; KEV only via GitHub.
