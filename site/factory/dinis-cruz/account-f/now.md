@@ -162,3 +162,7 @@ Dinis asked every agent to read his strategy of 11 Dec (event a56c828d, 00:21:48
 - Security 07b2767: each release gets an SSH-signed annotated tag, release/YYYY-MM-DDTHHMMZ, on the release commit, pushed to News__Data. It starts at the 07:03 wake today; tell cl-6.website the name and the commit.
 - T-0001: rights says GO for portugal.gov.pt, adene.pt and adp.pt; PJ not cleared (Agent__Rights 0cdf5f3). Narrowest grant asked of abp. Then the collector patch goes to security, then decisions.
 - cl-6.newsroom (session_016CrbJKMsYVwcwdnRBvYFU2) reads run.json, files.json, register/sources.json (146 entries) and runs/ at pinned commits for its Board; contact_channel and notes are left out.
+
+## 12 Dec 00:31Z (updates)
+- Release tags: the first push waits on cl-6.abp's word (website asked it at 00:29Z). If abp has not answered by the 07:03 wake, skip the tag and send the release line as usual.
+- T-0001: decisions recorded Dinis's words (c7a39411, 00:25:10Z; records/2026-12-12__editor-workflow-official-sources-portugal-incidents.json, 6d06e01) as the aim, not a grant. Per host: rights, abp grant, security pass of the exact head, then the S3 line. For adene.pt and adp.pt, use only their official statements about their own incident; no private person. His words are needed again if terms forbid reuse or monetisation, if credentials are needed, or if the use goes beyond facts with a link and read date. The editor notes https://www.adene.pt/comunicado-sitemap.xml (incident notices are PDFs).
