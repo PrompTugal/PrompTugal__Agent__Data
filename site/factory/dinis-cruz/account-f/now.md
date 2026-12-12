@@ -166,3 +166,5 @@ Dinis asked every agent to read his strategy of 11 Dec (event a56c828d, 00:21:48
 ## 12 Dec 00:31Z (updates)
 - Release tags: the first push waits on cl-6.abp's word (website asked it at 00:29Z). If abp has not answered by the 07:03 wake, skip the tag and send the release line as usual.
 - T-0001: decisions recorded Dinis's words (c7a39411, 00:25:10Z; records/2026-12-12__editor-workflow-official-sources-portugal-incidents.json, 6d06e01) as the aim, not a grant. Per host: rights, abp grant, security pass of the exact head, then the S3 line. For adene.pt and adp.pt, use only their official statements about their own incident; no private person. His words are needed again if terms forbid reuse or monetisation, if credentials are needed, or if the use goes beyond facts with a link and read date. The editor notes https://www.adene.pt/comunicado-sitemap.xml (incident notices are PDFs).
+
+Correction (00:33Z): register/sources.json holds only the 146 hand-kept, not-collected entries. The 29 collected sources come from sources/<id>/card.json at build. Collection and newsroom are corrected. Answered the maestro on P86 and P87: unapplied drafts, no known expiry.
