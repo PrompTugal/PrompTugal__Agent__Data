@@ -212,3 +212,10 @@ Correction (00:33Z): register/sources.json holds only the 146 hand-kept, not-col
 - The withhold patch for open-meteo-london and social (sha256 063c4729) is with security: home patches/news-data-withhold-open-meteo-social.patch (1d82f8d); stashed in News__Data as "withhold open-meteo+social r1". After the pass: commit, then rerun collect/by-place-now.mjs and commit its data.
 - place.london is ARCHIVED (Dinis's slow-down): record the London pause in run reports. No one to notify.
 - Rights: the frozen files of the paused UK and TfL feeds may stay served; cams and nvd-kev are paused; KEV only via GitHub.
+
+## 12 Dec 01:56Z
+- Dinis at 01:52:05Z (event 9ac9e44d, via homepage; decisions read it at source, 09a630a): IPMA pages may be declared never charged and go on a website; Tavira and TdF may be published if they allow it.
+- Rights 90240c9: cm-tavira.pt may run again as facts-only pointers; teatrodasfiguras.pt stays off. Tavira resume patch (sha256 2747058b) is with security, stashed as "events-pt tavira resume". If it is passed before 07:03, Tavira is in that run.
+- Rights eb7135b: ea-flood, ea-thames-tide, carbon-intensity-london and contracts-finder are CLEAR, but each needs abp's grant (P99) and security. EA pace: ONE readings?latest call per 15 minutes, so the EA collectors must be REWRITTEN before they run. nvd-cve and tfl x4 stay paused.
+- abp wants, per ruled source: exact URLs and paths, request count and pace, collector file plus the security-pass hash of its head, and the credit line. TO DO.
+- Rights wants "charge": "never" on every page using IPMA values, so the build can refuse a charge flag. TO DO (build patch).
