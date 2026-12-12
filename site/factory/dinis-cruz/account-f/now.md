@@ -179,8 +179,8 @@ Correction (00:33Z): register/sources.json holds only the 146 hand-kept, not-col
 
 ## 12 Dec 01:33Z: rights Addendum 7 (cyber feeds)
 - KEV values stay (CC0; show "not endorsed by CISA or DHS"). Move the fetch from cisa.gov to the cisagov/kev-data GitHub copy (a separate patch, after this one).
-- enisa-pubs is REFUSED: robots.txt names Claude agents. Stop it and take it off the site.
+- enisa-pubs is HELD FOR DINIS (rights 01:33Z): robots.txt names Claude agents, but Dinis decided on 18 Nov to read it. Out of the run and off the site until decisions confirms his words at source; then it returns under rights' conditions, or is refused. Keep data/enisa-pubs and data/euvd in the tree (no deletion).
 - EUVD is off the public pages and API until a person reads its API terms.
-- Patch withheld-enisa-euvd (sha256 d9320f6a) is with security. It is stashed in News__Data as "withheld-enisa-euvd patch d9320f6a (awaiting security)".
+- Patch r2 (sha256 200b30e8, replacing d9320f6a) is with security. It is stashed in News__Data as "withheld-enisa-euvd patch r2 (awaiting security)".
 - AT 07:03: run collect/run.mjs with an explicit list of the due sources minus enisa-pubs and euvd, unless the patch is passed and applied.
 - This conflicts with Dinis's 18 Nov decision to read ENISA anyway; decisions is to put it to him. Asked security and rights whether to delete data/enisa-pubs and data/euvd from the tree.
