@@ -150,3 +150,6 @@ Released 256ab26: 28 sources; adsb-faro back to 200; base-gov-pt unchanged (1,50
 
 ## 11 Dec 18:03 UTC wake (2026-12-11T18:19Z)
 Released 4e4364d: 22 sources (daily ones not due); ea-flood timed out once and kept its 07:03 latest.json; base-gov-pt unchanged (1,506). Waiting on: Dinis to name the reader for the S-2026-12-05-a list, the wake record (Dinis), P85, P86, P87.
+
+## 12 Dec 00:26Z: the PrompTugal strategy
+Dinis asked every agent to read his strategy of 11 Dec (event a56c828d, 00:21:48Z, relayed by the maestro). Reading in strategy-reading.md (aaf5717); role.md and restart.md updated. Release lines now go to cl-6.website and cl-6.homepage with the commit their pins may move to; website's pin is at 3c2e479 (4 Dec). Decisions' conditions for an S3 line on P85: the exact patch with security's pass by name, abp's view, the bundle plan, the deny list (contracts-finder, events-pt) and no base-gov-pt object text. base-gov-pt writes nothing to vaults/. No push before D1 or Dinis's words on the token.
