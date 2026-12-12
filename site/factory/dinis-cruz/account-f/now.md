@@ -240,3 +240,4 @@ Correction (00:33Z): register/sources.json holds only the 146 hand-kept, not-col
 ## 12 Dec 07:03 UTC wake (2026-12-12T07:10Z)
 Released bd1ed24: the narrowed list of 9 sources, all read. Tavira is live as pointers (66 events); Teatro das Figuras shows 0 URLs live. Waiting on: Dinis (KEV P98, ENISA restart via rights, the cell for the parser, the base-gov-pt reader, the wake record, usage), abp grants (P93, P98, P99), P85/D1.
 - 07:13Z: released News__Data b13667d (register: agendalx not-read; the row named for a person removed; collection's 12 rows added). Rights, newsroom and collection told. Register items in the hand-over are DONE.
+- 07:12Z security: bd1ed24 post-check OK. Nit for the NEXT events-pt code change: the terms note says "three hosts read (teatrodasfiguras.pt ...)"; say "read in earlier runs" or drop Teatro das Figuras from that line.
