@@ -1,0 +1,293 @@
+diff --git a/collect/run.mjs b/collect/run.mjs
+index 7939cf5..dada220 100644
+--- a/collect/run.mjs
++++ b/collect/run.mjs
+@@ -14,6 +14,7 @@ import { Run } from './lib.mjs'
+ const args = process.argv.slice(2), only = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--region')
+ const cards = fs.readdirSync(path.join(ROOT, 'sources')).filter(d => fs.existsSync(path.join(ROOT, 'sources', d, 'card.json'))).map(d => readJson(path.join(ROOT, 'sources', d, 'card.json')))
+     .filter(c => !c?.withheld)   // cl-6.data, 12 Dec 2026 (cl-6.rights 01:30Z): a withheld source is never read, not even when named
++    .filter(c => !c?.paused)   // cl-6.data, 12 Dec 2026 (cl-6.rights 01:47Z): a paused source is not read, not even when named; its last files stay served
+ // data.b@, 18 Nov 2026: 'every 6 hours' sources (events-pt: agendas change daily) run at 00, 06, 12 and 18 UTC; their last
+ // read is still copied from the live site (--prev) on every run, so each build keeps them
+ // data.b@, 18 Nov 2026 (revised 23:55 UTC): an 'every 6 hours' source runs only when its last read is more than 5.5 hours
+diff --git a/scripts/build/register.mjs b/scripts/build/register.mjs
+index cdb7017..1d6bb64 100644
+--- a/scripts/build/register.mjs
++++ b/scripts/build/register.mjs
+@@ -10,7 +10,7 @@ export function buildRegister(sources) {
+   const fromCards = sources.map(s => ({
+     id: s.id, name: s.card.title, kind: s.id === 'storm-charles-archive' ? 'archive' : 'open-data API', url: s.card.source_home,
+     owner: s.card.publisher, places: s.card.places || (s.id === 'adsb-faro' ? ['faro'] : ['portugal']), ...(s.card.country ? { country: s.card.country } : {}), gives: [s.card.what],
+-    status: 'read', how: `${s.card.collector} reads ${s.card.source_home} (${s.card.schedule.cadence === 'daily' ? 'daily' : 'twice a day, at data.b@\'s wakes'}; the source's own cadence: ${s.card.schedule.cadence})`,
++    status: s.card.paused ? 'not-read' : 'read', ...(s.card.paused ? { why: { quote: s.card.paused.why, quote_lang: 'en', page: s.card.source_home, read_at: s.card.paused.at.slice(0, 10), basis: `${s.card.paused.by}: ${s.card.paused.record}` } } : {}), how: `${s.card.paused ? 'PAUSED: ' : ''}${s.card.collector} reads ${s.card.source_home} (${s.card.schedule.cadence === 'daily' ? 'daily' : 'twice a day, at data.b@\'s wakes'}; the source's own cadence: ${s.card.schedule.cadence})`,
+     terms: { summary: s.card.terms.summary, page: s.card.terms.page, read_at: s.card.terms.read_at },
+     on_this_site: `${SITE}/sources/${s.id}/`, collector: s.card.collector,
+   }));
+diff --git a/scripts/validate.mjs b/scripts/validate.mjs
+index 945d9d4..70feda3 100644
+--- a/scripts/validate.mjs
++++ b/scripts/validate.mjs
+@@ -53,6 +53,8 @@ for (const id of cards) {
+   { const c = JSON.parse(readFileSync(join('sources', id, 'card.json'), 'utf8')); if (!['london', 'portugal'].includes(c.region)) fail(`sources/${id}/card.json: region must be london or portugal`); }
+   // cl-6.data, 12 Dec 2026 (cl-6.rights 01:30Z, Addendum 7): a withheld source must have NO page and NO API file; any one fails
+   const wh = JSON.parse(readFileSync(join('sources', id, 'card.json'), 'utf8')).withheld;
++  // cl-6.data, 12 Dec 2026: a paused card always carries its ruling too
++  { const pa = JSON.parse(readFileSync(join('sources', id, 'card.json'), 'utf8')).paused; if (pa !== undefined) for (const k of ['by', 'at', 'record', 'why']) if (!pa || typeof pa[k] !== 'string' || !pa[k].trim()) fail(`sources/${id}/card.json: paused.${k} is required`); }
+   if (wh !== undefined) {
+     // cl-6.security, 12 Dec 2026: a withheld card always carries its ruling
+     for (const k of ['by', 'at', 'record', 'why']) if (!wh || typeof wh[k] !== 'string' || !wh[k].trim()) fail(`sources/${id}/card.json: withheld.${k} is required`);
+diff --git a/sources/adsb-faro/card.json b/sources/adsb-faro/card.json
+index 50daf27..f3b0f17 100644
+--- a/sources/adsb-faro/card.json
++++ b/sources/adsb-faro/card.json
+@@ -59,5 +59,11 @@
+   "build_tokens": "not measured: accountant@'s ledger is not running on this account; to be added when it is",
+   "note": "Code only: no model is called when the data is collected."
+  },
+- "since": "2026-11-17"
++ "since": "2026-11-17",
++ "paused": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:47Z",
++  "record": "cl-6.rights ruling to cl-6.data, 12 Dec 2026 01:47Z (inventory review)",
++  "why": "Paused until cl-6.rights records a ruling for this source. Not read; the last read stays served, marked by its read time."
++ }
+ }
+diff --git a/sources/cams/card.json b/sources/cams/card.json
+index 4928529..21dce7c 100644
+--- a/sources/cams/card.json
++++ b/sources/cams/card.json
+@@ -47,5 +47,11 @@
+   "note": "Code only: no model is called when the data is collected."
+  },
+  "since": "2026-11-18",
+- "vault_note": "No vault: the operator pages' bytes are dropped after each check; only the status is kept."
++ "vault_note": "No vault: the operator pages' bytes are dropped after each check; only the status is kept.",
++ "paused": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:50Z",
++  "record": "cl-6.rights ruling to cl-6.data, 12 Dec 2026 01:50Z",
++  "why": "Paused: no operator page is read until cl-6.rights rules. The last status files stay served by read time; no image or video is ever copied."
++ }
+ }
+diff --git a/sources/carbon-intensity-london/card.json b/sources/carbon-intensity-london/card.json
+index 30cb3f6..2e38f38 100644
+--- a/sources/carbon-intensity-london/card.json
++++ b/sources/carbon-intensity-london/card.json
+@@ -53,5 +53,11 @@
+  "places": [
+   "london"
+  ],
+- "country": "GB"
++ "country": "GB",
++ "paused": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:51Z",
++  "record": "cl-6.rights eb7135b; cl-6.abp P99 (drafted)",
++  "why": "Cleared by rights, but not read until security passes the collector and abp grants it. The last read stays served."
++ }
+ }
+diff --git a/sources/cisa-kev/card.json b/sources/cisa-kev/card.json
+index 6e082e1..8a736d2 100644
+--- a/sources/cisa-kev/card.json
++++ b/sources/cisa-kev/card.json
+@@ -48,5 +48,11 @@
+   "build_tokens": "not measured",
+   "note": "Code only: no model is called when the data is collected."
+  },
+- "since": "2026-11-18"
++ "since": "2026-11-18",
++ "paused": {
++  "by": "cl-6.abp",
++  "at": "2026-12-12T01:42Z",
++  "record": "cl-6.abp to cl-6.data 12 Dec 2026 01:41Z; cl-6.rights Addendum 7 and D31; P98 (drafted)",
++  "why": "Stopped: no grant for the cisa.gov route (its robots.txt answers 403). The cisagov/kev-data GitHub copy is cleared by rights; it waits on P98 and Dinis's confirmation. The last read (CC0) stays served."
++ }
+ }
+diff --git a/sources/contracts-finder/card.json b/sources/contracts-finder/card.json
+index cd1c777..4668bf7 100644
+--- a/sources/contracts-finder/card.json
++++ b/sources/contracts-finder/card.json
+@@ -51,5 +51,11 @@
+  "places": [
+   "london"
+  ],
+- "country": "GB"
++ "country": "GB",
++ "paused": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:51Z",
++  "record": "cl-6.rights eb7135b; cl-6.abp P99 (drafted)",
++  "why": "Cleared by rights, but not read until security passes the collector and abp grants it. The last read stays served."
++ }
+ }
+diff --git a/sources/ea-flood/card.json b/sources/ea-flood/card.json
+index bc91d97..0150216 100644
+--- a/sources/ea-flood/card.json
++++ b/sources/ea-flood/card.json
+@@ -64,5 +64,11 @@
+   "build_tokens": "not measured",
+   "note": "Code only: no model is called when the data is collected."
+  },
+- "since": "2026-11-18"
++ "since": "2026-11-18",
++ "paused": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:51Z",
++  "record": "cl-6.rights eb7135b; cl-6.abp P99 (drafted)",
++  "why": "Cleared by rights, but not read until the collector makes one readings?latest call a wake, security passes it and abp grants it. The last read stays served."
++ }
+ }
+diff --git a/sources/ea-thames-tide/card.json b/sources/ea-thames-tide/card.json
+index 95065da..d7a6c69 100644
+--- a/sources/ea-thames-tide/card.json
++++ b/sources/ea-thames-tide/card.json
+@@ -51,5 +51,11 @@
+  "places": [
+   "london"
+  ],
+- "country": "GB"
++ "country": "GB",
++ "paused": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:51Z",
++  "record": "cl-6.rights eb7135b; cl-6.abp P99 (drafted)",
++  "why": "Cleared by rights, but not read until the collector makes one readings?latest call a wake, security passes it and abp grants it. The last read stays served."
++ }
+ }
+diff --git a/sources/meteoalarm-pt/card.json b/sources/meteoalarm-pt/card.json
+index b55c971..b73d3ea 100644
+--- a/sources/meteoalarm-pt/card.json
++++ b/sources/meteoalarm-pt/card.json
+@@ -57,5 +57,11 @@
+   "build_tokens": "not measured: accountant@'s ledger is not running on this account; to be added when it is",
+   "note": "Code only: no model is called when the data is collected."
+  },
+- "since": "2026-11-17"
++ "since": "2026-11-17",
++ "paused": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:47Z",
++  "record": "cl-6.rights ruling to cl-6.data, 12 Dec 2026 01:47Z (inventory review)",
++  "why": "Paused until cl-6.rights records a ruling for this source. Not read; the last read stays served, marked by its read time."
++ }
+ }
+diff --git a/sources/nvd-cve/card.json b/sources/nvd-cve/card.json
+index 7bbf29b..49cbb63 100644
+--- a/sources/nvd-cve/card.json
++++ b/sources/nvd-cve/card.json
+@@ -94,5 +94,11 @@
+   "build_tokens": "not measured",
+   "note": "Code only: no model is called when the data is collected."
+  },
+- "since": "2026-11-18"
++ "since": "2026-11-18",
++ "paused": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:47Z",
++  "record": "cl-6.rights ruling to cl-6.data, 12 Dec 2026 01:47Z (inventory review)",
++  "why": "Paused until cl-6.rights records a ruling for this source. Not read; the last read stays served, marked by its read time."
++ }
+ }
+diff --git a/sources/nvd-kev/card.json b/sources/nvd-kev/card.json
+index f0580f9..9033f3a 100644
+--- a/sources/nvd-kev/card.json
++++ b/sources/nvd-kev/card.json
+@@ -94,5 +94,11 @@
+   "build_tokens": "not measured",
+   "note": "Code only: no model is called when the data is collected."
+  },
+- "since": "2026-11-19"
++ "since": "2026-11-19",
++ "paused": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:50Z",
++  "record": "cl-6.rights ruling to cl-6.data, 12 Dec 2026 01:50Z",
++  "why": "Paused until cl-6.rights rules; the KEV route is the CISA GitHub catalogue, not NVD. The last read stays served."
++ }
+ }
+diff --git a/sources/tfl-bikepoint/card.json b/sources/tfl-bikepoint/card.json
+index c899f17..2450e6a 100644
+--- a/sources/tfl-bikepoint/card.json
++++ b/sources/tfl-bikepoint/card.json
+@@ -52,5 +52,11 @@
+  "places": [
+   "london"
+  ],
+- "country": "GB"
++ "country": "GB",
++ "paused": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:47Z",
++  "record": "cl-6.rights ruling to cl-6.data, 12 Dec 2026 01:47Z (inventory review)",
++  "why": "Paused until cl-6.rights records a ruling for this source. Not read; the last read stays served, marked by its read time."
++ }
+ }
+diff --git a/sources/tfl-jamcams/card.json b/sources/tfl-jamcams/card.json
+index 3cfa86d..ea5bea1 100644
+--- a/sources/tfl-jamcams/card.json
++++ b/sources/tfl-jamcams/card.json
+@@ -51,5 +51,11 @@
+   "build_tokens": "not measured",
+   "note": "Code only: no model is called when the data is collected."
+  },
+- "since": "2026-11-18"
++ "since": "2026-11-18",
++ "paused": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:47Z",
++  "record": "cl-6.rights ruling to cl-6.data, 12 Dec 2026 01:47Z (inventory review)",
++  "why": "Paused until cl-6.rights records a ruling for this source. Not read; the last read stays served, marked by its read time."
++ }
+ }
+diff --git a/sources/tfl-road-disruptions/card.json b/sources/tfl-road-disruptions/card.json
+index 4007ca4..98121cb 100644
+--- a/sources/tfl-road-disruptions/card.json
++++ b/sources/tfl-road-disruptions/card.json
+@@ -52,5 +52,11 @@
+  "places": [
+   "london"
+  ],
+- "country": "GB"
++ "country": "GB",
++ "paused": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:47Z",
++  "record": "cl-6.rights ruling to cl-6.data, 12 Dec 2026 01:47Z (inventory review)",
++  "why": "Paused until cl-6.rights records a ruling for this source. Not read; the last read stays served, marked by its read time."
++ }
+ }
+diff --git a/sources/tfl-status/card.json b/sources/tfl-status/card.json
+index 6da6ce6..84fd81e 100644
+--- a/sources/tfl-status/card.json
++++ b/sources/tfl-status/card.json
+@@ -52,5 +52,11 @@
+  "places": [
+   "london"
+  ],
+- "country": "GB"
++ "country": "GB",
++ "paused": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:47Z",
++  "record": "cl-6.rights ruling to cl-6.data, 12 Dec 2026 01:47Z (inventory review)",
++  "why": "Paused until cl-6.rights records a ruling for this source. Not read; the last read stays served, marked by its read time."
++ }
+ }
+diff --git a/sources/youtube-replays/card.json b/sources/youtube-replays/card.json
+index d17d0fc..ecfe29c 100644
+--- a/sources/youtube-replays/card.json
++++ b/sources/youtube-replays/card.json
+@@ -104,5 +104,11 @@
+   "build_tokens": "not measured",
+   "note": "Code only: no model is called when the data is collected."
+  },
+- "since": "2026-11-19"
++ "since": "2026-11-19",
++ "paused": {
++  "by": "cl-6.abp",
++  "at": "2026-12-12T01:41Z",
++  "record": "Dinis (parked, 5 Dec 2026); cl-6.abp 12 Dec 2026 01:41Z",
++  "why": "Parked by Dinis and stopped: not read."
++ }
+ }
