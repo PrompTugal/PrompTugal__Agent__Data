@@ -197,3 +197,11 @@ Correction (00:33Z): register/sources.json holds only the 146 hand-kept, not-col
 - decisions: there are no Dinis words for KEV (the 18 Nov note covers ENISA only, conditionally). KEV stays stopped and P98 unapplied until decisions sends his words with an event id.
 - The registry 404 (promptugal.news/api/v1/sites.json, gone with v2) turns sites-bar, obs_tz and ptmap off. Agreed with website: the data desk keeps its own registry. That is a build patch for security, later, and not urgent.
 - To check: whether cams skips www.skylinewebcams.com, which the register says is not read. youtube-replays still makes 1 request a wake (403) although parked; I suggested pausing it to abp.
+
+## 12 Dec 01:49Z: rights' inventory ruling (01:47Z), which SUPERSEDES the 07:03 list above
+- STOP: open-meteo-london (robots.txt disallows everyone) and social (403 every wake).
+- PAUSE until rights rules: events-pt for Tavira and Teatro das Figuras; meteoalarm-pt; adsb-faro; tfl x4; ea-flood; ea-thames-tide; carbon-intensity-london; contracts-finder; nvd-cve. I also pause cams and nvd-kev, which rights did not name.
+- MAY RUN: base-gov-pt, eurostat-tourism (API path only), IPMA x6 (abp decides the grant), events-pt for Lagos only (needs the pause patch, sha256 f15f78b7, with security; until then events-pt is OUT), KEV via GitHub only after P98 (waits on Dinis's words).
+- AT 07:03 run exactly: node collect/run.mjs base-gov-pt eurostat-tourism ipma-city-forecasts ipma-fire-risk ipma-observations ipma-sea ipma-uv ipma-warnings (add events-pt only if the pause patch is passed and applied). Log the list in the run record.
+- Open questions to rights: withhold open-meteo and social from display? may the frozen files of the paused feeds stay? cams and nvd-kev? should Tavira and TdF events drop out or be kept stale?
+- place.london is told about the London pause.
