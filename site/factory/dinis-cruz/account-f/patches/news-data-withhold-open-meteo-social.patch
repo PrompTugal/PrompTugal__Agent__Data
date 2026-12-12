@@ -1,0 +1,180 @@
+diff --git a/collect/by-place-now.mjs b/collect/by-place-now.mjs
+index 0b51ca5..4e056be 100644
+--- a/collect/by-place-now.mjs
++++ b/collect/by-place-now.mjs
+@@ -8,7 +8,9 @@ import fs from 'node:fs'
+ import path from 'node:path'
+ import { ROOT, readJson, writeJson, now } from './lib.mjs'
+ 
+-const D = id => readJson(path.join(ROOT, 'data', id, 'latest.json'), {}) || {}
++// cl-6.data, 12 Dec 2026 (cl-6.rights 01:50Z): a withheld source gives nothing here either
++const WITHHELD = id => !!readJson(path.join(ROOT, 'sources', id, 'card.json'), {})?.withheld
++const D = id => WITHHELD(id) ? {} : (readJson(path.join(ROOT, 'data', id, 'latest.json'), {}) || {})
+ const MAP = readJson(path.join(ROOT, 'collect/by-place-map.json'), [])
+ const OUT = path.join(ROOT, 'data/by-place/now')
+ const BY = 'collect/by-place-now.mjs (code, no model; data@PrompTugal.dinis), from this site\'s collected sources'
+@@ -53,10 +55,10 @@ for (const m of [...MAP, LISBOA]) {
+ // floods and river levels and Open-Meteo's forecast (free, non-commercial terms; data.promptugal.news is free). No IPMA here.
+ { const ea = D('ea-flood'), om = D('open-meteo-london')
+   writeJson(path.join(OUT, 'london.json'), { place: 'london', country: 'GB', read_at: now(), by: BY, coords: coordsOf('london'),
+-    about: 'Now in London, from the Environment Agency (flood warnings and Thames levels, Open Government Licence) and Open-Meteo (forecast, CC BY 4.0), as collected by data.promptugal.news: each value with its source and the time read. Not a warning service: follow the Environment Agency (https://check-for-flooding.service.gov.uk/) and the Met Office.',
++    about: (om.read_at ? 'Now in London, from the Environment Agency (flood warnings and Thames levels, Open Government Licence) and Open-Meteo (forecast, CC BY 4.0), as collected' : 'Now in London, from the Environment Agency (flood warnings and Thames levels, Open Government Licence; no forecast while Open-Meteo is withheld), as collected') + ' by data.promptugal.news: each value with its source and the time read. Not a warning service: follow the Environment Agency (https://check-for-flooding.service.gov.uk/) and the Met Office.',
+     forecast: om.read_at ? { days: (om.daily || []).map(d => ({ date: d.date, t_min_c: d.temperature_min_c, t_max_c: d.temperature_max_c, rain_mm: d.precipitation_sum_mm, weather_code: d.weather_code })), at: om.read_at, expected_cadence: { name: 'twice a day', seconds: 43200, stale_after_seconds: 46800, why: "read at data.b@'s two wakes a day (07:03 and 18:03 Lisbon, since 19 Nov 2026); Open-Meteo's free API is shared and answered 429 to hourly reads on 19 Nov" }, source: 'https://data.promptugal.news/api/v1/open-meteo-london/latest.json', attribution: 'Weather data by Open-Meteo.com', license: { name: 'CC BY 4.0', url: 'https://open-meteo.com/en/licence' } } : null,
+     floods: ea.read_at ? { warnings: (ea.warnings || []).map(w => ({ id: w.id, severity: w.severity, area: w.area || w.description || null, url: w.url })), stations: (ea.stations || []).length, at: ea.read_at, source: 'https://data.promptugal.news/api/v1/ea-flood/latest.json', attribution: 'this uses Environment Agency flood and river level data from the real-time data API (Beta)', license: { name: 'Open Government Licence v3.0', url: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/' } } : null,
+-    reads: { 'ea-flood': { url: 'https://data.promptugal.news/api/v1/ea-flood/latest.json', at: ea.read_at || null }, 'open-meteo-london': { url: 'https://data.promptugal.news/api/v1/open-meteo-london/latest.json', at: om.read_at || null } } }) }
++    reads: { 'ea-flood': { url: 'https://data.promptugal.news/api/v1/ea-flood/latest.json', at: ea.read_at || null }, ...(om.read_at ? { 'open-meteo-london': { url: 'https://data.promptugal.news/api/v1/open-meteo-london/latest.json', at: om.read_at } } : {}) } }) }
+ writeJson(path.join(OUT, 'algarve.json'), { place: 'algarve', read_at: now(), by: BY, about: 'Now in the Algarve: IPMA\'s warnings for the Faro district, Faro airport, and each place\'s nearest station. Not a warning service.',
+     warnings: { area: 'FAR (the Faro district)', active, page: PAGE.warnings, source: IPMA + 'forecast/warnings/warnings_www.json' }, airport,
+     places: MAP.map(m => ({ place: m.place, station: m.station, temp_c: stationOf(m.station_id)?.temp_c ?? null })), reads })
+diff --git a/register/sources.json b/register/sources.json
+index 8744a1e..fb38841 100644
+--- a/register/sources.json
++++ b/register/sources.json
+@@ -143,19 +143,26 @@
+     "news",
+     "events"
+    ],
+-   "status": "read",
++   "status": "refused",
+    "why": {
+-    "quote": "Crawling the public parts of the API is allowed. HTTP 429 (\"backoff\") status codes are used for rate-limiting. Up to a handful concurrent requests should be ok.",
++    "quote": "HTTP 403 to every search request at every wake",
+     "quote_lang": "en",
+-    "page": "https://public.api.bsky.app/robots.txt",
+-    "read_at": "2026-11-18",
+-    "basis": "the API host's own robots.txt, which names crawling the public API as allowed; and the Terms of Service (https://bsky.social/about/support/tos, last updated 14 August 2025): \"You retain ownership of your Content on the Bluesky application and website.\" (no reuse licence is given to others: each post stays its author's, so we store links and metadata only)"
++    "page": "https://public.api.bsky.app/",
++    "read_at": "2026-12-11",
++    "basis": "cl-6.rights, 12 Dec 2026 (01:47Z and 01:50Z): the public search refuses us; we do not retry a refusal each wake and do not keep serving what it gave before. The social source is stopped and withheld from this site."
+    },
+    "interface": "AT Protocol public XRPC API (public.api.bsky.app) and firehose; open by design per the register brief.",
+    "contact_channel": null,
+    "notes": "Read 18 Nov 2026 by data.b.collector@. Posts remain their authors' content under the Terms; we keep link and metadata only. Rate limits: https://docs.bsky.app/docs/advanced-guides/rate-limits (page is a client-side redirect; its text was not extractable).",
+    "researched_by": "data.b.collector@PrompTugal.dinis (Sonnet), checked by data.b@",
+-   "how": "Bluesky public AppView API, no login: https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed, app.bsky.feed.searchPosts and app.bsky.actor.getProfiles, with our named user agent, 2.5 s between requests, organisations' accounts only (register/social-accounts.json). Post text read in memory only to match topics and places; never stored. Each post shown by link, credited, licence \"the platform's terms\"."
++   "how": "Bluesky public AppView API, no login: https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed, app.bsky.feed.searchPosts and app.bsky.actor.getProfiles, with our named user agent, 2.5 s between requests, organisations' accounts only (register/social-accounts.json). Post text read in memory only to match topics and places; never stored. Each post shown by link, credited, licence \"the platform's terms\".",
++   "why_before": {
++    "quote": "Crawling the public parts of the API is allowed. HTTP 429 (\"backoff\") status codes are used for rate-limiting. Up to a handful concurrent requests should be ok.",
++    "quote_lang": "en",
++    "page": "https://public.api.bsky.app/robots.txt",
++    "read_at": "2026-11-18",
++    "basis": "the API host's own robots.txt, which names crawling the public API as allowed; and the Terms of Service (https://bsky.social/about/support/tos, last updated 14 August 2025): \"You retain ownership of your Content on the Bluesky application and website.\" (no reuse licence is given to others: each post stays its author's, so we store links and metadata only)"
++   }
+   },
+   {
+    "id": "mastodon",
+@@ -4068,6 +4075,28 @@
+    "researched_by": "data.b@PrompTugal.dinis",
+    "asked_by": "live.b@PrompTugal.dinis through conductor.b@, 19 Nov 2026 17:34 UTC, citing Dinis at about 17:32 UTC in live.b@s session (not read at source by data.b@)",
+    "notes": "An authorisation request to VisioRay is a draft for a person to send, never sent by an agent."
++  },
++  {
++   "id": "open-meteo",
++   "name": "Open-Meteo forecast API (api.open-meteo.com)",
++   "kind": "weather API",
++   "url": "https://open-meteo.com/",
++   "owner": "Open-Meteo",
++   "places": [
++    "london"
++   ],
++   "gives": [
++    "weather forecasts"
++   ],
++   "status": "refused",
++   "why": {
++    "quote": "User-agent: * / Disallow: /",
++    "quote_lang": "en",
++    "page": "https://api.open-meteo.com/robots.txt",
++    "read_at": "2026-12-12",
++    "basis": "read by cl-6.rights, 12 Dec 2026 (01:47Z and 01:50Z); the free tier is also for non-commercial use only. The collector open-meteo-london (read 18 Nov to 11 Dec) is stopped and withheld from this site."
++   },
++   "researched_by": "cl-6.rights; recorded by cl-6.data"
+   }
+  ]
+ }
+diff --git a/scripts/build.mjs b/scripts/build.mjs
+index 6f6e938..763ab39 100644
+--- a/scripts/build.mjs
++++ b/scripts/build.mjs
+@@ -48,7 +48,7 @@ if (existsSync('data/contracts-finder/by-day')) for (const f of readdirSync('dat
+ for (const f of loadSocial()) writeJson(`api/v1/social/by-place/${f.file}`, f.data);   // social signals per place (Dinis, 18 Nov 2026 ~14:45 UTC)
+ // folder indexes, so /api/v1/events/ and /api/v1/social/ answer (signals.b@ saw a 404/503 on the folder, 18 Nov)
+ writeJson('api/v1/events/index.json', { about: 'Events: read from official agendas (by-place), found through Perplexity (claims), and past ones.', by_place: '/api/v1/events/by-place/index.json', claims: '/api/v1/events/claims/by-place/index.json', past: '/api/v1/events/past/<place>.json (appears when a claim\'s date passes)', openapi: '/api/v1/openapi.json' });
+-writeJson('api/v1/social/index.json', { about: 'Social signals: organisations\' public posts as links and metadata, never the text.', latest: '/api/v1/social/latest.json', by_place: '/api/v1/social/by-place/<place>.json', accounts: 'register/social-accounts.json in the repository', card: '/api/v1/social/card.json' });
++if (loadSocial().length || !JSON.parse(readFileSync('sources/social/card.json', 'utf8')).withheld) writeJson('api/v1/social/index.json', { about: 'Social signals: organisations\' public posts as links and metadata, never the text.', latest: '/api/v1/social/latest.json', by_place: '/api/v1/social/by-place/<place>.json', accounts: 'register/social-accounts.json in the repository', card: '/api/v1/social/card.json' });   // cl-6.data, 12 Dec 2026: not for a withheld source
+ const register = buildRegister(sources);
+ const discovery = buildDiscovery();
+ buildPreview({ sources, builtAt });
+diff --git a/scripts/build/history.mjs b/scripts/build/history.mjs
+index 96d5437..7f7a2bf 100644
+--- a/scripts/build/history.mjs
++++ b/scripts/build/history.mjs
+@@ -53,8 +53,8 @@ export function buildHistory(sources) {
+           forecast: { d1: forecastFor(list, d, 1), d2: forecastFor(list, d, 2), d3: forecastFor(list, d, 3) } });
+       }
+       writeJson('api/v1/history/weather/london.json', { place: 'london', country: 'GB', first_day: first, data_read_at: ea.read_at || null,
+-        about: `The past in London, day by day since ${first}: rain measured by the Environment Agency's gauges near central London (the mean across the gauges that reported that day; complete only when each had all 96 quarter-hour readings) and what Open-Meteo forecast one, two and three days before. Temperature is not observed here yet (the Met Office needs a key). Nulls are days we do not have.`,
+-        sources: { observed: { url: 'https://data.promptugal.news/api/v1/ea-flood/latest.json', field: 'daily_rain', license: EA_LIC }, forecast: { url: 'https://data.promptugal.news/api/v1/open-meteo-london/latest.json', field: 'history', license: OM_LIC } },
++        about: `The past in London, day by day since ${first}: rain measured by the Environment Agency's gauges near central London (the mean across the gauges that reported that day; complete only when each had all 96 quarter-hour readings) ${oh.length ? 'and what Open-Meteo forecast one, two and three days before' : 'and, while the Open-Meteo forecast is withheld (cl-6.rights, 12 Dec 2026), no forecast'}. Temperature is not observed here yet (the Met Office needs a key). Nulls are days we do not have.`,
++        sources: { observed: { url: 'https://data.promptugal.news/api/v1/ea-flood/latest.json', field: 'daily_rain', license: EA_LIC }, forecast: oh.length ? { url: 'https://data.promptugal.news/api/v1/open-meteo-london/latest.json', field: 'history', license: OM_LIC } : null },
+         commit: process.env.GITHUB_SHA || 'local', rows });
+       files.push({ place: 'london', first_day: first, days: rows.length, url: 'https://data.promptugal.news/api/v1/history/weather/london.json' }); } }
+   writeJson('api/v1/history/index.json', { events: 'https://data.promptugal.news/api/v1/history/events/index.json', about: 'The past, per place, from what this site keeps: weather observed beside what was forecast, and events as first listed (see events). Each file states its first day: station days from 17 November 2026 (partial), IPMA\'s issued forecasts from 19 November 2026. Collections before that were not kept, because the raw history vault is not yet switched on.', data_read_at: obs.read_at || null, weather: files });
+diff --git a/scripts/build/lib.mjs b/scripts/build/lib.mjs
+index 8f3f454..d499163 100644
+--- a/scripts/build/lib.mjs
++++ b/scripts/build/lib.mjs
+@@ -75,6 +75,7 @@ export function loadEvents() {
+ 
+ export function loadSocial() {
+   const dir = 'data/social/by-place';
++  if (readJson(join('sources', 'social', 'card.json'))?.withheld) return [];   // cl-6.data, 12 Dec 2026: withheld with its source (cl-6.rights 01:50Z)
+   if (!existsSync(dir)) return [];
+   return readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => ({ file: f, data: readJson(join(dir, f)) })).filter(p => p.data);
+ }
+diff --git a/scripts/build/london.mjs b/scripts/build/london.mjs
+index 61ddd87..c43fca9 100644
+--- a/scripts/build/london.mjs
++++ b/scripts/build/london.mjs
+@@ -38,6 +38,6 @@ export function londonBlocks(sources) {
+     panel('carbon-intensity-london', 'Carbon intensity of London\'s electricity', 'Carbon Intensity API, National Energy System Operator (NESO), CC BY 4.0', 'https://api.carbonintensity.org.uk/regional/regionid/13', `<p class="ldn-big"><b>${esc((ci.now || {}).forecast_gco2_kwh)}</b> gCO<sub>2</sub>/kWh, <span class="ci ci-${esc(String((ci.now || {}).index || '').replace(/\s+/g, '-'))}">${esc((ci.now || {}).index)}</span> (${esc((ci.now || {}).from)} to ${esc((ci.now || {}).to)})</p><p>Generation mix: ${mix.map(([k, v]) => `${esc(k)} ${esc(v)}%`).join(', ')}.</p>${spark ? `<p>The forecast from our read, next ${fc.length / 2} hours:</p>${spark}` : ''}`, ci.read_at),
+     panel('ea-thames-tide', 'The tidal Thames', 'This uses Environment Agency flood and river level data from the real-time data API (Beta)', 'https://environment.data.gov.uk/flood-monitoring/id/stations/0006/readings?_sorted&_limit=8', `<div class="scroll"><table class="ldn-tide"><thead><tr><th scope="col">Gauge (upstream to downstream)</th><th scope="col">Latest level (m)</th><th scope="col">At</th><th scope="col">24 h high</th><th scope="col">24 h low</th></tr></thead><tbody>${(td.gauges || []).map(g => `<tr data-gauge="${esc(g.id)}"><th scope="row">${esc(g.name)}</th><td data-v>${g.latest ? esc(g.latest.m) : 'no reading'}</td><td data-t>${g.latest ? at(g.latest.at) : ''}</td><td>${g.high_24h ? esc(g.high_24h.m) : ''}</td><td>${g.low_24h ? esc(g.low_24h.m) : ''}</td></tr>`).join('')}</tbody></table></div>`, td.read_at),
+     h('The archive'),
+-    p('Each source is read once a day and every read is kept in git, so the past can be shown beside the live figures. The sources, their terms and their files: [line status](/sources/tfl-status/), [cycle hire](/sources/tfl-bikepoint/), [road disruptions](/sources/tfl-road-disruptions/), [carbon intensity](/sources/carbon-intensity-london/), [the tidal Thames](/sources/ea-thames-tide/), and London\'s other sources: [traffic cameras](/sources/tfl-jamcams/), [flood warnings](/sources/ea-flood/), [the forecast](/sources/open-meteo-london/) and [public contracts](/sources/contracts-finder/).'),
++    p('Each source is read once a day and every read is kept in git, so the past can be shown beside the live figures. The sources, their terms and their files: [line status](/sources/tfl-status/), [cycle hire](/sources/tfl-bikepoint/), [road disruptions](/sources/tfl-road-disruptions/), [carbon intensity](/sources/carbon-intensity-london/), [the tidal Thames](/sources/ea-thames-tide/), and London\'s other sources: [traffic cameras](/sources/tfl-jamcams/), [flood warnings](/sources/ea-flood/), ' + (sources.some(s => s.id === 'open-meteo-london') ? '[the forecast](/sources/open-meteo-london/) and ' : 'and ') + '[public contracts](/sources/contracts-finder/).'),   // cl-6.data, 12 Dec 2026: no link to a withheld source
+   ];
+ }
+diff --git a/sources/open-meteo-london/card.json b/sources/open-meteo-london/card.json
+index 9cbb72e..44e1fa2 100644
+--- a/sources/open-meteo-london/card.json
++++ b/sources/open-meteo-london/card.json
+@@ -58,5 +58,11 @@
+   "build_tokens": "not measured",
+   "note": "Code only: no model is called when the data is collected."
+  },
+- "since": "2026-11-18"
++ "since": "2026-11-18",
++ "withheld": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:50Z",
++  "record": "cl-6.rights ruling to cl-6.data, 12 Dec 2026 01:47Z and 01:50Z (inventory review)",
++  "why": "Stopped and withheld: api.open-meteo.com/robots.txt disallows every agent (User-agent: * / Disallow: /), and its free tier is for non-commercial use (cl-6.rights 12 Dec 2026 01:47Z and 01:50Z). Not read, not shown."
++ }
+ }
+diff --git a/sources/social/card.json b/sources/social/card.json
+index 790046e..6791a4f 100644
+--- a/sources/social/card.json
++++ b/sources/social/card.json
+@@ -61,5 +61,11 @@
+   "build_tokens": "not measured",
+   "note": "Code only: no model is called when the data is collected."
+  },
+- "since": "2026-11-18"
++ "since": "2026-11-18",
++ "withheld": {
++  "by": "cl-6.rights",
++  "at": "2026-12-12T01:50Z",
++  "record": "cl-6.rights ruling to cl-6.data, 12 Dec 2026 01:47Z and 01:50Z (inventory review)",
++  "why": "Stopped and withheld: the Bluesky public search answers 403 to every request at every wake; we do not retry a refusal, and we do not keep serving what it gave before (cl-6.rights 12 Dec 2026 01:47Z and 01:50Z). Not read, not shown."
++ }
+ }
