@@ -246,3 +246,4 @@ Released bd1ed24: the narrowed list of 9 sources, all read. Tavira is live as po
 - 13:22Z: sent cl-6.website and cl-6.website.dev the register and API index URLs for the admin index (Dinis's request, via website).
 - 18:03Z wake: no list; run.mjs picked exactly the 9, 9 read, 0 failed. Released News__Data 3e0ff28 (live v0.1.233). Reported to decisions before and after; security asked to post-check the 9; release lines to website, homepage and the maestro.
 - 18:10Z: cl-6.security post-check of 3e0ff28 OK (exactly 9 sources, data/ and src/status only, scan clean). Closed.
+- 13 Dec 07:03Z wake: no list, 9 read, 0 failed. Released News__Data 3ed68ed (live v0.1.234). Reported to decisions before, and sent the commit after, with a correction: I called the events drop (102 to 88) ageing out before checking. 13 had ended 12 Dec; 1 dated 13 Dec is no longer listed. Lesson: check a claim before sending it, as with times.
