@@ -267,3 +267,5 @@ Released bd1ed24: the narrowed list of 9 sources, all read. Tavira is live as po
 - 15 Dec 18:10Z: security post-check of e8b697c OK (Security 9cfd453).
 - 16 Dec 07:03Z wake: 9 ran, 7 clean. Tavira's robots.txt answered 503: Tavira's 47 events are kept stale from 15 Dec 18:04Z (48-hour rule; they drop out at about 16 Dec 18:04Z if Tavira stays down). IMPIC's file was refused for the sixth time. Released News__Data fbecf2b, live v0.1.241.
 - 16 Dec 07:12Z: ANSWERED (maestro relaying Dinis 02:40:52Z, decisions 12dd8e2, option A): keep the 6 Dec contracts figures with their label; take them down if the publisher or a person asks. No data change. Told newsroom and website. Removed from the blocked list. If a takedown request arrives, act the same day and tell decisions.
+- 16 Dec 07:12Z: security post-check of fbecf2b OK (Security 21dbd33).
+- 16 Dec 18:03Z wake: 9 ran, 8 clean. Tavira is back and read fresh (47, no stale). IMPIC's file was refused for the seventh time. Released News__Data dc31728, live v0.1.242.
