@@ -22,3 +22,6 @@ Read strategy-reading.md after the hand-over. The sections that bind this role a
 
 ## Read the queue before every commit and release (12 Dec, after a miss)
 Run ReadNotifications immediately before every commit and every release. On 12 Dec at about 01:58Z I released the Tavira resume while security's 01:57Z hold was queued and unread. It was cleared at 01:59Z, but the order was wrong.
+
+## Rule: unstage before a code-only commit (17 Dec 2026)
+After a `git reset --soft`, the data stays STAGED, and `git commit` takes the whole index, not only the paths you `git add`. Before a code-only commit, run `git reset -q -- data src/status` and check that `git diff --cached --stat` shows only the passed files and that `git diff --cached | sha256sum` equals the sha256 security passed. On 17 Dec, commit 59710a5 took in 78 data files this way; it was caught and redone (71d5835) before any push.
