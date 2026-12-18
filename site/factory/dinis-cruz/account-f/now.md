@@ -275,3 +275,4 @@ Released bd1ed24: the narrowed list of 9 sources, all read. Tavira is live as po
 - 17 Dec 07:24Z: security post-check of 71d5835 and 6896d96 OK (Security 7c70d9d); 59710a5 never reached the remote.
 - 17 Dec 18:03Z wake: 9 ran, 0 failed. IMPIC's file is unchanged; 1,613 contracts kept; the note key is back. Released News__Data c09fbb4, live v0.1.244. OPEN: website.dev has not yet said whether DATA_SHAPES allows note to come and go (asked at 07:25Z and 18:09Z).
 - 17 Dec 18:11Z: CLOSED: website.dev made base-gov-pt's note optional (website f5623d6, live 07:36Z); both 6896d96 (absent) and c09fbb4 (present) pass. Their pin to c09fbb4 is with security. Security post-check of c09fbb4 OK (Security 4088a1d).
+- 18 Dec 07:03Z wake: 9 ran, 0 failed. base-gov-pt 1,595 (window moved; file unchanged). Released News__Data cf54857, live v0.1.245.
