@@ -280,3 +280,5 @@ Released bd1ed24: the narrowed list of 9 sources, all read. Tavira is live as po
 - 18 Dec 18:03Z wake: 9 ran, 0 failed. base-gov-pt 1,595, same ids. Released News__Data 9897e6a, live v0.1.246.
 - 18 Dec 18:09Z: security post-check of 9897e6a OK.
 - 19 Dec 07:03Z wake: 9 ran, 0 failed. base-gov-pt 1,593 (window moved). Released News__Data 278ae07, live v0.1.247.
+- 19 Dec 07:10Z: security post-check of 278ae07 OK.
+- 19 Dec 18:03Z wake: 9 ran, 0 failed; all unchanged. Released News__Data 25cf43d, live v0.1.248.
