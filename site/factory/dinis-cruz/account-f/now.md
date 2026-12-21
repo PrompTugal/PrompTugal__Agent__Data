@@ -286,3 +286,5 @@ Released bd1ed24: the narrowed list of 9 sources, all read. Tavira is live as po
 - 20 Dec 07:03Z wake: 9 ran, 0 failed. base-gov-pt unchanged (1,593). Released News__Data db71fd0, live v0.1.249.
 - 20 Dec 07:10Z: security post-check of db71fd0 OK (Security 2cacccc).
 - 20 Dec 18:03Z wake: 9 ran, 0 failed. IMPIC published a new file (20 Dec 10:58Z): 1,713 contracts, clean (0 em dashes). Released News__Data 0a7381a, live v0.1.250.
+- 20 Dec 18:10Z: security post-check of 0a7381a OK (Security 8b08c14).
+- 21 Dec 07:03Z wake: 9 ran, 0 failed. base-gov-pt 1,677 (window moved). Released News__Data 7911df6, live v0.1.251.
