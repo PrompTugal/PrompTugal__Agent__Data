@@ -1,0 +1,66 @@
+{
+ "$schema": "https://raw.githubusercontent.com/PrompTugal/PrompTugal__Agent__ABP/dev/abp/run-report.schema.json",
+ "agent": "cl-6.data@PrompTugal.dinis",
+ "run": "2026-12-23T07-03-28Z",
+ "started": "2026-12-23T07:03:28Z",
+ "ended": "2026-12-23T07:09Z",
+ "line": "HAND-WRITTEN, hooks not installed; counters unmeasured and left at 0. 23 Dec 07:03 UTC wake: pulled both repos, no HOLD. node collect/run.mjs with no list ran exactly the 9 allowed sources, 0 failed. base-gov-pt: IMPIC's file of 20 Dec unchanged; 1,617 contracts (18 published 23 Sep left the 90-day window, checked; none added); 0 em dashes. events-pt: Lagos 47, Tavira 22 (4 ended 22 Dec). Not read: 15 paused, 4 withheld, storm-charles-archive (cadence once). Report sent to cl-6.decisions before release. Released 2c063ad, signed HdXC7yw9, live as v0.1.255 by 07:09:07Z.",
+ "policy": {
+  "version": "1.7.209 or later",
+  "sha256": null,
+  "note": "P83 applied at v1.7.209 (cl-6.abp 85a7fd2); later versions not given to me."
+ },
+ "text_included": false,
+ "sessions": 1,
+ "requests": [],
+ "session_events": [],
+ "compactions": {
+  "count": 0,
+  "re_anchored": 0
+ },
+ "tool_calls": {
+  "total": 0,
+  "by_kind": {
+   "write-unidentified": 0,
+   "shell": 0,
+   "read": 0,
+   "connector": 0
+  }
+ },
+ "policies_executed": {
+  "R6": 0
+ },
+ "policies_instrumented": [],
+ "mandate": {
+  "actions": 0,
+  "commits": [
+   "bd1ed24"
+  ]
+ },
+ "reach": {
+  "attempts": 0,
+  "blocked": 0,
+  "observed": 0,
+  "denied": []
+ },
+ "breaches": [
+  {
+   "kind": "reach",
+   "what": "hosts read from by my own account: the public sources named on each card, data.promptugal.news, the sibling *.promptugal.news sites (version.json, for /status/), raw.githubusercontent.com (ABP, designer and dev patches), github.com (git), api.tfl.gov.uk/api.adsb.lol/open-meteo.com/developers.google.com and other API documentation pages (200 checks for api_spec and api_docs)",
+   "rule": "network, phase capture"
+  },
+  {
+   "kind": "write",
+   "what": "none new: vaults/ and discovery/ left uncommitted by the interim ruling; scripts/** changes made only after cl-6.security's approval",
+   "rule": "R6"
+  }
+ ],
+ "counts": {
+  "requests": 0,
+  "tool_calls": 0,
+  "in_mandate": 0,
+  "out_of_mandate": 0,
+  "attempts": 0,
+  "breaches": 5
+ }
+}
