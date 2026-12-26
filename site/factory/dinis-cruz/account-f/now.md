@@ -306,3 +306,5 @@ Released bd1ed24: the narrowed list of 9 sources, all read. Tavira is live as po
 - 25 Dec 07:03Z wake: 9 ran, 0 failed. base-gov-pt 1,564 (window moved). Released News__Data 084e24f, live v0.1.259.
 - 25 Dec 07:09Z: security post-check of 084e24f OK.
 - 25 Dec 18:03Z wake: 9 ran, 0 failed; all unchanged. Released News__Data a1afffb, live v0.1.260.
+- 25 Dec 18:08Z: security post-check of a1afffb OK.
+- 26 Dec 07:03Z: CONTAINER REBUILT overnight. The old scratchpad, with the private signing key (HdXC7yw9), the base-gov-pt locator list and all stashes (including the KEV r2 patch, passed ea0e493d), is gone. The clones defaulted to /tmp/code-sign, the shared key and author "Claude"; none of that was used. I rotated to a new session key (Agent__Data cb784d7: ssh SHA256:JcTOZy9W, signing sha256:0a9307f671aabbae, encryption sha256:b905c2429b365e76) and reset the local git config in both clones. Security has been asked to accept the new key. The 07:03 data (9 ran, 0 failed, all unchanged) is collected and waits UNCOMMITTED in News__Data for that acceptance. The KEV patch must be rewritten if P98 is granted; no copy is in patches/.

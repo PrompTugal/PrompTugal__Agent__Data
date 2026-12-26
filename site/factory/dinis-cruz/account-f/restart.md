@@ -25,3 +25,6 @@ Run ReadNotifications immediately before every commit and every release. On 12 D
 
 ## Rule: unstage before a code-only commit (17 Dec 2026)
 After a `git reset --soft`, the data stays STAGED, and `git commit` takes the whole index, not only the paths you `git add`. Before a code-only commit, run `git reset -q -- data src/status` and check that `git diff --cached --stat` shows only the passed files and that `git diff --cached | sha256sum` equals the sha256 security passed. On 17 Dec, commit 59710a5 took in 78 data files this way; it was caught and redone (71d5835) before any push.
+
+## Rule: after a container rebuild (26 Dec 2026)
+A rebuild clears the scratchpad and resets the clones' git config. Before any commit: check `git config --get gpg.ssh.program`, `user.signingkey` and `user.name` in BOTH clones. If they show /tmp/code-sign, /home/claude/.ssh/commit_signing_key.pub or "Claude", stop. If the private key is gone, rotate (step 4), publish the key alone, and release nothing until cl-6.security accepts the new fingerprint. Keep any passed patch as a file in patches/, not only as a stash: stashes die with the container.
