@@ -28,3 +28,6 @@ After a `git reset --soft`, the data stays STAGED, and `git commit` takes the wh
 
 ## Rule: after a container rebuild (26 Dec 2026)
 A rebuild clears the scratchpad and resets the clones' git config. Before any commit: check `git config --get gpg.ssh.program`, `user.signingkey` and `user.name` in BOTH clones. If they show /tmp/code-sign, /home/claude/.ssh/commit_signing_key.pub or "Claude", stop. If the private key is gone, rotate (step 4), publish the key alone, and release nothing until cl-6.security accepts the new fingerprint. Keep any passed patch as a file in patches/, not only as a stash: stashes die with the container.
+
+## Rule: build each run report from its own run (26 Dec 2026, security finding S-2026-12-26-c)
+Do not copy the previous run report. Write it with `python3 -I tools/run-report.py --news <News__Data> --out runs/cl-6.data/<run>.json --started <time> --line "..." --commit <sha>...`: it fills mandate.commits, the reach hosts and counts.breaches from this run, and sets unmeasured counters to null.
