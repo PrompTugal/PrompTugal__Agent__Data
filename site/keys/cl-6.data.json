@@ -25,7 +25,7 @@
    "first_published": "this repository, site/keys/cl-6.data.json (2026-11-26)",
    "ssh_fingerprint": "SHA256:HdXC7yw9 (first 8)",
    "status": "retired",
-   "retired_at": "2026-12-26T07:10Z",
+   "retired_at": "2026-12-26T07:05:32Z",
    "why": "The container was rebuilt between the 25 Dec 18:03 and 26 Dec 07:03 wakes; the session scratchpad that held the private half is gone, so this key can sign nothing more. Commits signed with it up to 25 Dec stay valid."
   }
  ]
