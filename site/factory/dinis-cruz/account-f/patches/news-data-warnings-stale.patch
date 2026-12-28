@@ -1,0 +1,111 @@
+diff --git a/scripts/build/pages.mjs b/scripts/build/pages.mjs
+index e518e84..107a1ca 100644
+--- a/scripts/build/pages.mjs
++++ b/scripts/build/pages.mjs
+@@ -19,7 +19,7 @@ const LAYERS = {
+     processed: [['wind-now', ['latest.json', COAST], 'The wind at each station in the latest hour: direction and speed.'], ['temp-now', ['latest.json', COAST], 'The temperature at each station in the latest hour.']],
+     how: 'The collector keeps only the latest hour of IPMA\'s 24-hour file for each station, names the fields, turns -99 into null and adds the station\'s place from IPMA\'s station list.' },
+   'ipma-warnings': { raw: ['warnings-raw', ['raw/warnings.json'], 'Every entry in IPMA\'s warnings file, green ones included, as bars from start to end by area.'],
+-    processed: [['warnings-now', ['latest.json'], 'The warnings in force or to come: areas by type, coloured by level.']],
++    processed: [['warnings-now', ['latest.json'], 'IPMA warnings as this site last read them, areas by type, coloured by level; a warning that has ended is left out. The read can be out of date: for the warnings in force now, see ipma.pt.']],
+     how: 'The collector drops the green entries, names the area and the type in English, and counts the active warnings by level.' },
+   'ipma-city-forecasts': { raw: ['city-raw', ['raw/city-1080500.json'], 'IPMA\'s own daily forecast file for Faro, as served.'],
+     processed: [['forecast-now', ['latest.json'], 'Lowest and highest temperature by place, north to south, for each forecast day.']],
+@@ -94,7 +94,7 @@ const FRONT = [
+   ['adsb-faro', 'flights-now', ['latest.json', COAST], ['Flights around Faro', 'Airline flights near Faro airport at the time read.']],
+   ['ipma-observations', 'wind-now', ['latest.json', COAST], ['Wind', 'The wind at each IPMA station, latest hour.']],
+   ['ipma-observations', 'temp-now', ['latest.json', COAST], ['Temperature', 'The temperature at each IPMA station, latest hour.']],
+-  ['ipma-warnings', 'warnings-now', ['latest.json'], ['Warnings', 'IPMA warnings in force or to come, by area and level.']],
++  ['ipma-warnings', 'warnings-now', ['latest.json'], ['Warnings', 'IPMA warnings by area and level, as this site last read them; the read can be out of date, so for the warnings in force now see ipma.pt.']],
+   ['ipma-fire-risk', 'fire-now', ['latest.json', COAST], ['Fire risk', 'Fire risk by municipality, three days.']],
+   ['ipma-sea', 'sea-now', ['latest.json'], ['The sea', 'Wave heights by coastal place.']],
+   ['ipma-city-forecasts', 'forecast-now', ['latest.json'], ['The forecast', 'Lowest and highest temperature by place.']],
+diff --git a/src/assets/viz/viz.css b/src/assets/viz/viz.css
+index 20be8cf..8caeb9e 100644
+--- a/src/assets/viz/viz.css
++++ b/src/assets/viz/viz.css
+@@ -50,6 +50,7 @@
+ .viz-empty { margin: 10px 0; padding: 10px 14px; background: var(--panel, #ece8de); border-left: 4px solid var(--muted); font-size: 15px; }
+ .viz figcaption { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+ .viz figcaption a { color: var(--link, var(--green)); }
++.viz-stale { margin: 10px 0; padding: 10px 14px; background: var(--panel, #ece8de); border-left: 4px solid var(--red); color: var(--ink); font-size: 15px; font-weight: 600; }
+ .viz-error { padding: 12px 16px; background: var(--panel, #ece8de); border-left: 4px solid var(--red); color: var(--ink); font-size: 15px; }
+ .viz details { margin: 10px 0 0; font-size: 14px; }
+ .viz summary { cursor: pointer; color: var(--ink); }
+diff --git a/src/assets/viz/viz.js b/src/assets/viz/viz.js
+index 447d597..4777928 100644
+--- a/src/assets/viz/viz.js
++++ b/src/assets/viz/viz.js
+@@ -84,6 +84,17 @@
+     })
+   }
+   function empty (body, txt) { body.appendChild(H('p', 'viz-empty', txt)) }
++  // cl-6.data, 28 Dec 2026 (security finding S-2026-12-28-a): a panel drawn from an old read says so above the drawing.
++  // Old means data_read_at is further back than the file's own expected_cadence.stale_after_seconds. Returns true when old.
++  function readMs (d) { var r = d && (d.data_read_at || d.read_at || (d.provenance && d.provenance.read_at)); return r ? T(r) : NaN }
++  function isStale (d) { var ms = readMs(d), lim = d && d.expected_cadence && d.expected_cadence.stale_after_seconds; return isFinite(ms) && typeof lim === 'number' && Date.now() - ms > lim * 1000 }
++  function staleNote (body, d, what) {
++    if (!isStale(d)) return false
++    var e = H('p', 'viz-stale'); e.setAttribute('role', 'status')
++    e.appendChild(document.createTextNode('Out of date: this ' + what + ' was read ' + stamp(readMs(d)) + ' and has not been updated since, so it may not show what is true now. For the current ' + what + ', see '))
++    e.appendChild(link('https://www.ipma.pt/', 'IPMA')); e.appendChild(document.createTextNode('.'))
++    body.appendChild(e); return true
++  }
+   function setLabel (svg, txt) { svg.setAttribute('aria-label', txt) }
+ 
+   // ---------- maps
+@@ -213,8 +224,20 @@
+ 
+   // ---------- warnings-now
+   R['warnings-now'] = function (body, d) {
+-    var act = d.active || []
+-    if (!act.length) { empty(body, 'No yellow, orange or red warning was active at the time read.'); return { about: 'IPMA weather warnings by area and type.', by: 'IPMA', table: null } }
++    // cl-6.data, 28 Dec 2026 (S-2026-12-28-a): a warning whose end has passed is not drawn. IPMA gives times without a zone,
++    // in the local time of the area (Azores one hour behind the mainland, both an hour on in summer), so an end is taken as
++    // UTC and the warning is kept until two hours after it: in every Portuguese zone that is at least an hour after the real
++    // end, so a warning still in force is never dropped. A warning without a readable end is kept.
++    var GRACE = 2 * 36e5, now = Date.now()
++    var all = d.active || [], act = all.filter(function (w) { var e = T(w.end); return !isFinite(e) || e + GRACE > now }), gone = all.length - act.length
++    var old = staleNote(body, d, 'warnings list')
++    var goneTxt = gone ? ' ' + gone + ' warning' + (gone > 1 ? 's' : '') + ' in this read ' + (gone > 1 ? 'have' : 'has') + ' already ended and ' + (gone > 1 ? 'are' : 'is') + ' not drawn.' : ''
++    if (!act.length) {
++      // an old read says nothing about now: it must not suggest there are no warnings
++      if (old) empty(body, 'Nothing from this old read is still in force or to come.' + goneTxt + ' It cannot tell you whether there is a warning now.')
++      else empty(body, 'No yellow, orange or red warning was in force or to come at the time read.' + goneTxt)
++      return { about: 'IPMA weather warnings by area and type.', by: 'IPMA', table: null }
++    }
+     var types = [], areas = {}
+     act.forEach(function (w) {
+       if (types.indexOf(w.type) < 0) types.push(w.type)
+@@ -252,7 +275,7 @@
+       tip(S(s2, 'rect', { x: sx(T(w.start)), y: y + 2, width: Math.max(3, sx(T(w.end)) - sx(T(w.start))), height: 11, rx: 3, fill: LV[w.level] }), w.level + ': ' + w.start + ' to ' + w.end)
+     })
+     body.appendChild(s2)
+-    body.appendChild(note('IPMA gives start and end times without a zone; they are drawn as published.'))
++    body.appendChild(note('IPMA gives start and end times without a zone; they are drawn as published. A warning is left out once its end is two hours past, so that no zone in Portugal loses one still in force.' + goneTxt))
+     return { about: 'IPMA warnings in force at the time read: one row per area, one column per warning type, then when each starts and ends.', by: 'IPMA',
+       table: { head: ['Area', 'Type', 'Level', 'Start', 'End'], rows: act.map(function (w) { return [w.area_name || w.area, w.type, w.level, w.start, w.end] }) } }
+   }
+@@ -262,6 +285,7 @@
+   R['fire-now'] = function (body, d, fig, ctxs) {
+     var ms = (d.municipalities || []).filter(function (m) { return m.lat != null }), main = ms.filter(onMainland), off = ms.length - main.length
+     var nd = main.length ? main[0].days.length : 0, dates = main.length ? main[0].days.map(function (x) { return x.date }) : []
++    staleNote(body, d, 'fire risk forecast')
+     var h = holder(body)
+     function draw (di) {
+       h.textContent = ''
+@@ -285,11 +309,12 @@
+   // ---------- sea-now
+   R['sea-now'] = function (body, d) {
+     var cs = (d.coasts || []).filter(function (c) { return c.days && c.days.length })
+-    if (!cs.length) { empty(body, 'No sea forecast was published at the time read.'); return { about: 'IPMA sea forecast.', by: 'IPMA', table: null } }
++    var old = staleNote(body, d, 'sea forecast')
++    if (!cs.length) { empty(body, old ? 'This old read holds no sea forecast.' : 'No sea forecast was published at the time read.'); return { about: 'IPMA sea forecast.', by: 'IPMA', table: null } }
+     cs = cs.slice().sort(function (a, b) { return (b.lat || 0) - (a.lat || 0) })
+     var nd = cs[0].days.length, mx = Math.max(2, Math.ceil(Math.max.apply(null, cs.map(function (c) { return Math.max.apply(null, c.days.map(function (x) { return x.waves_max_m || 0 })) }))))
+     var lw = 170, W = 540, gh = nd * 9 + 10, sx = lin(0, mx, lw, W - 40)
+-    var svg = root(W, cs.length * gh + 30, 'Range bars of forecast significant wave height, minimum to maximum in metres, for ' + cs.length + ' coasts over ' + nd + ' days. ' + cs.map(function (c) { return c.name + ' ' + c.days[0].waves_min_m + ' to ' + c.days[0].waves_max_m + ' m today' }).join('; ') + '.', 'viz-sq')
++    var svg = root(W, cs.length * gh + 30, 'Range bars of forecast significant wave height, minimum to maximum in metres, for ' + cs.length + ' coasts over ' + nd + ' days. ' + cs.map(function (c) { return c.name + ' ' + c.days[0].waves_min_m + ' to ' + c.days[0].waves_max_m + ' m on ' + dayLabel(c.days[0].date) }).join('; ') + '.', 'viz-sq')
+     ticksFor(0, mx, 6).forEach(function (t) { S(svg, 'line', { x1: sx(t), x2: sx(t), y1: 0, y2: cs.length * gh, class: 'grid' }); S(svg, 'text', { x: sx(t), y: cs.length * gh + 14, 'text-anchor': 'middle', class: 'm' }, t + ' m') })
+     cs.forEach(function (c, i) {
+       var y = i * gh + 4
