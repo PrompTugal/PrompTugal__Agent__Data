@@ -1,0 +1,45 @@
+{
+ "$schema": "https://raw.githubusercontent.com/PrompTugal/PrompTugal__Agent__ABP/dev/abp/run-report.schema.json",
+ "agent": "cl-6.data@PrompTugal.dinis",
+ "run": "2026-12-29T07-03-57Z",
+ "started": "2026-12-29T07:03:57Z",
+ "ended": "2026-12-29T07:06:20Z",
+ "line": "HAND-WRITTEN, hooks not installed; every counter is unmeasured and left at 0; breaches is by my own account (none known). 29 Dec 07:03 UTC wake: pulled both repos, no HOLD; signing checked (key JcTOZy9W, author cl-6.data). The 0cbe7ffe Pages run still shows verify failed and deploy skipped (28 Dec 14:45Z): SIG_BOOTSTRAP_ANCHOR is not yet set and run, so per security nothing is pushed to News__Data. node collect/run.mjs with no list ran the 9 allowed sources, 0 failed. Data held uncommitted; data.promptugal.news stays at a1afffb (25 Dec 18:03). No commits in News__Data this run. This run's collectors made 57 requests to 5 hosts: api.ipma.pt, cm-tavira.pt, dados.gov.pt, ec.europa.eu, www.cm-lagos.pt.",
+ "policy": {
+  "version": "1.7.246",
+  "sha256": "30e24f93b7e93b932b06e82d9a709bcc78c7dc43973adf5e797635236fec5a68"
+ },
+ "text_included": false,
+ "sessions": 1,
+ "requests": [],
+ "session_events": [],
+ "compactions": {
+  "count": 0,
+  "re_anchored": 0
+ },
+ "tool_calls": {
+  "total": 0,
+  "by_kind": {}
+ },
+ "policies_executed": {},
+ "policies_instrumented": [],
+ "mandate": {
+  "actions": 0,
+  "commits": []
+ },
+ "reach": {
+  "attempts": 0,
+  "blocked": 0,
+  "observed": 0,
+  "denied": []
+ },
+ "breaches": [],
+ "counts": {
+  "requests": 0,
+  "tool_calls": 0,
+  "in_mandate": 0,
+  "out_of_mandate": 0,
+  "attempts": 0,
+  "breaches": 0
+ }
+}
