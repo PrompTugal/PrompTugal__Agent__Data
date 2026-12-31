@@ -57,7 +57,14 @@ for b in a.breach:
     breaches.append({'kind': k, 'what': w, **({'rule': rule} if rule else {})})
 
 parts = ['HAND-WRITTEN, hooks not installed; every counter is unmeasured and left at 0; breaches is by my own account'
-         + (' (none known)' if not breaches else '') + '.', a.line.strip()]
+         + (' (none known)' if not breaches else '') + '.']
+# cl-6.data, 31 Dec 2026: the sources' read and failed counts come from data/run.json, never from the hand-typed line
+# (the first 31 Dec 07:03 report said "0 failed" while base-gov-pt had stopped)
+srcs = run_json.get('sources', [])
+bad = [s for s in srcs if s.get('failed') or not s.get('wrote', True)]
+parts.append(f"From data/run.json ({run_json.get('at')}): {len(srcs)} sources ran, {len(srcs) - len(bad)} with no failure"
+             + ('; with failures or latest.json kept: ' + ', '.join(f"{s['id']} ({s.get('ok', 0)} read, {s.get('failed', 0)} failed)" for s in bad) if bad else '') + '.')
+parts.append(a.line.strip())
 parts.append(f"This run's collectors made {n_req} requests to {len(hosts)} hosts: {', '.join(sorted(h for h in hosts if h))}.")
 if old: parts.append('Not counted, newest reads.json entry older than this run: ' + '; '.join(old) + '.')
 if unreadable: parts.append('Not counted, reads.json unreadable: ' + ', '.join(unreadable) + '.')
