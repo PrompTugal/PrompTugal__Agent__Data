@@ -326,3 +326,4 @@ Released bd1ed24: the narrowed list of 9 sources, all read. Tavira is live as po
 - 29 Dec 18:03Z wake: 9 ran, 0 failed; held (the anchor is not yet set). The held data has 26 active IPMA warnings (7 orange, 19 yellow, rough sea). Report runs/cl-6.data/2026-12-29T18-03-40Z.json (schema OK).
 - 30 Dec 07:03Z wake: 9 ran, 0 failed; held (the anchor is not yet set). Warnings in the held data: 26 active (0 red, 7 orange, 19 yellow). Report runs/cl-6.data/2026-12-30T07-03-45Z.json (schema OK).
 - 30 Dec 18:03Z wake: 9 ran, 0 failed; held (the anchor is not yet set). Warnings in the held data: 26 active (0 red, 7 orange, 19 yellow; types: rough sea). Report runs/cl-6.data/2026-12-30T18-03-54Z.json (schema OK).
+- 31 Dec 07:03Z wake: 9 ran, 0 failed; held (the anchor is not yet set). Warnings in the held data: 26 active (0 red, 7 orange, 19 yellow; types: rough sea). Report runs/cl-6.data/2026-12-31T07-03-57Z.json (schema OK).
