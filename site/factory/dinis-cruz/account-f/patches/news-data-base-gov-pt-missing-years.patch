@@ -1,8 +1,8 @@
 diff --git a/sources/base-gov-pt/collect.mjs b/sources/base-gov-pt/collect.mjs
-index 3b9fbc7..f312373 100644
+index 3b9fbc7..edaed91 100644
 --- a/sources/base-gov-pt/collect.mjs
 +++ b/sources/base-gov-pt/collect.mjs
-@@ -204,11 +204,13 @@ export default async function (run) {
+@@ -204,17 +204,30 @@ export default async function (run) {
      const licence = meta.license || null
      if (licence !== 'other-pd') { run.reads.push({ name: 'licence-check', url: API, at: ds.at, status: 'error', error: `dataset licence is now ${String(licence).slice(0, 40)}, not other-pd: stopped, to be read by a person` }); return null }   // the terms we read on 2026-11-18 must still hold
      const years = [...new Set([+today.slice(0, 4), +windowStart.slice(0, 4)])]
@@ -12,13 +12,31 @@ index 3b9fbc7..f312373 100644
      for (const y of years) {
          const res = meta.resources.find(x => x.title === `contratos${y}.zip` && x.format === 'zip' && String(x.url).startsWith(RESOURCES))
 -        if (!res) continue
-+        // cl-6.data, 1 Jan 2027 (cl-6.security asked): while the 90-day window spans two years, a year whose file IMPIC has
-+        // not yet listed is recorded in dataset.missing_years, so its contracts are not left out without a word
-+        if (!res) { missing.push({ year: y, file: `contratos${y}.zip`, checked_at: ds.at, why: `not listed in IMPIC's dataset when read: contracts published in ${y} are not included until IMPIC lists this file` }); continue }
++        // cl-6.data, 1 Jan 2027 (cl-6.security, S-2027-01-01-a): while the 90-day window spans two years, a year whose file
++        // cannot be read is recorded in dataset.missing_years, so its contracts are not left out without a word. Two cases are
++        // told apart: not listed at all, or listed at an address outside the folder this reader may use (P59, P83; the folder
++        // is ABP's grant and is not widened here). Only fixed wording is kept, never the address.
++        if (!res) {
++            const elsewhere = meta.resources.some(x => x.title === `contratos${y}.zip`)
++            missing.push({ year: y, file: `contratos${y}.zip`, checked_at: ds.at, reason: elsewhere ? 'outside-grant' : 'not-listed',
++                why: elsewhere ? `listed by IMPIC at an address outside the folder this reader may use (P59, P83): not read; contracts published in ${y} are not included until cl-6.abp rules on the new address`
++                    : `not listed in IMPIC's dataset when read: contracts published in ${y} are not included until IMPIC lists this file` })
++            continue
++        }
          if (!(res.filesize > 0 && res.filesize <= MAX_ZIP)) { run.reads.push({ name: 'size-check', url: res.url, at: ds.at, status: 'error', error: 'file size missing or over the limit: not downloaded' }); return null }
          const was = prev?.dataset?.files?.find(f => f.year === y)
          files.push({ year: y, file: res.title, resource: res.url, resource_modified: res.last_modified || null, bytes: res.filesize || null, read_at: was && was.resource_modified === res.last_modified ? was.read_at : run.started })
-@@ -245,7 +247,7 @@ export default async function (run) {
+         if (!was || was.resource_modified !== res.last_modified) unchanged = false
+     }
+-    if (!files.length) return null
++    if (!files.length) {   // no readable file for any year of the window: say why in reads.json (S-2027-01-01-a)
++        run.reads.push({ name: 'files-check', url: API, at: ds.at, status: 'error', error: 'no readable contratos file for ' + years.join(' or ') + ': ' + missing.map(m => m.year + ' ' + m.reason).join(', ') + '; latest.json kept' })
++        return null
++    }
+     let seen = 0
+     const prevContracts = prev?.places ? Object.values(prev.places).flat() : null   // data.b@: the output keeps contracts by place
+     if (unchanged && prevContracts && prev.shape === SHAPE) {   // a change of shape (e.g. buyer_kind) reads the file again
+@@ -245,7 +258,7 @@ export default async function (run) {
      }
      const byPlace = {}, seenIds = new Set()
      for (const c of contracts.sort((a, b) => b.published.localeCompare(a.published) || a.id.localeCompare(b.id))) if (!seenIds.has(c.id)) { seenIds.add(c.id); (byPlace[c.place] ||= []).push(c) }
