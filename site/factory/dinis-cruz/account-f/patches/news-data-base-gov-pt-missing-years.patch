@@ -1,0 +1,29 @@
+diff --git a/sources/base-gov-pt/collect.mjs b/sources/base-gov-pt/collect.mjs
+index 3b9fbc7..f312373 100644
+--- a/sources/base-gov-pt/collect.mjs
++++ b/sources/base-gov-pt/collect.mjs
+@@ -204,11 +204,13 @@ export default async function (run) {
+     const licence = meta.license || null
+     if (licence !== 'other-pd') { run.reads.push({ name: 'licence-check', url: API, at: ds.at, status: 'error', error: `dataset licence is now ${String(licence).slice(0, 40)}, not other-pd: stopped, to be read by a person` }); return null }   // the terms we read on 2026-11-18 must still hold
+     const years = [...new Set([+today.slice(0, 4), +windowStart.slice(0, 4)])]
+-    const files = [], contracts = []
++    const files = [], contracts = [], missing = []
+     let unchanged = true
+     for (const y of years) {
+         const res = meta.resources.find(x => x.title === `contratos${y}.zip` && x.format === 'zip' && String(x.url).startsWith(RESOURCES))
+-        if (!res) continue
++        // cl-6.data, 1 Jan 2027 (cl-6.security asked): while the 90-day window spans two years, a year whose file IMPIC has
++        // not yet listed is recorded in dataset.missing_years, so its contracts are not left out without a word
++        if (!res) { missing.push({ year: y, file: `contratos${y}.zip`, checked_at: ds.at, why: `not listed in IMPIC's dataset when read: contracts published in ${y} are not included until IMPIC lists this file` }); continue }
+         if (!(res.filesize > 0 && res.filesize <= MAX_ZIP)) { run.reads.push({ name: 'size-check', url: res.url, at: ds.at, status: 'error', error: 'file size missing or over the limit: not downloaded' }); return null }
+         const was = prev?.dataset?.files?.find(f => f.year === y)
+         files.push({ year: y, file: res.title, resource: res.url, resource_modified: res.last_modified || null, bytes: res.filesize || null, read_at: was && was.resource_modified === res.last_modified ? was.read_at : run.started })
+@@ -245,7 +247,7 @@ export default async function (run) {
+     }
+     const byPlace = {}, seenIds = new Set()
+     for (const c of contracts.sort((a, b) => b.published.localeCompare(a.published) || a.id.localeCompare(b.id))) if (!seenIds.has(c.id)) { seenIds.add(c.id); (byPlace[c.place] ||= []).push(c) }
+-    const sources = { name: 'Contratos Públicos - Portal Base - IMPIC (open data on dados.gov.pt)', dataset: PAGE, licence, files: files.map(({ year, file, resource, resource_modified, bytes, read_at, sha256_prefix }) => ({ year, file, resource, resource_modified, bytes, read_at, ...(sha256_prefix ? { sha256_prefix } : {}) })) }
++    const sources = { name: 'Contratos Públicos - Portal Base - IMPIC (open data on dados.gov.pt)', dataset: PAGE, licence, files: files.map(({ year, file, resource, resource_modified, bytes, read_at, sha256_prefix }) => ({ year, file, resource, resource_modified, bytes, read_at, ...(sha256_prefix ? { sha256_prefix } : {}) })), ...(missing.length ? { missing_years: missing } : {}) }
+     return { shape: SHAPE, source: run.id, title: run.card.title, read_at: run.started,
+         provenance: run.prov({ source: PAGE, dataset: PAGE, terms_page: PAGE, how: `IMPIC's yearly file on dados.gov.pt (${files.map(f => f.file).join(', ')}), stream-parsed in memory, the approach of PrompTugal__News__Civic tools/extract-base.mjs` }),
+         about: `Public contracts published on the Portal BASE in the last ${WINDOW_DAYS} days (from ${windowStart}) where the contracting entity is the câmara municipal of Lisboa or of one of the Algarve's 16 municipalities (Quarteira is a parish of Loulé and has no câmara of its own). From IMPIC's open data, which is updated about weekly: a contract appears here some days after it is signed. object is cut to 200 characters. A contractor that is a company keeps its name and NIF; a contractor that looks like a natural person (its NIF, or none) is shown only as "a natural person", and the contract's object text is then left out. An em dash in a source field is written here as a hyphen. Our record, not an official one: each contract links its page on base.gov.pt.`,

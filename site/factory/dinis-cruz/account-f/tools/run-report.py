@@ -62,6 +62,14 @@ parts = ['HAND-WRITTEN, hooks not installed; every counter is unmeasured and lef
 # (the first 31 Dec 07:03 report said "0 failed" while base-gov-pt had stopped)
 srcs = run_json.get('sources', [])
 bad = [s for s in srcs if s.get('failed') or not s.get('wrote', True)]
+def why(sid):   # the reason a source failed or stopped, from its newest reads.json entry (security, 1 Jan 2027)
+    try:
+        r = json.load(open(os.path.join(a.news, 'data', sid, 'reads.json')))['runs'][0]
+    except Exception:
+        return 'reads.json unreadable'
+    out = [f"{q.get('name')} {q.get('status')}" + (f": {str(q.get('error'))[:140]}" if q.get('error') else '') for q in (r.get('reads') or []) if q.get('status') not in (200, None) and not q.get('no_rules')]
+    return '; '.join(out) or 'no failing request in reads.json'
+for s in bad: s['id'] = f"{s['id']}, {why(s['id'])}"
 parts.append(f"From data/run.json ({run_json.get('at')}): {len(srcs)} sources ran, {len(srcs) - len(bad)} with no failure"
              + ('; with failures or latest.json kept: ' + ', '.join(f"{s['id']} ({s.get('ok', 0)} read, {s.get('failed', 0)} failed)" for s in bad) if bad else '') + '.')
 parts.append(a.line.strip())
