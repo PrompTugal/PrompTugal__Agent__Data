@@ -1,0 +1,45 @@
+{
+ "$schema": "https://raw.githubusercontent.com/PrompTugal/PrompTugal__Agent__ABP/dev/abp/run-report.schema.json",
+ "agent": "cl-6.data@PrompTugal.dinis",
+ "run": "2027-01-02T18-03-31Z",
+ "started": "2027-01-02T18:03:31Z",
+ "ended": "2027-01-02T18:06:17Z",
+ "line": "HAND-WRITTEN, hooks not installed; every counter is unmeasured and left at 0; breaches is by my own account (none known). From data/run.json (2027-01-02T18:06:07Z): 9 sources ran, 8 with no failure; with failures or latest.json kept: base-gov-pt, robots 503; robots-verdict stopped: robots.txt answered 503, not the file P83 allows: stopped; tell cl-6.abp and cl-6.rights (P83) (0 read, 2 failed). 2 Jan 18:03 wake: 8 of 9 sources read and held, not released; the 0cbe7ffe Pages run still fails verify until Dinis sets SIG_BOOTSTRAP_ANCHOR. Signing key JcTOZy9W checked present. 11 yellow warnings. base-gov-pt stopped under P83 (dados.gov.pt robots.txt 503, sixth wake running); 1,614 contracts kept from the IMPIC 27 Dec file. This run's collectors made 57 requests to 5 hosts: api.ipma.pt, cm-tavira.pt, dados.gov.pt, ec.europa.eu, www.cm-lagos.pt.",
+ "policy": {
+  "version": "1.7.248",
+  "sha256": "95ab61ff2dbc16ecbd3db8c1f33073bb0f1c8790fea923d32a7e7d883b3dccff"
+ },
+ "text_included": false,
+ "sessions": 1,
+ "requests": [],
+ "session_events": [],
+ "compactions": {
+  "count": 0,
+  "re_anchored": 0
+ },
+ "tool_calls": {
+  "total": 0,
+  "by_kind": {}
+ },
+ "policies_executed": {},
+ "policies_instrumented": [],
+ "mandate": {
+  "actions": 0,
+  "commits": []
+ },
+ "reach": {
+  "attempts": 0,
+  "blocked": 0,
+  "observed": 0,
+  "denied": []
+ },
+ "breaches": [],
+ "counts": {
+  "requests": 0,
+  "tool_calls": 0,
+  "in_mandate": 0,
+  "out_of_mandate": 0,
+  "attempts": 0,
+  "breaches": 0
+ }
+}
